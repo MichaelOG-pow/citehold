@@ -1,0 +1,66 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { spawn, spawnSync } from "node:child_process";
+import { locateQuote, missingNumbers, parseJson, selectPassages } from "../engine/text.ts";
+import { isPrivateIp, fetchPage } from "../engine/sources.ts";
+
+const worker = new URL("../engine/worker.ts", import.meta.url).pathname;
+const env = { ...process.env, CITEHOLD_FAKE: "1" };
+const job = () => { const d = mkdtempSync(join(tmpdir(), "citehold-")); writeFileSync(join(d, "job.json"), JSON.stringify({ id: "t1", question: "Tell me about the Example Bridge" })); return d; };
+const events = (d: string) => existsSync(join(d, "events.jsonl")) ? readFileSync(join(d, "events.jsonl"), "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)) : [];
+const result = (d: string) => JSON.parse(readFileSync(join(d, "result.json"), "utf8"));
+
+test("quote matching is strict", () => {
+  assert.ok(locateQuote("opened to traffic in 1937", ["It opened to  traffic in 1937."]));
+  assert.equal(locateQuote("opened to traffic in 1938", ["It opened to traffic in 1937."]), null);
+});
+test("numbers must be in evidence", () => {
+  assert.deepEqual(missingNumbers("It is 1280 m and has 3 lanes", "1,280 metres, three lanes"), []);
+  assert.deepEqual(missingNumbers("Built in 1999", "Built in 1998"), ["1999"]);
+});
+test("json parsing tolerates fences", () => assert.deepEqual(parseJson("\x60\x60\x60json\n{\"a\":1}\n\x60\x60\x60"), { a: 1 }));
+test("passage selection finds the relevant paragraph", () => {
+  const filler = Array.from({ length: 20 }, (_, i) => "Paragraph " + i + " talks about ordinary weather and local farming life.");
+  filler[13] = "The lighthouse keeper was responsible for the Fresnel lens every night.";
+  assert.ok(selectPassages(filler.join("\n"), "Fresnel lens lighthouse", 3).some((p) => p.includes("Fresnel")));
+});
+test("private addresses are refused", async () => {
+  for (const ip of ["127.0.0.1", "10.1.2.3", "169.254.169.254", "::1", "::ffff:192.168.0.1"]) assert.ok(isPrivateIp(ip), ip);
+  assert.ok(!isPrivateIp("8.8.8.8"));
+  await assert.rejects(fetchPage("http://127.0.0.1/"));
+});
+
+test("pipeline keeps supported claims, rewrites partial ones and blocks the rest", () => {
+  const d = job();
+  const r = spawnSync(process.execPath, [worker, d], { env, encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr + JSON.stringify(events(d).slice(-1)));
+  const res = result(d);
+  assert.deepEqual(res.claims.map((c: any) => c.verdict), ["supported", "rewritten", "blocked", "blocked", "blocked"]);
+  assert.ok(!res.answer.includes("John Smith") && res.answer.includes("Dana Whitfield"));
+});
+
+for (const at of ["retrieve-2", "verify", "reverify"]) {
+  test("SIGKILL during " + at + " resumes without repeating finished steps", async () => {
+    const d = job();
+    const child = spawn(process.execPath, [worker, d], { env: { ...env, CITEHOLD_HOLD_BEFORE: at } });
+    const closed = new Promise((r) => child.on("exit", r));
+    const t0 = Date.now();
+    while (!events(d).some((e) => e.type === "start" && e.step === at)) {
+      if (Date.now() - t0 > 20000 || child.exitCode !== null) throw new Error("worker never reached " + at + JSON.stringify(events(d).slice(-1)));
+      await new Promise((r) => setTimeout(r, 50));
+    }
+    child.kill("SIGKILL"); await closed;
+    const before = events(d).filter((e) => e.type === "done").map((e) => e.step);
+    const r = spawnSync(process.execPath, [worker, d], { env, encoding: "utf8" });
+    assert.equal(r.status, 0, r.stderr + JSON.stringify(events(d).slice(-1)));
+    const ev = events(d);
+    assert.deepEqual(ev.filter((e) => e.type === "replayed").map((e) => e.step), before);
+    const done = ev.filter((e) => e.type === "done").map((e) => e.step);
+    assert.equal(new Set(done).size, done.length);
+    assert.equal(result(d).claims[0].verdict, "supported");
+    assert.equal(result(d).sources.length, 1);
+  });
+}
