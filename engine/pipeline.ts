@@ -71,8 +71,12 @@ export async function runPipeline(job: Job, dir: string, crew: Crew, tools: Tool
 
   async function step<T>(id: string, kind: string, input: any, fn: () => Promise<{ value: T; usage?: Usage; summary?: any }>): Promise<T> {
     const t0 = Date.now();
+    // A failed journal record is final, so each retry of a failed step gets a fresh epoch.
+    const prior: any[] = await journal.list({ taskId: job.id, stepId: id });
+    const failures = prior.filter((p) => p.status === "failed").length;
+    const epochId = prior.find((p) => p.status === "succeeded")?.epochId ?? (failures ? "retry-" + failures : "main");
     const receipt: any = await runOmegaDurableTaskEpoch({
-      taskId: job.id, epochId: "main", journal, takeOverStepIds: [id],
+      taskId: job.id, epochId, journal, takeOverStepIds: [id],
       steps: [{
         stepId: id, stepKind: "activity", input: { question: job.question },
         handler: async () => {

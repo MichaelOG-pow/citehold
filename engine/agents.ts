@@ -56,7 +56,11 @@ function buildApp(model: string, provider: any) {
   } as any) as any;
 }
 
-const exhausted = new Set<string>();
+const cooldown = new Map<string, number>();
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const errText = (e: any) => [e?.message ?? e, e?.cause?.message, JSON.stringify(e?.body ?? e?.details ?? "")].join(" ");
+const dailyLimit = (m: string) => /PerDay|per day|daily/i.test(m);
+const rateLimited = (m: string) => /429|RESOURCE_EXHAUSTED|rate.?limit|quota/i.test(m);
 
 export function makeCrew(fake?: (role: string, input: string) => any): Crew {
   const apps = new Map<string, any>();
@@ -69,7 +73,7 @@ export function makeCrew(fake?: (role: string, input: string) => any): Crew {
             const text = typeof last.content === "string" ? last.content : last.content.map((p: any) => p.text ?? "").join("");
             return { content: JSON.stringify(fake(req.agent.id, text)), usage: { inputTokens: 1, outputTokens: 1 } };
           } }
-        : createRetryingModelProvider(createProviderFromModel(m), { maxRetries: 3, baseDelayMs: 4000, maxDelayMs: 20000, totalRetryBudgetMs: 60000 } as any);
+        : createRetryingModelProvider(createProviderFromModel(m), { maxRetries: 2, baseDelayMs: 3000, maxDelayMs: 10000, totalRetryBudgetMs: 25000 } as any);
       apps.set(m, buildApp(m, provider));
     }
     return apps.get(m);
@@ -77,23 +81,34 @@ export function makeCrew(fake?: (role: string, input: string) => any): Crew {
   return {
     async ask(role, input) {
       let lastErr: any;
-      for (const m of chain) {
-        if (exhausted.has(m) && chain.some((x) => !exhausted.has(x))) continue;
-        for (let attempt = 0; attempt < 2; attempt++) {
-          let out: any;
-          try {
-            out = await appFor(m).run(role, attempt ? input + "\n\nYour previous reply was not valid JSON. Reply with valid JSON only." : input, { signal: AbortSignal.timeout(90000) });
-          } catch (e: any) {
-            lastErr = e;
-            const msg = String(e?.message ?? e) + String(e?.cause?.message ?? "");
-            if (/quota|429|RESOURCE_EXHAUSTED|rate.?limit/i.test(msg)) exhausted.add(m);
-            break;
+      const gap = Number(process.env.CITEHOLD_MIN_INTERVAL_MS || 0);
+      if (gap) await sleep(gap);
+      for (let round = 0; round < 4; round++) {
+        const live = chain.filter((m) => cooldown.get(m) !== Infinity);
+        if (!live.length) break;
+        const ready = live.filter((m) => (cooldown.get(m) ?? 0) <= Date.now());
+        if (!ready.length) await sleep(Math.max(0, Math.min(...live.map((m) => cooldown.get(m)!)) - Date.now()));
+        let retryable = false;
+        for (const m of ready.length ? ready : live) {
+          for (let attempt = 0; attempt < 2; attempt++) {
+            let out: any;
+            try {
+              out = await appFor(m).run(role, attempt ? input + "\n\nYour previous reply was not valid JSON. Reply with valid JSON only." : input, { signal: AbortSignal.timeout(90000) });
+            } catch (e: any) {
+              lastErr = e;
+              const msg = errText(e);
+              if (dailyLimit(msg)) cooldown.set(m, Infinity);
+              else if (rateLimited(msg)) { cooldown.set(m, Date.now() + 30000); retryable = true; }
+              else if (/50[0234]|overloaded|UNAVAILABLE|timeout|aborted|fetch failed/i.test(msg)) { cooldown.set(m, Date.now() + 8000); retryable = true; }
+              break;
+            }
+            try {
+              const content = typeof out.content === "string" ? out.content : out.content.map((p: any) => p.text ?? "").join("");
+              return { data: parseJson(content), usage: { model: m, inputTokens: out.usage?.inputTokens ?? 0, outputTokens: out.usage?.outputTokens ?? 0, omegaTraceId: out.traceId ?? "" } };
+            } catch (e) { lastErr = e; }
           }
-          try {
-            const content = typeof out.content === "string" ? out.content : out.content.map((p: any) => p.text ?? "").join("");
-            return { data: parseJson(content), usage: { model: m, inputTokens: out.usage?.inputTokens ?? 0, outputTokens: out.usage?.outputTokens ?? 0, omegaTraceId: out.traceId ?? "" } };
-          } catch (e) { lastErr = e; }
         }
+        if (!retryable && !chain.some((m) => (cooldown.get(m) ?? 0) > Date.now() && cooldown.get(m) !== Infinity)) break;
       }
       throw new Error("Model call failed for " + role + ": " + String(lastErr?.message ?? lastErr).slice(0, 400));
     },

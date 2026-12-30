@@ -64,3 +64,18 @@ for (const at of ["retrieve-2", "verify", "reverify"]) {
     assert.equal(result(d).sources.length, 1);
   });
 }
+
+test("a failed step can be retried on resume", async () => {
+  const { runPipeline } = await import("../engine/pipeline.ts");
+  const { makeCrew } = await import("../engine/agents.ts");
+  const { fakeModel, fakeTools } = await import("./fakes.ts");
+  const d = job(); const j = { id: "t2", question: "Tell me about the Example Bridge" };
+  let calls = 0;
+  const flaky = makeCrew((role, input) => { if (role === "verifier") throw new Error("boom"); calls++; return fakeModel(role, input); });
+  await assert.rejects(runPipeline(j, d, flaky, fakeTools));
+  assert.equal(calls, 2);
+  const seen: string[] = [];
+  const res = await runPipeline(j, d, makeCrew((role, input) => { seen.push(role); return fakeModel(role, input); }), fakeTools);
+  assert.deepEqual(seen, ["verifier", "verifier"]);
+  assert.equal(res.status, "answered");
+});
