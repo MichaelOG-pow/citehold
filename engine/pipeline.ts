@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { FileOmegaDurableTaskJournalStore, runOmegaDurableTaskEpoch } from "@future-agi/omega-core";
 import type { Crew, Usage } from "./agents.ts";
 import { KINDS, type Doc } from "./sources.ts";
-import { locateQuote, missingNumbers, norm, numbers, overlap, selectPassages } from "./text.ts";
+import { closestSentence, locateQuote, missingNumbers, norm, numbers, overlap, selectPassages } from "./text.ts";
 
 export type Job = { id: string; question: string; urls?: string[]; mode?: "citehold" | "naive"; maxClaims?: number; maxSubquestions?: number };
 export type Source = { id: string; kind: string; title: string; url: string; date: string; authors: string; passages: string[]; subquestion: number };
@@ -15,6 +15,8 @@ export type Tools = { search(kind: string, q: string, n?: number): Promise<Doc[]
 
 const arr = (x: any): any[] => (Array.isArray(x) ? x : []);
 const str = (x: any, max = 600) => (typeof x === "string" ? norm(x).slice(0, max) : "");
+// Inline citation markers such as "[S1]" are not part of the claim and must not reach the number check.
+const claimText = (x: any) => str(x, 500).replace(/\s*[[(]S\d+(?:\s*,\s*S\d+)*[\])]/g, "").trim();
 
 export function renderSources(sources: Source[]): string {
   return sources.map((s) => '<source id="' + s.id + '" title="' + s.title.replace(/"/g, "'") + '">\n' + s.passages.join("\n") + "\n</source>").join("\n\n");
@@ -176,7 +178,7 @@ export async function runPipeline(job: Job, dir: string, crew: Crew, tools: Tool
   const draftPrompt = (extra: string) => "Question: " + q + "\nSub-questions:\n" + plan.subquestions.map((s: any) => "- " + s.question).join("\n") +
     "\nWrite at most " + maxClaims + " claims. " + extra + "\n\n" + renderSources(sources);
   const toDraft = (d: any) => ({
-    claims: arr(d.claims).map((c) => ({ text: str(c.text, 500), source: str(c.source, 10) })).filter((c) => c.text).slice(0, maxClaims).map((c, i) => ({ id: "C" + (i + 1), ...c })) as Claim[],
+    claims: arr(d.claims).map((c) => ({ text: claimText(c.text), source: str(c.source, 10) })).filter((c) => c.text).slice(0, maxClaims).map((c, i) => ({ id: "C" + (i + 1), ...c })) as Claim[],
     gaps: arr(d.gaps).map((g) => str(g, 300)).filter(Boolean).slice(0, 5),
     followup: arr(d.followup).map((g) => str(g, 120)).filter(Boolean).slice(0, 2),
   });
@@ -199,14 +201,14 @@ export async function runPipeline(job: Job, dir: string, crew: Crew, tools: Tool
 
   // 4. Verify
   const byId = (id: string) => sources.find((s) => s.id === id);
-  const verify = (id: string, claims: Claim[], allowRewrite: boolean) => step(id, "EVALUATOR", claims, async () => {
+  const verify = (id: string, claims: Claim[], allowRewrite: boolean, fixed: Record<string, string> = {}) => step(id, "EVALUATOR", claims, async () => {
     const cited = sources.filter((s) => claims.some((c) => c.source === s.id));
     const pool = allowRewrite ? sources : cited;
     const { data, usage } = await crew.ask("verifier", "Research question: " + q + (allowRewrite ? "" : '\nUse only "supported" or "unsupported".') +
-      "\nClaims:\n" + claims.map((c) => c.id + " [" + c.source + "]: " + c.text).join("\n") + "\n\n" + renderSources(pool));
+      "\nClaims:\n" + claims.map((c) => c.id + " [" + c.source + "]: " + c.text + (fixed[c.id] ? '\n   Evidence to judge against (return exactly this as quote): "' + fixed[c.id] + '"' : "")).join("\n") + "\n\n" + renderSources(pool));
     const value = claims.map((c) => {
       const v = arr(data.verdicts).find((x) => x?.id === c.id) ?? {};
-      return { id: c.id, verdict: str(v.verdict, 20).toLowerCase() || "unsupported", source: str(v.source, 10) || c.source, quote: str(v.quote, 1500), rewrite: allowRewrite ? str(v.rewrite, 500) : "", reason: str(v.reason, 240) || (v.id ? "" : "Verifier returned no verdict.") };
+      return { id: c.id, verdict: str(v.verdict, 20).toLowerCase() || "unsupported", source: fixed[c.id] ? c.source : str(v.source, 10) || c.source, quote: fixed[c.id] ?? str(v.quote, 1500), rewrite: allowRewrite ? claimText(v.rewrite) : "", reason: str(v.reason, 240) || (v.id ? "" : "Verifier returned no verdict.") };
     });
     return { value, usage };
   });
@@ -214,11 +216,17 @@ export async function runPipeline(job: Job, dir: string, crew: Crew, tools: Tool
   const first = draft.claims.length ? await verify("verify", draft.claims, true) : [];
   const checked: Checked[] = [];
   const repairs: Claim[] = [];
+  const fixed: Record<string, string> = {};
   for (const c of draft.claims) {
     const v = first.find((x) => x.id === c.id)!;
     const src = byId(v.source);
     if (v.verdict === "supported") {
       const g = gateWithContext(c.text, v.quote, src, q);
+      if (src && !g.checks.quote_in_source) {
+        // The verifier approved but did not quote verbatim. Offer it a real sentence and ask again.
+        const cand = closestSentence(c.text, src.passages.slice(1));
+        if (cand) { fixed[c.id] = cand; repairs.push({ ...c, source: v.source }); }
+      }
       checked.push({ ...c, source: v.source, verdict: g.ok ? "supported" : "blocked", final: g.ok ? c.text : "", quote: g.quote, reason: g.ok ? v.reason : g.reason, checks: g.checks });
     } else {
       const canFix = v.verdict === "partial" && v.rewrite && src;
@@ -229,15 +237,16 @@ export async function runPipeline(job: Job, dir: string, crew: Crew, tools: Tool
 
   // 5. Repaired claims must pass an independent second check
   if (repairs.length) {
-    const second = await verify("reverify", repairs, false);
+    const second = await verify("reverify", repairs, false, fixed);
     for (const r of repairs) {
       const v = second.find((x) => x.id === r.id)!;
       const target = checked.find((c) => c.id === r.id)!;
-      if (v.verdict !== "supported") { target.reason += " Proposed rewrite also failed verification."; continue; }
+      const requote = !!fixed[r.id];
+      if (v.verdict !== "supported") { target.reason += requote ? " A second check against the closest source sentence did not confirm it." : " Proposed rewrite also failed verification."; continue; }
       const g = gateWithContext(r.text, v.quote, byId(r.source), q);
       target.checks = g.checks;
-      if (g.ok) Object.assign(target, { verdict: "rewritten", final: r.text, quote: g.quote });
-      else target.reason += " Rewrite rejected: " + g.reason;
+      if (g.ok) Object.assign(target, { verdict: requote ? "supported" : "rewritten", final: r.text, quote: g.quote, ...(requote ? { reason: v.reason } : {}) });
+      else if (!requote) target.reason += " Rewrite rejected: " + g.reason;
     }
   }
 

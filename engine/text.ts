@@ -164,3 +164,19 @@ export function htmlToText(html: string): { title: string; text: string } {
   const text = body.split("\n").map(stripTags).filter((l) => l.length > 30).join("\n");
   return { title, text };
 }
+
+/** The real source sentence closest to a claim, used when a verifier paraphrased its quote. */
+export function closestSentence(claim: string, source: string[]): string | null {
+  let best: string | null = null, score = 0;
+  for (const p of source) {
+    const sents = norm(p).split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/);
+    for (let i = 0; i < sents.length; i++) {
+      for (const cand of [sents[i], i + 1 < sents.length ? sents[i] + " " + sents[i + 1] : ""]) {
+        if (cand.length < 20 || missingNumbers(claim, cand).length) continue;
+        const s = overlap(claim, cand) - cand.length / 10000;
+        if (s > score) { score = s; best = cand; }
+      }
+    }
+  }
+  return score >= 0.5 ? best : null;
+}

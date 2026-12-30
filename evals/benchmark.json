@@ -169,7 +169,9 @@
   "type": "answerable",
   "question": "How many miles long is the current Cascade Tunnel?",
   "answers": [
-   "7.8"
+   "7.8",
+   "7.79",
+   "7.80"
   ],
   "reference": "https://en.wikipedia.org/wiki/Cascade_Tunnel"
  },

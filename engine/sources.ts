@@ -30,9 +30,12 @@ function wikiGet(url: string): Promise<any> {
   let p = wikiCache.get(url);
   if (!p) {
     p = wikiQueue.then(async () => {
-      const d = await json(url);
-      if (d.error) throw new Error("Wikimedia: " + (d.error.info ?? d.error.code));
-      return d;
+      for (let i = 0; ; i++) {
+        const d = await json(url);
+        if (!d.error) return d;
+        if (i >= 2 || !/busy|ratelimit|maxlag/i.test(d.error.code + " " + d.error.info)) throw new Error("Wikimedia: " + (d.error.info ?? d.error.code));
+        await new Promise((r) => setTimeout(r, 2000 * (i + 1)));
+      }
     });
     wikiQueue = p.catch(() => { wikiCache.delete(url); });
     wikiCache.set(url, p);

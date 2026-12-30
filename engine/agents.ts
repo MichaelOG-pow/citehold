@@ -20,7 +20,7 @@ export const ROLES: Record<string, { name: string; instructions: string }> = {
     instructions: "You draft an answer to a research question as a list of atomic factual claims, using ONLY the numbered sources provided. " +
       "Each claim is one self-contained sentence that names its subject (no dangling pronouns) and cites exactly one source id. " +
       "Put the claim that directly answers the question first. Copy numbers, dates and units exactly as the source writes them; do not convert, round or compute. " +
-      "Never fill gaps from memory. If the sources do not answer part of the question, list that part under gaps. If the sources contradict the question's premise, state what the sources say. " +
+      "Do not put citation markers inside claim text, and do not write claims about what the sources lack. Never fill gaps from memory. If the sources do not answer part of the question, list that part under gaps. If the sources contradict the question's premise, state what the sources say. " +
       "If a different search could plausibly fill a gap, give up to 2 short keyword queries in followup, otherwise an empty list. " +
       'Output: {"claims":[{"text":"...","source":"S1"}],"gaps":["..."],"followup":["..."]}' + GUARD,
   },

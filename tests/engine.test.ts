@@ -79,3 +79,10 @@ test("a failed step can be retried on resume", async () => {
   assert.deepEqual(seen, ["verifier", "verifier"]);
   assert.equal(res.status, "answered");
 });
+
+test("closest real sentence is found for a paraphrased quote", async () => {
+  const { closestSentence } = await import("../engine/text.ts");
+  const s = ["The Example Bridge opened in 1937. Its main span is 1,280 metres long and crosses the river."];
+  assert.match(closestSentence("The main span of the bridge is 1,280 metres long", s)!, /1,280/);
+  assert.equal(closestSentence("The bridge cost 90 million dollars", s), null);
+});
