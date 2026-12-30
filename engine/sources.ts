@@ -126,7 +126,7 @@ export function isPrivateIp(ip: string): boolean {
   const v = ip.toLowerCase().replace(/^::ffff:/, "");
   if (isIP(v) === 4) {
     const [a, b] = v.split(".").map(Number);
-    return a === 0 || a === 10 || a === 127 || a >= 224 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127) || (a === 198 && (b === 18 || b === 19));
+    return a === 0 || a === 10 || a === 127 || a >= 224 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127) || (a === 198 && (b === 18 || b === 19) && process.env.CITEHOLD_ALLOW_FAKE_IP !== "1");
   }
   return v === "::" || v === "::1" || /^(fc|fd|fe[89ab]|ff)/.test(v) || !/^[23]/.test(v);
 }

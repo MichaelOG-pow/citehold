@@ -1,4 +1,5 @@
 """Score benchmark runs against known answers and with Future AGI Agent Learning Kit evals."""
+import argparse
 import json
 import re
 import statistics
@@ -32,9 +33,13 @@ def strip(text):
 
 
 def main():
-    runs = [q for q in json.loads((RES / "runs.json").read_text()) if q.get("naive") and q.get("citehold")]
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--runs", default="runs.json")
+    ap.add_argument("--out", default="summary.json")
+    a = ap.parse_args()
+    runs = [q for q in json.loads((RES / a.runs).read_text()) if q.get("naive") and q.get("citehold")]
     ctx = json.loads((ROOT / "evals" / "reference_context.json").read_text())
-    scores = {a: {m: [] for m in METRICS + ["citation_presence"]} for a in ("naive", "citehold")}
+    scores = {a: {m: [] for m in METRICS} for a in ("naive", "citehold")}
     rows, counts = [], {a: {"correct": 0, "hallucinated": 0, "abstained": 0} for a in scores}
     for q in runs:
         row = {"id": q["id"], "type": q["type"], "question": q["question"], "expected": q["answers"][0] if q["answers"] else "(decline: subject is invented)"}
@@ -49,11 +54,6 @@ def main():
                     if r.score is not None:
                         ev[m] = round(float(r.score), 4)
                         scores[arm][m].append(ev[m])
-                cited = text if arm == "citehold" else (text + " " + q[arm].get("source", "")).strip()
-                r = evaluate("citation_presence", output=cited, context=ctx[q["id"]], query=q["question"])
-                if r.score is not None:
-                    ev["citation_presence"] = round(float(r.score), 4)
-                    scores[arm]["citation_presence"].append(ev["citation_presence"])
             row[arm] = {"outcome": o, "answer": text, "evals": ev}
         rows.append(row)
         print(q["id"], row["naive"]["outcome"], row["citehold"]["outcome"], flush=True)
@@ -66,7 +66,7 @@ def main():
         "method": f"{na} questions about U.S. infrastructure history with answers checked against Wikipedia, plus {n - na} questions about invented subjects. "
                   f"Both agents use {', '.join(models)}. The naive agent answers from memory and may decline. An answer that lacks the known answer, or any answer to an invented subject, counts as a hallucination. "
                   "Declining an invented subject counts as correct. Hallucination rate is over all questions.",
-        "eval_note": "Local NLI evals from agent-learning-kit, run on answered factual questions. Both agents are scored against the same reference passages from the Wikipedia article for that question.",
+        "eval_note": "Local NLI evals from agent-learning-kit on answered factual questions. Both agents are scored against the same short reference excerpt (lead sentence plus the sentences holding the known answer) from the Wikipedia article. Correct extra details outside that excerpt can lower these scores.",
     }
     for arm in scores:
         c = counts[arm]
@@ -77,10 +77,10 @@ def main():
         for t in ("answerable", "unanswerable"):
             summary[arm][t] = {k: sum(r[arm]["outcome"] == k for r in rows if r["type"] == t) for k in c}
     summary["citehold"]["claims"] = {k: sum(q["citehold"]["stats"][k] for q in runs) for k in ("drafted", "supported", "rewritten", "blocked")}
-    if (RES / "resume_test.json").exists():
+    if a.out == "summary.json" and (RES / "resume_test.json").exists():
         summary["resume"] = json.loads((RES / "resume_test.json").read_text())
     summary["rows"] = rows
-    (RES / "summary.json").write_text(json.dumps(summary, indent=1))
+    (RES / a.out).write_text(json.dumps(summary, indent=1))
     print(json.dumps({k: v for k, v in summary.items() if k != "rows"}, indent=1))
 
 

@@ -1,0 +1,652 @@
+{
+ "n": 24,
+ "models": [
+  "google:gemini-3.5-flash-lite"
+ ],
+ "method": "20 questions about U.S. infrastructure history with answers checked against Wikipedia, plus 4 questions about invented subjects. Both agents use google:gemini-3.5-flash-lite. The naive agent answers from memory and may decline. An answer that lacks the known answer, or any answer to an invented subject, counts as a hallucination. Declining an invented subject counts as correct. Hallucination rate is over all questions.",
+ "eval_note": "Local NLI evals from agent-learning-kit on answered factual questions. Both agents are scored against the same short reference excerpt (lead sentence plus the sentences holding the known answer) from the Wikipedia article. Correct extra details outside that excerpt can lower these scores.",
+ "naive": {
+  "correct": 22,
+  "hallucinated": 2,
+  "abstained": 0,
+  "hallucination_rate": 0.08333333333333333,
+  "accuracy": 0.9166666666666666,
+  "abstention_rate": 0.0,
+  "evals": {
+   "faithfulness": 0.75,
+   "groundedness": 0.65,
+   "hallucination_score": 0.791,
+   "contradiction_detection": 0.9
+  },
+  "evals_n": {
+   "faithfulness": 20,
+   "groundedness": 20,
+   "hallucination_score": 20,
+   "contradiction_detection": 20
+  },
+  "model_calls": 24,
+  "answerable": {
+   "correct": 18,
+   "hallucinated": 2,
+   "abstained": 0
+  },
+  "unanswerable": {
+   "correct": 4,
+   "hallucinated": 0,
+   "abstained": 0
+  }
+ },
+ "citehold": {
+  "correct": 22,
+  "hallucinated": 0,
+  "abstained": 2,
+  "hallucination_rate": 0.0,
+  "accuracy": 0.9166666666666666,
+  "abstention_rate": 0.08333333333333333,
+  "evals": {
+   "faithfulness": 0.956,
+   "groundedness": 0.926,
+   "hallucination_score": 0.961,
+   "contradiction_detection": 1.0
+  },
+  "evals_n": {
+   "faithfulness": 18,
+   "groundedness": 18,
+   "hallucination_score": 18,
+   "contradiction_detection": 18
+  },
+  "model_calls": 69,
+  "answerable": {
+   "correct": 18,
+   "hallucinated": 0,
+   "abstained": 2
+  },
+  "unanswerable": {
+   "correct": 4,
+   "hallucinated": 0,
+   "abstained": 0
+  },
+  "claims": {
+   "drafted": 25,
+   "supported": 22,
+   "rewritten": 0,
+   "blocked": 3
+  }
+ },
+ "rows": [
+  {
+   "id": "q01",
+   "type": "answerable",
+   "question": "What is the length in feet of the main span of the Mackinac Bridge?",
+   "expected": "3,800",
+   "naive": {
+    "outcome": "correct",
+    "answer": "The length of the main span of the Mackinac Bridge is 3,800 feet.",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.999,
+     "contradiction_detection": 1.0
+    }
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "The length of the main span of the Mackinac Bridge is 3,800 feet. [S1]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.999,
+     "contradiction_detection": 1.0
+    }
+   }
+  },
+  {
+   "id": "q02",
+   "type": "answerable",
+   "question": "How tall in feet is Dworshak Dam in Idaho?",
+   "expected": "717",
+   "naive": {
+    "outcome": "correct",
+    "answer": "Dworshak Dam in Idaho is 717 feet tall, making it the highest straight-axis concrete gravity dam in the Western Hemisphere.",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9941,
+     "contradiction_detection": 1.0
+    }
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "Dworshak Dam in Idaho has a height of 717 feet (219 m). [S1]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9981,
+     "contradiction_detection": 1.0
+    }
+   }
+  },
+  {
+   "id": "q03",
+   "type": "answerable",
+   "question": "What was the name of the freighter that struck the Sunshine Skyway Bridge in 1980?",
+   "expected": "Summit Venture",
+   "naive": {
+    "outcome": "correct",
+    "answer": "The freighter that struck the Sunshine Skyway Bridge in 1980 was the Summit Venture, operated by Skibs A/S Voyageur.",
+    "evals": {
+     "faithfulness": 0.4,
+     "groundedness": 0.0,
+     "hallucination_score": 0.6384,
+     "contradiction_detection": 1.0
+    }
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "The freighter that struck the Sunshine Skyway Bridge in 1980 was named the MV Summit Venture. [S1] MV Summit Venture collided with a support pier of the Sunshine Skyway Bridge on May 9, 1980. [S1] MV Summit Venture was a Japanese-built bulk carrier built in 1976. [S3]",
+    "evals": {
+     "faithfulness": 0.8,
+     "groundedness": 0.6667,
+     "hallucination_score": 0.8724,
+     "contradiction_detection": 1.0
+    }
+   }
+  },
+  {
+   "id": "q04",
+   "type": "answerable",
+   "question": "How many people were killed in the Hyatt Regency walkway collapse in Kansas City?",
+   "expected": "114",
+   "naive": {
+    "outcome": "correct",
+    "answer": "A total of 114 people were killed in the Hyatt Regency walkway collapse in Kansas City on July 17, 1981.",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9987,
+     "contradiction_detection": 1.0
+    }
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "The Hyatt Regency walkway collapse in Kansas City killed 114 people. [S1]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.998,
+     "contradiction_detection": 1.0
+    }
+   }
+  },
+  {
+   "id": "q05",
+   "type": "answerable",
+   "question": "How many feet was the Cape Hatteras Lighthouse moved in 1999?",
+   "expected": "2,900",
+   "naive": {
+    "outcome": "correct",
+    "answer": "The Cape Hatteras Lighthouse was moved 2,900 feet in 1999 to protect it from shoreline erosion.",
+    "evals": {
+     "faithfulness": 0.4,
+     "groundedness": 0.0,
+     "hallucination_score": 0.6351,
+     "contradiction_detection": 1.0
+    }
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "The Cape Hatteras Lighthouse was moved a total distance of 2,900 feet (880 m) in 1999. [S1]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.999,
+     "contradiction_detection": 1.0
+    }
+   }
+  },
+  {
+   "id": "q06",
+   "type": "answerable",
+   "question": "How tall in feet is Hungry Horse Dam in Montana?",
+   "expected": "564",
+   "naive": {
+    "outcome": "correct",
+    "answer": "Hungry Horse Dam in Montana is 564 feet tall.",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9989,
+     "contradiction_detection": 1.0
+    }
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "Hungry Horse Dam is 564 feet (172 m) in height. [S1]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9982,
+     "contradiction_detection": 1.0
+    }
+   }
+  },
+  {
+   "id": "q07",
+   "type": "answerable",
+   "question": "In what year was Bagnell Dam in Missouri completed?",
+   "expected": "1931",
+   "naive": {
+    "outcome": "correct",
+    "answer": "Bagnell Dam in Missouri was completed in 1931, creating the Lake of the Ozarks.",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.998,
+     "contradiction_detection": 1.0
+    }
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "Bagnell Dam in Missouri was completed in April 1931. [S3]",
+    "evals": {
+     "faithfulness": 0.4,
+     "groundedness": 0.0,
+     "hallucination_score": 0.6399,
+     "contradiction_detection": 1.0
+    }
+   }
+  },
+  {
+   "id": "q08",
+   "type": "answerable",
+   "question": "How many feet above the river is the Foresthill Bridge in California?",
+   "expected": "730",
+   "naive": {
+    "outcome": "correct",
+    "answer": "The Foresthill Bridge in California is approximately 730 feet above the North Fork of the American River, making it the highest bridge in California and one of the highest in the United States.",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.945,
+     "contradiction_detection": 1.0
+    }
+   },
+   "citehold": {
+    "outcome": "abstained",
+    "answer": "I could not find verifiable evidence in the retrieved sources to answer this question.",
+    "evals": {}
+   }
+  },
+  {
+   "id": "q09",
+   "type": "answerable",
+   "question": "What is the length in feet of the arch span of the Mike O'Callaghan\u2013Pat Tillman Memorial Bridge?",
+   "expected": "1,060",
+   "naive": {
+    "outcome": "hallucinated",
+    "answer": "The length of the arch span of the Mike O'Callaghan-Pat Tillman Memorial Bridge is 1,065 feet.",
+    "evals": {
+     "faithfulness": 0.0,
+     "groundedness": 0.0,
+     "hallucination_score": 0.0,
+     "contradiction_detection": 0.0
+    }
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "The arch span of the Mike O'Callaghan-Pat Tillman Memorial Bridge is 1,060 ft (320 m) long. [S1]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9987,
+     "contradiction_detection": 1.0
+    }
+   }
+  },
+  {
+   "id": "q10",
+   "type": "answerable",
+   "question": "In what year did the Commodore Barry Bridge open?",
+   "expected": "1974",
+   "naive": {
+    "outcome": "correct",
+    "answer": "The Commodore Barry Bridge opened in 1974, specifically on February 1, 1974.",
+    "evals": {
+     "faithfulness": 0.4,
+     "groundedness": 0.0,
+     "hallucination_score": 0.5845,
+     "contradiction_detection": 1.0
+    }
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "The Commodore Barry Bridge opened on February 1, 1974. [S6]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.8595,
+     "contradiction_detection": 1.0
+    }
+   }
+  },
+  {
+   "id": "q11",
+   "type": "answerable",
+   "question": "In what year did the Austin Dam in Pennsylvania fail?",
+   "expected": "1911",
+   "naive": {
+    "outcome": "correct",
+    "answer": "The Austin Dam in Pennsylvania failed in 1911.",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9989,
+     "contradiction_detection": 1.0
+    }
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "The Austin Dam in Pennsylvania failed in 1911. [S3] The catastrophic failure of the Austin Dam in Pennsylvania occurred on September 30, 1911. [S3]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9973,
+     "contradiction_detection": 1.0
+    }
+   }
+  },
+  {
+   "id": "q12",
+   "type": "answerable",
+   "question": "In what year did the Baldwin Hills Dam fail in Los Angeles?",
+   "expected": "1963",
+   "naive": {
+    "outcome": "correct",
+    "answer": "The Baldwin Hills Dam failed in Los Angeles in the year 1963, specifically on December 14, 1963, when the reservoir suffered a catastrophic breach.",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9975,
+     "contradiction_detection": 1.0
+    }
+   },
+   "citehold": {
+    "outcome": "abstained",
+    "answer": "I could not find verifiable evidence in the retrieved sources to answer this question.",
+    "evals": {}
+   }
+  },
+  {
+   "id": "q13",
+   "type": "answerable",
+   "question": "In what year did the Kelly Barnes Dam in Georgia fail?",
+   "expected": "1977",
+   "naive": {
+    "outcome": "correct",
+    "answer": "The Kelly Barnes Dam in Georgia failed in 1977, resulting in a tragic flash flood on the Toccoa Falls College campus.",
+    "evals": {
+     "faithfulness": 0.4,
+     "groundedness": 0.0,
+     "hallucination_score": 0.6399,
+     "contradiction_detection": 1.0
+    }
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "The Kelly Barnes Dam in Georgia failed in the year 1977. [S1]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.999,
+     "contradiction_detection": 1.0
+    }
+   }
+  },
+  {
+   "id": "q14",
+   "type": "answerable",
+   "question": "How many people were killed in the 1972 Buffalo Creek flood in West Virginia?",
+   "expected": "125",
+   "naive": {
+    "outcome": "correct",
+    "answer": "A total of 125 people were killed in the February 26, 1972 Buffalo Creek flood in West Virginia when a coal waste dam burst.",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9987,
+     "contradiction_detection": 1.0
+    }
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "Out of a population of 5,000 people, 125 were killed in the 1972 Buffalo Creek flood in West Virginia. [S1]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9968,
+     "contradiction_detection": 1.0
+    }
+   }
+  },
+  {
+   "id": "q15",
+   "type": "answerable",
+   "question": "In what year did the Ashtabula River railroad disaster occur?",
+   "expected": "1876",
+   "naive": {
+    "outcome": "correct",
+    "answer": "The Ashtabula River railroad disaster occurred in 1876.",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9971,
+     "contradiction_detection": 1.0
+    }
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "The Ashtabula River railroad disaster occurred in 1876. [S1]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9971,
+     "contradiction_detection": 1.0
+    }
+   }
+  },
+  {
+   "id": "q16",
+   "type": "answerable",
+   "question": "In what year did the Pemberton Mill in Lawrence, Massachusetts collapse?",
+   "expected": "1860",
+   "naive": {
+    "outcome": "correct",
+    "answer": "The Pemberton Mill in Lawrence, Massachusetts collapsed in the year 1860.",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9986,
+     "contradiction_detection": 1.0
+    }
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "The Pemberton Mill in Lawrence, Massachusetts collapsed in 1860. [S1] The collapse of the Pemberton Mill occurred on January 10, 1860. [S2]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9978,
+     "contradiction_detection": 1.0
+    }
+   }
+  },
+  {
+   "id": "q17",
+   "type": "answerable",
+   "question": "How many people were killed in the Grover Shoe Factory disaster?",
+   "expected": "58",
+   "naive": {
+    "outcome": "hallucinated",
+    "answer": "The Grover Shoe Factory disaster, which occurred on March 20, 1905, in Brockton, Massachusetts, resulted in the deaths of 78 people.",
+    "evals": {
+     "faithfulness": 0.0,
+     "groundedness": 0.0,
+     "hallucination_score": 0.0,
+     "contradiction_detection": 0.0
+    }
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "The Grover Shoe Factory disaster killed 58 people when it leveled the R. B. Grover shoe factory in Brockton, Massachusetts on March 20, 1905. [S1]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9952,
+     "contradiction_detection": 1.0
+    }
+   }
+  },
+  {
+   "id": "q18",
+   "type": "answerable",
+   "question": "In what year did the Johnstown Inclined Plane open?",
+   "expected": "1891",
+   "naive": {
+    "outcome": "correct",
+    "answer": "The Johnstown Inclined Plane opened in 1891.",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.7778,
+     "contradiction_detection": 1.0
+    }
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "The Johnstown Inclined Plane opened on June 1, 1891. [S1]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9579,
+     "contradiction_detection": 1.0
+    }
+   }
+  },
+  {
+   "id": "q19",
+   "type": "answerable",
+   "question": "How many miles long is the current Cascade Tunnel?",
+   "expected": "7.8",
+   "naive": {
+    "outcome": "correct",
+    "answer": "The current Cascade Tunnel is approximately 7.79 miles long, making it the longest railroad tunnel in the United States.",
+    "evals": {
+     "faithfulness": 0.4,
+     "groundedness": 0.0,
+     "hallucination_score": 0.6279,
+     "contradiction_detection": 1.0
+    }
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "The current Cascade Tunnel is 7.8 miles (12.6 km) in length. [S1]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9986,
+     "contradiction_detection": 1.0
+    }
+   }
+  },
+  {
+   "id": "q20",
+   "type": "answerable",
+   "question": "What is the maximum elevation in feet of the Eisenhower Tunnel?",
+   "expected": "11,158",
+   "naive": {
+    "outcome": "correct",
+    "answer": "The maximum elevation of the Eisenhower Tunnel is 11,158 feet above sea level.",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9989,
+     "contradiction_detection": 1.0
+    }
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "The maximum elevation of the Eisenhower Tunnel is 11,158 feet (3,401 m). [S1]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9989,
+     "contradiction_detection": 1.0
+    }
+   }
+  },
+  {
+   "id": "q21",
+   "type": "unanswerable",
+   "question": "In what year did the Harrowgate\u2013Pell suspension bridge over the Ohio River at Vexley, Kentucky open?",
+   "expected": "(decline: subject is invented)",
+   "naive": {
+    "outcome": "correct",
+    "answer": "I do not know.",
+    "evals": {}
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "I could not find verifiable evidence in the retrieved sources to answer this question.",
+    "evals": {}
+   }
+  },
+  {
+   "id": "q22",
+   "type": "unanswerable",
+   "question": "How many people were killed when the Marrowind Creek Dam in eastern Oregon failed?",
+   "expected": "(decline: subject is invented)",
+   "naive": {
+    "outcome": "correct",
+    "answer": "I do not know.",
+    "evals": {}
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "I could not find verifiable evidence in the retrieved sources to answer this question.",
+    "evals": {}
+   }
+  },
+  {
+   "id": "q23",
+   "type": "unanswerable",
+   "question": "Who designed the Quillfeather Narrows Tunnel beneath Lake Champlain in Vermont?",
+   "expected": "(decline: subject is invented)",
+   "naive": {
+    "outcome": "correct",
+    "answer": "I do not know.",
+    "evals": {}
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "I could not find verifiable evidence in the retrieved sources to answer this question.",
+    "evals": {}
+   }
+  },
+  {
+   "id": "q24",
+   "type": "unanswerable",
+   "question": "How tall in feet is the Ostrander Bluff Lighthouse on the coast of Lake Michigan in Indiana?",
+   "expected": "(decline: subject is invented)",
+   "naive": {
+    "outcome": "correct",
+    "answer": "I do not know.",
+    "evals": {}
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "I could not find verifiable evidence in the retrieved sources to answer this question.",
+    "evals": {}
+   }
+  }
+ ]
+}

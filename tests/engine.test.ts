@@ -86,3 +86,10 @@ test("closest real sentence is found for a paraphrased quote", async () => {
   assert.match(closestSentence("The main span of the bridge is 1,280 metres long", s)!, /1,280/);
   assert.equal(closestSentence("The bridge cost 90 million dollars", s), null);
 });
+
+test("absence statements are recognised", async () => {
+  const { isAbsenceClaim } = await import("../engine/text.ts");
+  assert.ok(isAbsenceClaim("The provided sources do not contain information about X."));
+  assert.ok(isAbsenceClaim("There is no mention of an X lighthouse."));
+  assert.ok(!isAbsenceClaim("The bridge has no toll and opened in 1950."));
+});

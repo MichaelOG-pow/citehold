@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { FileOmegaDurableTaskJournalStore, runOmegaDurableTaskEpoch } from "@future-agi/omega-core";
 import type { Crew, Usage } from "./agents.ts";
 import { KINDS, type Doc } from "./sources.ts";
-import { closestSentence, locateQuote, missingNumbers, norm, numbers, overlap, selectPassages } from "./text.ts";
+import { closestSentence, isAbsenceClaim, locateQuote, missingNumbers, norm, numbers, overlap, selectPassages } from "./text.ts";
 
 export type Job = { id: string; question: string; urls?: string[]; mode?: "citehold" | "naive"; maxClaims?: number; maxSubquestions?: number };
 export type Source = { id: string; kind: string; title: string; url: string; date: string; authors: string; passages: string[]; subquestion: number };
@@ -135,7 +135,7 @@ export async function runPipeline(job: Job, dir: string, crew: Crew, tools: Tool
   const sources: Source[] = [];
   const warnings: string[] = [];
   const toSource = (d: Doc, i: number, focus: string, k: number): Omit<Source, "id"> => {
-    const ps = selectPassages(d.text, focus, k);
+    const ps = selectPassages(d.text, focus, k, d.title);
     const head = "Title: " + norm(d.title) + "." + (d.authors ? " By " + norm(d.authors) + "." : "") + (d.date ? " Published: " + d.date + "." : "");
     return { kind: d.kind, title: norm(d.title), url: d.url, date: d.date ?? "", authors: d.authors ?? "", passages: [head, ...ps], subquestion: i };
   };
@@ -143,7 +143,7 @@ export async function runPipeline(job: Job, dir: string, crew: Crew, tools: Tool
     warnings.push(...r.warnings);
     for (const d of r.docs) {
       const prev = sources.find((s) => s.url === d.url);
-      if (prev) { for (const p of d.passages) if (!prev.passages.includes(p) && prev.passages.length < 9) prev.passages.push(p); }
+      if (prev) { for (const p of d.passages) if (!prev.passages.includes(p) && prev.passages.length < 14) prev.passages.push(p); }
       else sources.push({ id: "S" + (sources.length + 1), ...d });
     }
   };
@@ -166,7 +166,7 @@ export async function runPipeline(job: Job, dir: string, crew: Crew, tools: Tool
     const r = await step("retrieve-" + (i + 1), "RETRIEVER", s, async () => {
       const calls = s.sources.flatMap((kind: string) => s.queries.map((query: string) => ({ label: kind + " '" + query + "'", p: () => tools.search(kind, query, 2) })));
       calls.push({ label: "web", p: () => tools.webSearch(s.question) });
-      const g = await gather(calls, i, q + " " + s.question, 4, 4);
+      const g = await gather(calls, i, q + " " + s.question, 6, 4);
       // Do not journal a total outage: failing here lets a later resume retry this step.
       if (!g.docs.length && g.failed >= calls.length - 1) throw new Error("Retrieval unavailable: " + g.warnings.join("; "));
       return { value: g };
@@ -178,8 +178,8 @@ export async function runPipeline(job: Job, dir: string, crew: Crew, tools: Tool
   const draftPrompt = (extra: string) => "Question: " + q + "\nSub-questions:\n" + plan.subquestions.map((s: any) => "- " + s.question).join("\n") +
     "\nWrite at most " + maxClaims + " claims. " + extra + "\n\n" + renderSources(sources);
   const toDraft = (d: any) => ({
-    claims: arr(d.claims).map((c) => ({ text: claimText(c.text), source: str(c.source, 10) })).filter((c) => c.text).slice(0, maxClaims).map((c, i) => ({ id: "C" + (i + 1), ...c })) as Claim[],
-    gaps: arr(d.gaps).map((g) => str(g, 300)).filter(Boolean).slice(0, 5),
+    claims: arr(d.claims).map((c) => ({ text: claimText(c.text), source: str(c.source, 10) })).filter((c) => c.text && !isAbsenceClaim(c.text)).slice(0, maxClaims).map((c, i) => ({ id: "C" + (i + 1), ...c })) as Claim[],
+    gaps: [...arr(d.gaps).map((g) => str(g, 300)), ...(arr(d.gaps).length ? [] : arr(d.claims).map((c) => claimText(c.text)).filter(isAbsenceClaim))].filter(Boolean).slice(0, 5),
     followup: arr(d.followup).map((g) => str(g, 120)).filter(Boolean).slice(0, 2),
   });
   let draft = sources.length
@@ -192,7 +192,7 @@ export async function runPipeline(job: Job, dir: string, crew: Crew, tools: Tool
     const kinds = [...new Set(["wikipedia", ...plan.subquestions.flatMap((s: any) => s.sources)])].slice(0, 2);
     const fq = draft.followup;
     add(await step("retrieve-followup", "RETRIEVER", fq, async () => ({
-      value: await gather(kinds.flatMap((kind) => fq.map((query) => ({ label: kind + " '" + query + "'", p: () => tools.search(kind, query, 2) }))), 0, q + " " + fq.join(" "), 5, 4),
+      value: await gather(kinds.flatMap((kind) => fq.map((query) => ({ label: kind + " '" + query + "'", p: () => tools.search(kind, query, 2) }))), 0, q + " " + fq.join(" "), 8, 4),
     })));
     if (sources.reduce((a, s) => a + s.passages.length, 0) > before) {
       draft = await step("redraft", "AGENT", q, async () => { const { data, usage } = await crew.ask("researcher", draftPrompt("This is the final pass; set followup to [].")); return { value: toDraft(data), usage }; });

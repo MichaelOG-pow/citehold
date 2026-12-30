@@ -12,15 +12,15 @@
    "id": "q01-naive",
    "question": "What is the length in feet of the main span of the Mackinac Bridge?",
    "mode": "naive",
-   "answer": "The length of the main span of the Mackinac Bridge is 3,800 feet.",
-   "source": "https://www.mackinacbridge.org/history/facts/"
+   "answer": "The main span of the Mackinac Bridge is 3,800 feet long.",
+   "source": "https://www.mackinacbridge.org/about/bridge-facts/"
   },
   "naive_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1680,
-    "outputTokens": 91,
-    "omegaTraceId": "trace_c6e2d88e-c592-4ebb-8209-596785a3c1c8"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 685,
+    "outputTokens": 41,
+    "omegaTraceId": "trace_b65a84d7-690b-4577-a29a-96fc856ecdc2"
    }
   ],
   "citehold": {
@@ -28,11 +28,11 @@
    "question": "What is the length in feet of the main span of the Mackinac Bridge?",
    "mode": "citehold",
    "status": "answered",
-   "answer": "The length of the main span of the Mackinac Bridge is 3,800 feet. [S1]",
+   "answer": "The main span of the Mackinac Bridge is 3,800 feet long. [S1]",
    "plan": {
     "subquestions": [
      {
-      "question": "What is the length in feet of the main span of the Mackinac Bridge?",
+      "question": "What is the length of the main span of the Mackinac Bridge?",
       "queries": [
        "Mackinac Bridge",
        "Mackinac Bridge main span length"
@@ -42,7 +42,9 @@
       ]
      }
     ],
-    "urls": []
+    "urls": [
+     "https://www.mackinacbridge.org/"
+    ]
    },
    "sources": [
     {
@@ -97,12 +99,12 @@
    "claims": [
     {
      "id": "C1",
-     "text": "The length of the main span of the Mackinac Bridge is 3,800 feet.",
+     "text": "The main span of the Mackinac Bridge is 3,800 feet long.",
      "source": "S1",
      "verdict": "supported",
-     "final": "The length of the main span of the Mackinac Bridge is 3,800 feet.",
+     "final": "The main span of the Mackinac Bridge is 3,800 feet long.",
      "quote": "The length of the bridge's main span is 3,800 feet (1,158 m), which makes it the third-longest suspension span in the United States and 32nd longest suspension span worldwide",
-     "reason": "The source explicitly states the main span length is 3,800 feet.",
+     "reason": "The source explicitly states the main span is 3,800 feet.",
      "checks": {
       "source_exists": true,
       "quote_in_source": true,
@@ -112,7 +114,9 @@
     }
    ],
    "gaps": [],
-   "warnings": [],
+   "warnings": [
+    "https://www.mackinacbridge.org/: URL resolves to a non-public address"
+   ],
    "stats": {
     "drafted": 1,
     "supported": 1,
@@ -122,22 +126,22 @@
   },
   "citehold_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 895,
-    "outputTokens": 44,
-    "omegaTraceId": "trace_2708e9b6-a05e-40bc-88b3-04759a341f05"
+    "outputTokens": 101,
+    "omegaTraceId": "trace_2611725c-eef3-46ec-abdb-fa9b00c91da2"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1970,
-    "outputTokens": 40,
-    "omegaTraceId": "trace_8c9f3485-a0ef-45af-9113-0855640aee9f"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1988,
+    "outputTokens": 38,
+    "omegaTraceId": "trace_189f2669-5077-41a4-b973-94c0af0c9705"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1991,
-    "outputTokens": 92,
-    "omegaTraceId": "trace_1eb3fe1d-87b9-4752-b78a-dc2a67c2ce68"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1989,
+    "outputTokens": 91,
+    "omegaTraceId": "trace_b0625856-3414-4b9c-bfd7-131700de1dcc"
    }
   ]
  },
@@ -153,15 +157,15 @@
    "id": "q02-naive",
    "question": "How tall in feet is Dworshak Dam in Idaho?",
    "mode": "naive",
-   "answer": "Dworshak Dam in Idaho is 717 feet tall, making it the highest straight-axis concrete gravity dam in the Western Hemisphere.",
-   "source": "https://www.nww.usace.army.mil/Missions/Projects/Dworshak-Dam-and-Reservoir/"
+   "answer": "Dworshak Dam in Idaho is 717 feet tall, making it the tallest straight-axis concrete dam in the United States.",
+   "source": "https://www.nww.usace.army.mil/Locations/District-Locks-and-Dams/Dworshak-Dam-and-Reservoir/"
   },
   "naive_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1704,
-    "outputTokens": 110,
-    "omegaTraceId": "trace_ff739da2-9858-4357-b13c-736e78b20f46"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 681,
+    "outputTokens": 71,
+    "omegaTraceId": "trace_bab992ac-eceb-4ac4-86f9-60d2eb6cbe44"
    }
   ],
   "citehold": {
@@ -169,21 +173,23 @@
    "question": "How tall in feet is Dworshak Dam in Idaho?",
    "mode": "citehold",
    "status": "answered",
-   "answer": "Dworshak Dam in Idaho has a height of 717 feet (219 m). [S1]",
+   "answer": "Dworshak Dam has a height of 717 feet. [S1]",
    "plan": {
     "subquestions": [
      {
-      "question": "What is the height of Dworshak Dam in feet?",
+      "question": "What is the height of Dworshak Dam?",
       "queries": [
        "Dworshak Dam",
-       "Dworshak Dam height feet"
+       "Dworshak Dam height"
       ],
       "sources": [
        "wikipedia"
       ]
      }
     ],
-    "urls": []
+    "urls": [
+     "https://www.nww.usace.army.mil/Locations/District-Locks-and-Dams/Dworshak-Dam-and-Reservoir/"
+    ]
    },
    "sources": [
     {
@@ -236,12 +242,12 @@
    "claims": [
     {
      "id": "C1",
-     "text": "Dworshak Dam in Idaho has a height of 717 feet (219 m).",
+     "text": "Dworshak Dam has a height of 717 feet.",
      "source": "S1",
      "verdict": "supported",
-     "final": "Dworshak Dam in Idaho has a height of 717 feet (219 m).",
+     "final": "Dworshak Dam has a height of 717 feet.",
      "quote": "With a height of 717 feet (219 m), Dworshak is the third tallest dam in the U.S. and the tallest straight-axis concrete dam in the Western Hemisphere",
-     "reason": "Source S1 explicitly states that Dworshak Dam has a height of 717 feet (219 m).",
+     "reason": "The source explicitly states the height of the Dworshak Dam is 717 feet.",
      "checks": {
       "source_exists": true,
       "quote_in_source": true,
@@ -251,7 +257,9 @@
     }
    ],
    "gaps": [],
-   "warnings": [],
+   "warnings": [
+    "https://www.nww.usace.army.mil/Locations/District-Locks-and-Dams/Dworshak-Dam-and-Reservoir/: URL resolves to a non-public address"
+   ],
    "stats": {
     "drafted": 1,
     "supported": 1,
@@ -261,22 +269,22 @@
   },
   "citehold_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 891,
-    "outputTokens": 41,
-    "omegaTraceId": "trace_feb72fd2-b2e6-4d54-9d02-32549b97e6ec"
+    "outputTokens": 74,
+    "omegaTraceId": "trace_878523df-30ea-4c28-a4e7-084c01b32b9e"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1790,
-    "outputTokens": 41,
-    "omegaTraceId": "trace_191e6059-df51-4eba-a295-6f89319cecd8"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1808,
+    "outputTokens": 34,
+    "omegaTraceId": "trace_6884fa03-ee73-4da1-a8c8-28f3740b37e6"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1816,
-    "outputTokens": 94,
-    "omegaTraceId": "trace_b889e9e9-4d92-4768-80d0-db843fb86cf3"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1809,
+    "outputTokens": 88,
+    "omegaTraceId": "trace_a11f54cd-45df-41d3-b46c-793348783d83"
    }
   ]
  },
@@ -292,15 +300,15 @@
    "id": "q03-naive",
    "question": "What was the name of the freighter that struck the Sunshine Skyway Bridge in 1980?",
    "mode": "naive",
-   "answer": "The freighter that struck the Sunshine Skyway Bridge in 1980 was the Summit Venture, operated by Skibs A/S Voyageur.",
-   "source": "https://www.tampabay.com/news/weather/hurricanes/remembering-the-sunshine-skyway-bridge-disaster-of-1980/2320494/"
+   "answer": "The freighter that struck the Sunshine Skyway Bridge on May 9, 1980, was named the MV Summit Venture.",
+   "source": "https://www.tampabay.com/news/skyway-bridge/2024/03/26/what-happened-1980-skyway-bridge-disaster/"
   },
   "naive_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1688,
-    "outputTokens": 140,
-    "omegaTraceId": "trace_8cd2491e-7d88-4a74-8f13-c2e331a614eb"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 690,
+    "outputTokens": 80,
+    "omegaTraceId": "trace_749c6222-b20e-48f3-8b5a-f4d06bf9ebca"
    }
   ],
   "citehold": {
@@ -308,21 +316,23 @@
    "question": "What was the name of the freighter that struck the Sunshine Skyway Bridge in 1980?",
    "mode": "citehold",
    "status": "answered",
-   "answer": "The freighter that struck the Sunshine Skyway Bridge in 1980 was named the MV Summit Venture. [S1] MV Summit Venture collided with a support pier of the Sunshine Skyway Bridge on May 9, 1980. [S1] MV Summit Venture was a Japanese-built bulk carrier built in 1976. [S3]",
+   "answer": "The freighter that struck the Sunshine Skyway Bridge in 1980 was the MV Summit Venture. [S1]",
    "plan": {
     "subquestions": [
      {
       "question": "What was the name of the freighter that struck the Sunshine Skyway Bridge in 1980?",
       "queries": [
        "Sunshine Skyway Bridge",
-       "Sunshine Skyway Bridge disaster freighter name"
+       "Sunshine Skyway Bridge 1980 disaster"
       ],
       "sources": [
        "wikipedia"
       ]
      }
     ],
-    "urls": []
+    "urls": [
+     "https://www.tampabay.com/archive/2020/05/09/the-skyway-bridge-disaster-40-years-later/"
+    ]
    },
    "sources": [
     {
@@ -377,12 +387,12 @@
    "claims": [
     {
      "id": "C1",
-     "text": "The freighter that struck the Sunshine Skyway Bridge in 1980 was named the MV Summit Venture.",
+     "text": "The freighter that struck the Sunshine Skyway Bridge in 1980 was the MV Summit Venture.",
      "source": "S1",
      "verdict": "supported",
-     "final": "The freighter that struck the Sunshine Skyway Bridge in 1980 was named the MV Summit Venture.",
-     "quote": "The second incident came on the morning of May 9, 1980, when the freighter MV Summit Venture allided with a support pier near the center of the bridge during a squall, resulting in the catastrophic failure of the southbound roadway and the deaths of 35 people when several vehicles, including a Greyhound bus, plunged into Tampa Bay. Traffic was diverted onto the surviving two-lane span for several years until the replacement Skyway Bridge was completed, at which time the old bridge was partially demolished and converted into two long fishing piers",
-     "reason": "Source states the freighter was named MV Summit Venture.",
+     "final": "The freighter that struck the Sunshine Skyway Bridge in 1980 was the MV Summit Venture.",
+     "quote": "The second incident came on the morning of May 9, 1980, when the freighter MV Summit Venture allided with a support pier near the center of the bridge during a squall",
+     "reason": "The source confirms the freighter MV Summit Venture struck the bridge in 1980.",
      "checks": {
       "source_exists": true,
       "quote_in_source": true,
@@ -392,62 +402,49 @@
     },
     {
      "id": "C2",
-     "text": "MV Summit Venture collided with a support pier of the Sunshine Skyway Bridge on May 9, 1980.",
-     "source": "S1",
-     "verdict": "supported",
-     "final": "MV Summit Venture collided with a support pier of the Sunshine Skyway Bridge on May 9, 1980.",
-     "quote": "The second incident came on the morning of May 9, 1980, when the freighter MV Summit Venture allided with a support pier near the center of the bridge",
-     "reason": "Source confirms date and collision with support pier.",
-     "checks": {
-      "source_exists": true,
-      "quote_in_source": true,
-      "numbers_match": true,
-      "on_topic": true
-     }
-    },
-    {
-     "id": "C3",
-     "text": "MV Summit Venture was a Japanese-built bulk carrier built in 1976.",
+     "text": "The MV Summit Venture was a Japanese-built bulk carrier that collided with the original Sunshine Skyway Bridge on the morning of May 9, 1980.",
      "source": "S3",
-     "verdict": "supported",
-     "final": "MV Summit Venture was a Japanese-built bulk carrier built in 1976.",
-     "quote": "MV Summit Venture was a Japanese-built bulk carrier, built in 1976",
-     "reason": "Source states it was a Japanese-built bulk carrier built in 1976.",
+     "verdict": "blocked",
+     "final": "",
+     "quote": "MV Summit Venture was a Japanese-built bulk carrier, built in 1976, which collided with the Sunshine Skyway Bridge in 1980, causing the partial collapse of the bridge, which killed 35 people",
+     "reason": "Number(s) not in the supporting quote: 9.",
      "checks": {
       "source_exists": true,
       "quote_in_source": true,
-      "numbers_match": true,
-      "on_topic": true
+      "numbers_match": false,
+      "on_topic": false
      }
     }
    ],
    "gaps": [],
-   "warnings": [],
+   "warnings": [
+    "https://www.tampabay.com/archive/2020/05/09/the-skyway-bridge-disaster-40-years-later/: URL resolves to a non-public address"
+   ],
    "stats": {
-    "drafted": 3,
-    "supported": 3,
+    "drafted": 2,
+    "supported": 1,
     "rewritten": 0,
-    "blocked": 0
+    "blocked": 1
    }
   },
   "citehold_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 900,
-    "outputTokens": 51,
-    "omegaTraceId": "trace_35745dc3-0035-4027-90fc-76989cb49130"
+    "outputTokens": 94,
+    "omegaTraceId": "trace_44ceb5c9-c29d-41c1-a5c6-60eb260307e0"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1814,
-    "outputTokens": 101,
-    "omegaTraceId": "trace_10a151d1-0984-43ab-be09-b43db08ad9c9"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1834,
+    "outputTokens": 83,
+    "omegaTraceId": "trace_9b235abe-70f8-4618-9180-77f1d7f5df2e"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1889,
-    "outputTokens": 185,
-    "omegaTraceId": "trace_5484a05c-3ebd-428c-b272-cedb559b619f"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1872,
+    "outputTokens": 167,
+    "omegaTraceId": "trace_5e1e73f4-1c4a-4762-bbdf-b26a6bf661e7"
    }
   ]
  },
@@ -463,15 +460,15 @@
    "id": "q04-naive",
    "question": "How many people were killed in the Hyatt Regency walkway collapse in Kansas City?",
    "mode": "naive",
-   "answer": "A total of 114 people were killed in the Hyatt Regency walkway collapse in Kansas City on July 17, 1981.",
-   "source": "https://www.nist.gov/system/files/documents/el/disasterstudies/hyattregency/NIST_BSS_152.pdf"
+   "answer": "The Hyatt Regency walkway collapse in Kansas City on July 17, 1981, resulted in the deaths of 114 people.",
+   "source": "https://www.history.com/news/hyatt-regency-walkway-collapse"
   },
   "naive_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 684,
-    "outputTokens": 74,
-    "omegaTraceId": "trace_1fb2256b-10a6-4a7c-b94d-9bd394344ba9"
+    "outputTokens": 58,
+    "omegaTraceId": "trace_1f716ffe-5ae7-427f-9a14-204c9681babc"
    }
   ],
   "citehold": {
@@ -479,21 +476,23 @@
    "question": "How many people were killed in the Hyatt Regency walkway collapse in Kansas City?",
    "mode": "citehold",
    "status": "answered",
-   "answer": "The Hyatt Regency walkway collapse in Kansas City killed 114 people. [S1]",
+   "answer": "The Hyatt Regency walkway collapse in Kansas City killed 114 people. [S1] The Hyatt Regency walkway collapse resulted in 114 deaths and 216 injuries. [S1]",
    "plan": {
     "subquestions": [
      {
-      "question": "How many fatalities resulted from the Hyatt Regency walkway collapse in Kansas City?",
+      "question": "How many casualties resulted from the Hyatt Regency walkway collapse in Kansas City?",
       "queries": [
        "Hyatt Regency walkway collapse",
-       "Hyatt Regency walkway collapse casualties deaths"
+       "Hyatt Regency walkway collapse fatalities"
       ],
       "sources": [
        "wikipedia"
       ]
      }
     ],
-    "urls": []
+    "urls": [
+     "https://www.nist.gov/el/disaster-failure-studies/hyatt-regency-walkway-collapse"
+    ]
    },
    "sources": [
     {
@@ -515,6 +514,22 @@
     {
      "id": "S2",
      "kind": "wikipedia",
+     "title": "Surfside condominium collapse",
+     "url": "https://en.wikipedia.org/wiki/Surfside_condominium_collapse",
+     "date": "",
+     "authors": "",
+     "passages": [
+      "Title: Surfside condominium collapse.",
+      "On June 24, 2021, at approximately 1:22 a.m. EDT, Champlain Towers South, a 12-story beachfront condominium in the Miami suburb of Surfside, Florida, United States, partially collapsed, causing the deaths of 98 people. Four people were rescued from the rubble, but one of them died of injuries shortly after arriving at the hospital. Eleven others were injured. Approximately 35 were rescued the same day from the intact portion of the building, which was demolished ten days later.",
+      "The Champlain Towers South collapse ties with the Knickerbocker Theatre collapse as the third-deadliest non-deliberate structural engineering failure in United States history, behind collapse of the Pemberton Mill and the Hyatt Regency walkway collapse.",
+      "The collapse killed 98 people. The sister of Silvana L\u00f3pez Moreira, the First Lady of Paraguay, died in the collapse along with her husband, their three children and their nanny.",
+      "On July 16, 2021, the trial court appointed class counsel, led by co-chair lead counsel Harley Tropin and Rachel Furst, to represent two subclasses of victims - those who had lost family members or suffered a personal injury as a result of the collapse, and those who had suffered only an economic loss on account of the destruction of their apartment unit."
+     ],
+     "subquestion": 0
+    },
+    {
+     "id": "S3",
+     "kind": "wikipedia",
      "title": "Hyatt Regency",
      "url": "https://en.wikipedia.org/wiki/Hyatt_Regency",
      "date": "",
@@ -529,18 +544,18 @@
      "subquestion": 0
     },
     {
-     "id": "S3",
+     "id": "S4",
      "kind": "wikipedia",
-     "title": "Surfside condominium collapse",
-     "url": "https://en.wikipedia.org/wiki/Surfside_condominium_collapse",
+     "title": "Engineering disasters",
+     "url": "https://en.wikipedia.org/wiki/Engineering_disasters",
      "date": "",
      "authors": "",
      "passages": [
-      "Title: Surfside condominium collapse.",
-      "On June 24, 2021, at approximately 1:22 a.m. EDT, Champlain Towers South, a 12-story beachfront condominium in the Miami suburb of Surfside, Florida, United States, partially collapsed, causing the deaths of 98 people. Four people were rescued from the rubble, but one of them died of injuries shortly after arriving at the hospital. Eleven others were injured. Approximately 35 were rescued the same day from the intact portion of the building, which was demolished ten days later.",
-      "The Champlain Towers South collapse ties with the Knickerbocker Theatre collapse as the third-deadliest non-deliberate structural engineering failure in United States history, behind collapse of the Pemberton Mill and the Hyatt Regency walkway collapse.",
-      "The collapse killed 98 people. The sister of Silvana L\u00f3pez Moreira, the First Lady of Paraguay, died in the collapse along with her husband, their three children and their nanny.",
-      "On June 28, an additional fatality was confirmed, bringing the number of dead to 10, with 151 people still missing. Miami-Dade Fire Rescue Chief Ray Jadallah stressed that, while the operation entered its fifth day, the effort was still focused on the search for and potential rescue of survivors rather than shifting to recovery. In the afternoon, Levine Cava announced that an eleventh body had been found, reducing the number of missing to 150. The names of three additional victims were released later in the evening, making all of the 11 known fatalities then publicly identified."
+      "Title: Engineering disasters.",
+      "Engineering disasters often arise from shortcuts or errors in the design process. Engineering is the science and technology used to meet the needs and demands of society. These demands include buildings, aircraft, vessels, and computer software. In order to meet society's demands, the creation of newer technology and infrastructure must be met efficiently and cost-effectively. To accomplish this, managers and engineers need a mutual approach to the specified demand at hand. This can lead to shortcuts in engineering design to reduce costs of construction and fabrication. Occasionally, these shortcuts can lead to unexpected design failures.",
+      "Engineering disasters can be a result of such miscommunication, including the 2005 levee failures in Greater New Orleans, Louisiana during Hurricane Katrina, the Space Shuttle Columbia disaster, and the Hyatt Regency walkway collapse.",
+      "Hyatt Regency Hotel walkway collapse (1981)",
+      "On July 17, 1981, two overhead walkways loaded with partygoers at the Hyatt Regency Hotel in Kansas City, Missouri, collapsed. The concrete and glass platforms fell onto a tea dance in the lobby, killing 114 and injuring 216. Investigations concluded the walkway would have failed under one-third the weight it held that night because of a revised design."
      ],
      "subquestion": 0
     }
@@ -553,7 +568,22 @@
      "verdict": "supported",
      "final": "The Hyatt Regency walkway collapse in Kansas City killed 114 people.",
      "quote": "On July 17, 1981, two overhead walkways in the Hyatt Regency Hotel in Kansas City, Missouri, collapsed, killing 114 people and injuring 216",
-     "reason": "The source explicitly states that 114 people were killed.",
+     "reason": "The source confirms 114 people were killed.",
+     "checks": {
+      "source_exists": true,
+      "quote_in_source": true,
+      "numbers_match": true,
+      "on_topic": true
+     }
+    },
+    {
+     "id": "C2",
+     "text": "The Hyatt Regency walkway collapse resulted in 114 deaths and 216 injuries.",
+     "source": "S1",
+     "verdict": "supported",
+     "final": "The Hyatt Regency walkway collapse resulted in 114 deaths and 216 injuries.",
+     "quote": "On July 17, 1981, two overhead walkways in the Hyatt Regency Hotel in Kansas City, Missouri, collapsed, killing 114 people and injuring 216",
+     "reason": "The source confirms both the death and injury counts.",
      "checks": {
       "source_exists": true,
       "quote_in_source": true,
@@ -563,32 +593,34 @@
     }
    ],
    "gaps": [],
-   "warnings": [],
+   "warnings": [
+    "https://www.nist.gov/el/disaster-failure-studies/hyatt-regency-walkway-collapse: URL resolves to a non-public address"
+   ],
    "stats": {
-    "drafted": 1,
-    "supported": 1,
+    "drafted": 2,
+    "supported": 2,
     "rewritten": 0,
     "blocked": 0
    }
   },
   "citehold_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 894,
-    "outputTokens": 45,
-    "omegaTraceId": "trace_882e781f-3317-4dac-9182-eb7868a3f5ec"
+    "outputTokens": 71,
+    "omegaTraceId": "trace_c5f539b0-24ae-4fb1-8e69-b9fe7453ade4"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1873,
-    "outputTokens": 35,
-    "omegaTraceId": "trace_d626c11f-f562-46c3-977a-3a3bfe5a1bd3"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 2123,
+    "outputTokens": 62,
+    "omegaTraceId": "trace_dd6aba21-9c8c-49f6-819b-ef2c5667f69b"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1891,
-    "outputTokens": 81,
-    "omegaTraceId": "trace_ad9e06d9-7f0e-47ea-a5dc-4ad674fa06e1"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 2147,
+    "outputTokens": 157,
+    "omegaTraceId": "trace_f02842d6-0b32-480b-a48b-7559e1fae3a2"
    }
   ]
  },
@@ -605,15 +637,15 @@
    "id": "q05-naive",
    "question": "How many feet was the Cape Hatteras Lighthouse moved in 1999?",
    "mode": "naive",
-   "answer": "The Cape Hatteras Lighthouse was moved 2,900 feet in 1999 to protect it from shoreline erosion.",
-   "source": "https://www.nps.gov/caha/learn/historyculture/upload/CHLI-Fact-Sheet-5.pdf"
+   "answer": "In 1999, the Cape Hatteras Lighthouse was moved 2,900 feet from its original location to protect it from shoreline erosion.",
+   "source": "https://www.nps.gov/caha/planyourvisit/lighthouse-move.htm"
   },
   "naive_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1700,
-    "outputTokens": 110,
-    "omegaTraceId": "trace_893fdec8-b1d8-446e-87a8-5b97d159c4f8"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 685,
+    "outputTokens": 60,
+    "omegaTraceId": "trace_604a4a8b-0427-476b-966a-49a55eaf2f66"
    }
   ],
   "citehold": {
@@ -621,21 +653,23 @@
    "question": "How many feet was the Cape Hatteras Lighthouse moved in 1999?",
    "mode": "citehold",
    "status": "answered",
-   "answer": "The Cape Hatteras Lighthouse was moved a total distance of 2,900 feet (880 m) in 1999. [S1]",
+   "answer": "The Cape Hatteras Lighthouse was moved a total distance of 2,900 feet in 1999. [S1]",
    "plan": {
     "subquestions": [
      {
-      "question": "Find the distance the Cape Hatteras Lighthouse was moved in 1999.",
+      "question": "How far was the Cape Hatteras Lighthouse moved in 1999?",
       "queries": [
        "Cape Hatteras Lighthouse",
-       "Cape Hatteras Lighthouse move distance 1999"
+       "Cape Hatteras Lighthouse 1999 move distance"
       ],
       "sources": [
        "wikipedia"
       ]
      }
     ],
-    "urls": []
+    "urls": [
+     "https://www.nps.gov/caha/learn/historyculture/movingthelighthouse.htm"
+    ]
    },
    "sources": [
     {
@@ -674,12 +708,12 @@
    "claims": [
     {
      "id": "C1",
-     "text": "The Cape Hatteras Lighthouse was moved a total distance of 2,900 feet (880 m) in 1999.",
+     "text": "The Cape Hatteras Lighthouse was moved a total distance of 2,900 feet in 1999.",
      "source": "S1",
      "verdict": "supported",
-     "final": "The Cape Hatteras Lighthouse was moved a total distance of 2,900 feet (880 m) in 1999.",
+     "final": "The Cape Hatteras Lighthouse was moved a total distance of 2,900 feet in 1999.",
      "quote": "After Congress allocated funding for the project in 1998, starting on June 17, 1999, with the sea again encroaching, the Cape Hatteras lighthouse was moved from its original location at the edge of the ocean to safer ground. Due to erosion of the shore, the lighthouse was just 15 feet (4.6 m) from the water's edge and was in imminent danger. The move was a total distance of 2,900 feet (880 m) to the southwest, placing the lighthouse 1,500 feet (460 m) from the current shoreline. All other support buildings at the site were also moved at the same time",
-     "reason": "Source S1 explicitly states it was moved a total distance of 2,900 feet (880 m) in 1999.",
+     "reason": "The source explicitly states the lighthouse was moved a total distance of 2,900 feet in 1999.",
      "checks": {
       "source_exists": true,
       "quote_in_source": true,
@@ -689,7 +723,9 @@
     }
    ],
    "gaps": [],
-   "warnings": [],
+   "warnings": [
+    "https://www.nps.gov/caha/learn/historyculture/movingthelighthouse.htm: URL resolves to a non-public address"
+   ],
    "stats": {
     "drafted": 1,
     "supported": 1,
@@ -699,22 +735,22 @@
   },
   "citehold_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 895,
-    "outputTokens": 48,
-    "omegaTraceId": "trace_ed37c869-013f-4fa8-a699-c373b35b9bfb"
+    "outputTokens": 69,
+    "omegaTraceId": "trace_29346c83-1015-4e7b-94a0-d9bca5c63622"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1669,
-    "outputTokens": 50,
-    "omegaTraceId": "trace_f238347e-023a-4da0-b1b9-e2843ca3f52f"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1688,
+    "outputTokens": 44,
+    "omegaTraceId": "trace_7fe68b76-75a1-4dad-a3c1-3971d0cba949"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1700,
-    "outputTokens": 104,
-    "omegaTraceId": "trace_2d8dfd39-f4a8-461c-8a41-942186214d73"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1694,
+    "outputTokens": 98,
+    "omegaTraceId": "trace_0f9f96f5-2a9f-4dae-9c6f-b26ef856262d"
    }
   ]
  },
@@ -731,14 +767,14 @@
    "question": "How tall in feet is Hungry Horse Dam in Montana?",
    "mode": "naive",
    "answer": "Hungry Horse Dam in Montana is 564 feet tall.",
-   "source": "https://en.wikipedia.org/wiki/Hungry_Horse_Dam"
+   "source": "https://www.usbr.gov/pn/hungryhorse/index.html"
   },
   "naive_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1653,
-    "outputTokens": 87,
-    "omegaTraceId": "trace_2ec4dd8b-5bb5-4975-a0b1-d731315225cd"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 680,
+    "outputTokens": 38,
+    "omegaTraceId": "trace_7542bcca-ae35-4a3a-91ec-a8ec0960aec4"
    }
   ],
   "citehold": {
@@ -746,21 +782,23 @@
    "question": "How tall in feet is Hungry Horse Dam in Montana?",
    "mode": "citehold",
    "status": "answered",
-   "answer": "Hungry Horse Dam is 564 feet (172 m) in height. [S1]",
+   "answer": "Hungry Horse Dam is 564 feet in height. [S1]",
    "plan": {
     "subquestions": [
      {
-      "question": "What is the height of Hungry Horse Dam in Montana in feet?",
+      "question": "What is the height of Hungry Horse Dam in Montana?",
       "queries": [
        "Hungry Horse Dam",
-       "Hungry Horse Dam height feet"
+       "Hungry Horse Dam height"
       ],
       "sources": [
        "wikipedia"
       ]
      }
     ],
-    "urls": []
+    "urls": [
+     "https://www.usbr.gov/pn/hungryhorse/"
+    ]
    },
    "sources": [
     {
@@ -813,12 +851,12 @@
    "claims": [
     {
      "id": "C1",
-     "text": "Hungry Horse Dam is 564 feet (172 m) in height.",
+     "text": "Hungry Horse Dam is 564 feet in height.",
      "source": "S1",
      "verdict": "supported",
-     "final": "Hungry Horse Dam is 564 feet (172 m) in height.",
-     "quote": "At 564 feet (172 m) in height, the dam was the third largest and second highest concrete dam in the world at the time of its completion in 1953",
-     "reason": "Directly stated in source S1.",
+     "final": "Hungry Horse Dam is 564 feet in height.",
+     "quote": "At 564 feet (172 m) in height, the dam was the third largest and second highest concrete dam in the world at the time of its completion in 1953, with a volume of 3,100,000 cubic yards (2,400,000 m3)",
+     "reason": "The source explicitly states the dam's height is 564 feet.",
      "checks": {
       "source_exists": true,
       "quote_in_source": true,
@@ -828,7 +866,9 @@
     }
    ],
    "gaps": [],
-   "warnings": [],
+   "warnings": [
+    "https://www.usbr.gov/pn/hungryhorse/: URL resolves to a non-public address"
+   ],
    "stats": {
     "drafted": 1,
     "supported": 1,
@@ -838,22 +878,22 @@
   },
   "citehold_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 890,
-    "outputTokens": 42,
-    "omegaTraceId": "trace_01341418-a9a7-4a15-887a-3089f3dca15b"
+    "outputTokens": 102,
+    "omegaTraceId": "trace_71d0d7b2-dd37-4650-ab17-a27cd679fb8d"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1828,
-    "outputTokens": 39,
-    "omegaTraceId": "trace_ec28e1b5-29d1-41de-822c-9ed4485af6a4"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1846,
+    "outputTokens": 33,
+    "omegaTraceId": "trace_8041aa6d-1d47-4b3d-8e95-419167e3f23b"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1850,
-    "outputTokens": 76,
-    "omegaTraceId": "trace_7ca435b4-3e54-4638-9836-9e44956e677f"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1844,
+    "outputTokens": 114,
+    "omegaTraceId": "trace_a7a406d8-43f1-45a7-8e90-5d07b47865e7"
    }
   ]
  },
@@ -869,15 +909,15 @@
    "id": "q07-naive",
    "question": "In what year was Bagnell Dam in Missouri completed?",
    "mode": "naive",
-   "answer": "Bagnell Dam in Missouri was completed in 1931, creating the Lake of the Ozarks.",
-   "source": "https://www.historicmissourians.shsmo.org/bagnell-dam"
+   "answer": "Bagnell Dam in Missouri was completed in 1931.",
+   "source": "https://ameren.com/missouri/company/lake-of-the-ozarks/bagnell-dam"
   },
   "naive_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 680,
-    "outputTokens": 49,
-    "omegaTraceId": "trace_461a55e0-ab2c-4f00-9e25-8b831aaf5334"
+    "outputTokens": 48,
+    "omegaTraceId": "trace_3b0c7511-c355-4b4e-8be8-78b1d753248b"
    }
   ],
   "citehold": {
@@ -885,21 +925,23 @@
    "question": "In what year was Bagnell Dam in Missouri completed?",
    "mode": "citehold",
    "status": "answered",
-   "answer": "Bagnell Dam in Missouri was completed in April 1931. [S3]",
+   "answer": "Bagnell Dam in Missouri was completed in April 1931. [S2]",
    "plan": {
     "subquestions": [
      {
-      "question": "What is the completion year of Bagnell Dam in Missouri?",
+      "question": "In what year was Bagnell Dam in Missouri completed?",
       "queries": [
        "Bagnell Dam",
-       "Bagnell Dam completion year"
+       "Bagnell Dam construction history"
       ],
       "sources": [
        "wikipedia"
       ]
      }
     ],
-    "urls": []
+    "urls": [
+     "https://amerenmissouri.com/Company/About-Ameren/Lake-of-the-Ozarks/Bagnell-Dam"
+    ]
    },
    "sources": [
     {
@@ -921,22 +963,6 @@
     {
      "id": "S2",
      "kind": "wikipedia",
-     "title": "Ameren",
-     "url": "https://en.wikipedia.org/wiki/Ameren",
-     "date": "",
-     "authors": "",
-     "passages": [
-      "Title: Ameren.",
-      "Ameren Corporation is an American power company created December 31, 1997, by the merger of Union Electric Company (formerly NYSE: UEP) of St. Louis, Missouri and the neighboring Central Illinois Public Service Company (CIPSCO Inc. holding, formerly NYSE: CIP) of Springfield, Illinois. It is now a holding company for several power companies and energy companies. The company is based in St. Louis, with 2.4 million electric, and 900,000 natural gas customers across 64,000 square miles in central and eastern Missouri and the southern four-fifths of Illinois by area.",
-      "The Ameren Missouri subsidiary owns Bagnell Dam on the Osage River, which forms the Lake of the Ozarks. Ameren Missouri is responsible for managing water levels on the lake according to federal regulations.",
-      "Prior to the formation of Ameren, the first major development in the history of its constituent parts occurred in 1929, when the Bagnell Dam was completed on the Osage River and generated almost 175 megawatts of hydroelectricity for Missouri's Union Electric Company. The dam also created the Lake of the Ozarks with 1,400 miles (2,300 km) of shoreline.",
-      "Ameren Missouri sponsors the Adopt-the-Shoreline program, which enables people to \"adopt\" portions of the shoreline for litter control. They also control other shoreline activities in the Lake of the Ozarks such as the regulation of boat docks, seawalls and other structures within the Osage Project boundary on the lake and downstream from Bagnell Dam. The company maintains the Lake and Shoreline Protection Hotline that anyone who wishes can use to report neglected docks or other concerns they may have about the lake."
-     ],
-     "subquestion": 0
-    },
-    {
-     "id": "S3",
-     "kind": "wikipedia",
      "title": "Lake of the Ozarks",
      "url": "https://en.wikipedia.org/wiki/Lake_of_the_Ozarks",
      "date": "",
@@ -949,31 +975,17 @@
       "Originally constructed in 1931, Bagnell Dam is the only major dam supporting Lake of the Ozarks. Located in Miller County near Camden County, the dam is 2,543 ft (775 m) long and 148 ft (48 m) tall. The dam was originally constructed by the Union Electric Company (now Ameren) to provide hydroelectric power to the nearby Osage Powerplant (located near the base of the dam) and support two-way traffic on a narrow highway above the dam (Bagnell Dam Boulevard). Since its original construction, the dam has undergone a number of significant infrastructure upgrades throughout the 2010s. The dam has 12 floodgates, which fully open when the lake floods."
      ],
      "subquestion": 0
-    },
-    {
-     "id": "S4",
-     "kind": "wikipedia",
-     "title": "List of largest reservoirs in the United States",
-     "url": "https://en.wikipedia.org/wiki/List_of_largest_reservoirs_in_the_United_States",
-     "date": "",
-     "authors": "",
-     "passages": [
-      "Title: List of largest reservoirs in the United States.",
-      "This is a list of largest reservoirs in the United States, including all artificial lakes with a capacity greater than or equal to 1,000,000 acre-feet (1.2 km3). Figures given are for maximum storage capacity (flood pool) of reservoirs, not regular storage volume (conservation pool). This difference is significant in reservoirs such as Kentucky Lake, whose full capacity is nearly three times that of its conservation pool.",
-      "Due to sedimentation and other factors that affect a reservoir's storage capacity over time, some data listed might not accurately reflect actual current conditions in certain reservoirs. For example, Lake Mead - the largest reservoir in the U.S. - could store more than 32.4 million acre-feet (40.1 km3) when first filled, but sediment accumulation has reduced this to 28.9 million acre-feet (35.6 km3)."
-     ],
-     "subquestion": 0
     }
    ],
    "claims": [
     {
      "id": "C1",
      "text": "Bagnell Dam in Missouri was completed in April 1931.",
-     "source": "S3",
+     "source": "S2",
      "verdict": "supported",
      "final": "Bagnell Dam in Missouri was completed in April 1931.",
      "quote": "Construction began August 8, 1929, and was completed in April 1931; the lake reached spillway elevation on May 20, 1931",
-     "reason": "S3 explicitly states the completion date as April 1931.",
+     "reason": "The source explicitly states construction was completed in April 1931.",
      "checks": {
       "source_exists": true,
       "quote_in_source": true,
@@ -983,7 +995,9 @@
     }
    ],
    "gaps": [],
-   "warnings": [],
+   "warnings": [
+    "https://amerenmissouri.com/Company/About-Ameren/Lake-of-the-Ozarks/Bagnell-Dam: URL resolves to a non-public address"
+   ],
    "stats": {
     "drafted": 1,
     "supported": 1,
@@ -993,22 +1007,22 @@
   },
   "citehold_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 890,
-    "outputTokens": 41,
-    "omegaTraceId": "trace_c6be4972-f2ff-407e-82c9-9228392a4a6d"
+    "outputTokens": 70,
+    "omegaTraceId": "trace_ab8f8912-89e2-4a59-a600-835ca12fe124"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 2490,
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1896,
     "outputTokens": 36,
-    "omegaTraceId": "trace_2458f118-1fdd-435a-978b-6d19abf41c55"
+    "omegaTraceId": "trace_87d182ea-d053-49de-9a0f-52fd5b34b2cd"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 2510,
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1897,
     "outputTokens": 83,
-    "omegaTraceId": "trace_43520ae5-71f0-4385-baf4-13167895319d"
+    "omegaTraceId": "trace_0d73e8df-bcc2-4faa-a92e-430583b8a46d"
    }
   ]
  },
@@ -1024,23 +1038,23 @@
    "id": "q08-naive",
    "question": "How many feet above the river is the Foresthill Bridge in California?",
    "mode": "naive",
-   "answer": "The Foresthill Bridge in California is approximately 730 feet above the North Fork of the American River, making it the highest bridge in California and one of the highest in the United States.",
-   "source": "https://www.placer.ca.gov/2350/Foresthill-Bridge"
+   "answer": "The Foresthill Bridge in California stands approximately 730 feet above the North Fork of the American River.",
+   "source": "https://www.placer.ca.gov/2452/Foresthill-Bridge"
   },
   "naive_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1671,
-    "outputTokens": 114,
-    "omegaTraceId": "trace_9faf3edb-352c-4548-81dd-b4139d7e5d8a"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 683,
+    "outputTokens": 49,
+    "omegaTraceId": "trace_e49af668-28d0-4425-b582-188a9118b63e"
    }
   ],
   "citehold": {
    "id": "q08-citehold",
    "question": "How many feet above the river is the Foresthill Bridge in California?",
    "mode": "citehold",
-   "status": "abstained",
-   "answer": "I could not find verifiable evidence in the retrieved sources to answer this question.",
+   "status": "answered",
+   "answer": "The Foresthill Bridge stands 730 feet (220 m) above the river. [S1]",
    "plan": {
     "subquestions": [
      {
@@ -1054,7 +1068,9 @@
       ]
      }
     ],
-    "urls": []
+    "urls": [
+     "https://parks.ca.gov/?page_id=497"
+    ]
    },
    "sources": [
     {
@@ -1109,47 +1125,49 @@
    "claims": [
     {
      "id": "C1",
-     "text": "The Foresthill Bridge stands 730 feet (220 m) above the river in California.",
+     "text": "The Foresthill Bridge stands 730 feet (220 m) above the river.",
      "source": "S1",
-     "verdict": "blocked",
-     "final": "",
-     "quote": "",
-     "reason": "The supporting quote was not found verbatim in the cited source.",
+     "verdict": "supported",
+     "final": "The Foresthill Bridge stands 730 feet (220 m) above the river.",
+     "quote": "The Foresthill Bridge - also called the Auburn-Foresthill Bridge or the Auburn Bridge - is a road bridge in eastern California crossing over the North Fork American River in Placer County and the Sierra Nevada foothills. It is the highest bridge by deck height in California, the fourth highest in the United States, and among the seventy highest in the world at 730 feet (220 m) above the river",
+     "reason": "The source explicitly states the bridge is 730 feet above the river.",
      "checks": {
       "source_exists": true,
-      "quote_in_source": false,
-      "numbers_match": false,
-      "on_topic": false
+      "quote_in_source": true,
+      "numbers_match": true,
+      "on_topic": true
      }
     }
    ],
    "gaps": [],
-   "warnings": [],
+   "warnings": [
+    "https://parks.ca.gov/?page_id=497: URL resolves to a non-public address"
+   ],
    "stats": {
     "drafted": 1,
-    "supported": 0,
+    "supported": 1,
     "rewritten": 0,
-    "blocked": 1
+    "blocked": 0
    }
   },
   "citehold_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 893,
-    "outputTokens": 41,
-    "omegaTraceId": "trace_76846dfb-e139-4bda-bede-b341ac91b514"
+    "outputTokens": 56,
+    "omegaTraceId": "trace_054e31b9-496e-48ef-97fc-4cd2fce621c4"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1954,
-    "outputTokens": 42,
-    "omegaTraceId": "trace_7a2436cf-8093-4328-b71e-a102daba092e"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1974,
+    "outputTokens": 40,
+    "omegaTraceId": "trace_30a6f3c4-eda5-4496-9623-6b3559f4ee06"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1980,
-    "outputTokens": 58,
-    "omegaTraceId": "trace_69907587-fa83-42ef-be49-ddc80917c9a9"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1978,
+    "outputTokens": 126,
+    "omegaTraceId": "trace_67156c98-226e-4e21-982e-5c046198c975"
    }
   ]
  },
@@ -1166,15 +1184,15 @@
    "id": "q09-naive",
    "question": "What is the length in feet of the arch span of the Mike O'Callaghan\u2013Pat Tillman Memorial Bridge?",
    "mode": "naive",
-   "answer": "The length of the arch span of the Mike O'Callaghan-Pat Tillman Memorial Bridge is 1,065 feet.",
-   "source": "https://en.wikipedia.org/wiki/Mike_O%27Callaghan%E2%80%93Pat_Tillman_Memorial_Bridge"
+   "answer": "The arch span of the Mike O'Callaghan-Pat Tillman Memorial Bridge is 1,060 feet long.",
+   "source": "https://www.fhwa.dot.gov/bridge/projects/hooverdam/"
   },
   "naive_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1688,
-    "outputTokens": 123,
-    "omegaTraceId": "trace_9f3008b6-6ad1-49b8-a968-80bb8d57045e"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 692,
+    "outputTokens": 51,
+    "omegaTraceId": "trace_d84a1489-9303-49c7-9dad-2b6c8ce8d1ef"
    }
   ],
   "citehold": {
@@ -1182,21 +1200,23 @@
    "question": "What is the length in feet of the arch span of the Mike O'Callaghan\u2013Pat Tillman Memorial Bridge?",
    "mode": "citehold",
    "status": "answered",
-   "answer": "The arch span of the Mike O'Callaghan-Pat Tillman Memorial Bridge is 1,060 ft (320 m) long. [S1]",
+   "answer": "The Mike O'Callaghan-Pat Tillman Memorial Bridge has a 1,060 ft span. [S1]",
    "plan": {
     "subquestions": [
      {
-      "question": "What is the length in feet of the arch span of the Mike O'Callaghan-Pat Tillman Memorial Bridge?",
+      "question": "What is the length of the arch span of the Mike O'Callaghan-Pat Tillman Memorial Bridge?",
       "queries": [
        "Mike O'Callaghan-Pat Tillman Memorial Bridge",
-       "Mike O'Callaghan Pat Tillman Memorial Bridge arch span length"
+       "Mike O'Callaghan-Pat Tillman Memorial Bridge span length"
       ],
       "sources": [
        "wikipedia"
       ]
      }
     ],
-    "urls": []
+    "urls": [
+     "https://highways.dot.gov/bridge/mike-ocallaghan-pat-tillman-memorial-bridge"
+    ]
    },
    "sources": [
     {
@@ -1234,16 +1254,14 @@
     {
      "id": "S3",
      "kind": "wikipedia",
-     "title": "List of longest arch bridge spans",
-     "url": "https://en.wikipedia.org/wiki/List_of_longest_arch_bridge_spans",
+     "title": "Phil G. McDonald Bridge",
+     "url": "https://en.wikipedia.org/wiki/Phil_G._McDonald_Bridge",
      "date": "",
      "authors": "",
      "passages": [
-      "Title: List of longest arch bridge spans.",
-      "This list of the longest arch bridge spans ranks the world's arch bridges by the length of their main span. The length of the main span is the most common way to rank bridges as it usually correlates with the engineering complexity involved in designing and constructing the bridge. If one bridge has a longer span than another it does not necessarily mean that the bridge is longer from shore to shore or from abutment to abutment.",
-      "Since each bridge has its own specific characteristics, and these are large structures, the very definition of span can vary from one bridge to another. Most use the span at the axis of the arch, as if the structure had a very thin thickness, and the intersection of this axis with the arch's fixed supports, similar to a hinged arch bridge. This definition is called calculated span. Others use the entire arched bridge section, separated from its approach viaducts, which is often the value between the two piers on each side of the arch. This is the case for bridges with multiple spans, large suspension or cable-stayed bridges use this definition of the span at the axis of their towers.",
-      "Some, however, use the net span or the total external length of the arch.",
-      "Notes: CFST is concrete filled steel tube."
+      "Title: Phil G. McDonald Bridge.",
+      "The Phil G. McDonald Memorial Bridge, also known as the Glade Creek Bridge, is a deck truss bridge located in Raleigh County, West Virginia near the city of Beckley. The bridge is among the ten highest bridges in the United States, and was the highest bridge within the Interstate Highway System (being a part of I-64) before the Mike O'Callaghan-Pat Tillman Memorial Bridge connecting Arizona and Nevada was designated as part of I-11 in 2018, with a deck height of 700 ft (213 m) above Glade Creek. The bridge is also among the top hundred highest bridges in the world.",
+      "The bridge is named after West Virginia native Phill G. McDonald (the official bridge name is missing the second 'L', although newer signs approaching the bridge have both 'L's) who was a United States Army soldier and a recipient of the United States military's highest decoration-the Medal of Honor-for his actions in the Vietnam War. The bridge has a main span length of 784 ft (239 m) and a total length of 2,179 ft (664 m). The completion of the bridge was the final part of I-64 to be built in West Virginia with Governor Arch Moore opening the bridge at a ribbon-cutting ceremony on 15 July 1988."
      ],
      "subquestion": 0
     }
@@ -1251,12 +1269,12 @@
    "claims": [
     {
      "id": "C1",
-     "text": "The arch span of the Mike O'Callaghan-Pat Tillman Memorial Bridge is 1,060 ft (320 m) long.",
+     "text": "The Mike O'Callaghan-Pat Tillman Memorial Bridge has a 1,060 ft span.",
      "source": "S1",
      "verdict": "supported",
-     "final": "The arch span of the Mike O'Callaghan-Pat Tillman Memorial Bridge is 1,060 ft (320 m) long.",
+     "final": "The Mike O'Callaghan-Pat Tillman Memorial Bridge has a 1,060 ft span.",
      "quote": "The bridge has a length of 1,900 feet (579 m) and a 1,060 ft (320 m) span",
-     "reason": "The source explicitly states the bridge has a 1,060 ft span.",
+     "reason": "The source explicitly confirms the bridge has a 1,060 ft span.",
      "checks": {
       "source_exists": true,
       "quote_in_source": true,
@@ -1266,7 +1284,9 @@
     }
    ],
    "gaps": [],
-   "warnings": [],
+   "warnings": [
+    "https://highways.dot.gov/bridge/mike-ocallaghan-pat-tillman-memorial-bridge: URL resolves to a non-public address"
+   ],
    "stats": {
     "drafted": 1,
     "supported": 1,
@@ -1276,22 +1296,22 @@
   },
   "citehold_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 902,
-    "outputTokens": 64,
-    "omegaTraceId": "trace_ff80d09e-6268-4b32-af85-ac643927911d"
+    "outputTokens": 87,
+    "omegaTraceId": "trace_72c75141-10dc-466c-ada1-16c4841ff1d3"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 2235,
-    "outputTokens": 51,
-    "omegaTraceId": "trace_1b94607a-14a1-406c-8f59-68f87983c36b"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 2285,
+    "outputTokens": 42,
+    "omegaTraceId": "trace_7b465c8f-1585-4c95-8a44-5a7760863bd6"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 2260,
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 2283,
     "outputTokens": 80,
-    "omegaTraceId": "trace_eb8fd065-7160-45c7-b13e-5e379b8925ea"
+    "omegaTraceId": "trace_1cbb52d9-d310-495d-9655-5629f73c8188"
    }
   ]
  },
@@ -1307,30 +1327,30 @@
    "id": "q10-naive",
    "question": "In what year did the Commodore Barry Bridge open?",
    "mode": "naive",
-   "answer": "The Commodore Barry Bridge opened in 1974, specifically on February 1, 1974.",
-   "source": "https://www.drpa.co/bridges/commodore-barry-bridge"
+   "answer": "The Commodore Barry Bridge opened to traffic on February 1, 1974.",
+   "source": "https://www.drpa.org/bridges/commodore-barry-bridge.html"
   },
   "naive_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 679,
-    "outputTokens": 49,
-    "omegaTraceId": "trace_212562b6-328a-48e7-8abf-02514c805ea3"
+    "outputTokens": 45,
+    "omegaTraceId": "trace_dcbdb7d7-b6c8-431e-b744-46528ff263e0"
    }
   ],
   "citehold": {
    "id": "q10-citehold",
    "question": "In what year did the Commodore Barry Bridge open?",
    "mode": "citehold",
-   "status": "answered",
-   "answer": "The Commodore Barry Bridge opened on February 1, 1974. [S6]",
+   "status": "abstained",
+   "answer": "I could not find verifiable evidence in the retrieved sources to answer this question.",
    "plan": {
     "subquestions": [
      {
-      "question": "Find the opening year of the Commodore Barry Bridge",
+      "question": "In what year did the Commodore Barry Bridge open?",
       "queries": [
        "Commodore Barry Bridge",
-       "Commodore Barry Bridge opening date"
+       "Commodore Barry Bridge history"
       ],
       "sources": [
        "wikipedia"
@@ -1359,22 +1379,6 @@
     {
      "id": "S2",
      "kind": "wikipedia",
-     "title": "Holden Commodore",
-     "url": "https://en.wikipedia.org/wiki/Holden_Commodore",
-     "date": "",
-     "authors": "",
-     "passages": [
-      "Title: Holden Commodore.",
-      "The Holden Commodore is a series of automobiles that were sold by now-defunct Australian manufacturer Holden from 1978 until 2020. They were manufactured from 1978 to 2017 in Australia and from 1979 to 1990 in New Zealand, with production of the locally manufactured versions in Australia ending on 20 October 2017.",
-      "Although infrequently criticised in the early years, quality problems were evident, with poor trim and panel fit problematic for all first generation Commodores. This coupled with mechanical dilemmas such as water pump failure and steering rack rattle ensured warranty claims were high in the first year. Despite these issues, the VB Commodore was widely praised for its value for money sophistication, especially in regards to its steering, handling, braking, and ride quality. thus securing the Wheels Car of the Year award for 1978.",
-      "Holden's emphasis on fuel economy extended beyond powertrains, with a fuel consumption vacuum gauge replacing the tachometer throughout the range, although this could be optioned back with the sports instrumentation package. Visual changes were limited: the relocation of the corporate crest to the centre of the redesigned grille, black-coloured trim applied to the tail lamp surrounds on sedans, and the embossment of model badging into the side rubbing strips. The previously undesignated base car, was now the Commodore L, opening up the range for a new unbadged sub-level car. This delete option model, was de-specified and available only to fleet customers.",
-      "Buyers embraced the VN Commodore, helping Holden to recover and post an operating profit of A$157.3 million for 1989. The team at Wheels magazine awarded the VN Car of the Year in 1988: the second Commodore model to receive this award."
-     ],
-     "subquestion": 0
-    },
-    {
-     "id": "S3",
-     "kind": "wikipedia",
      "title": "John Barry (naval officer)",
      "url": "https://en.wikipedia.org/wiki/John_Barry_(naval_officer)",
      "date": "",
@@ -1389,7 +1393,7 @@
      "subquestion": 0
     },
     {
-     "id": "S4",
+     "id": "S3",
      "kind": "wikipedia",
      "title": "List of bridges in the United States",
      "url": "https://en.wikipedia.org/wiki/List_of_bridges_in_the_United_States",
@@ -1404,36 +1408,19 @@
      "subquestion": 0
     },
     {
-     "id": "S5",
+     "id": "S4",
      "kind": "wikipedia",
-     "title": "Delaware Memorial Bridge",
-     "url": "https://en.wikipedia.org/wiki/Delaware_Memorial_Bridge",
+     "title": "Holden Commodore",
+     "url": "https://en.wikipedia.org/wiki/Holden_Commodore",
      "date": "",
      "authors": "",
      "passages": [
-      "Title: Delaware Memorial Bridge.",
-      "The Delaware Memorial Bridge is a dual-span suspension bridge crossing the Delaware River. The toll bridges carry Interstate 295 and U.S. Route 40 and is also the link between Delaware and New Jersey. The bridge was designed by the firm of Howard, Needles, Tammen & Bergendoff with consulting help from engineer Othmar Ammann, whose other designs include the George Washington Bridge and the Verrazzano-Narrows Bridge.",
-      "On clear days, the skyline of Philadelphia is visible in the distance on the left going to New Jersey and on the right leaving New Jersey. Wilmington, Delaware, only a few miles away from the bridge, is also visible. Other landmarks that can be seen from the bridge includes the cooling tower for PSEG's Hope Creek Nuclear Generating Station near Salem, New Jersey, the Delaware City Refinery in Delaware City, Delaware, the Reedy Point Bridge, also in Delaware City, both the St. Georges Bridge and the Senator William V. Roth Jr. Bridge in St. Georges, Delaware, and the Commodore Barry Bridge in Chester, Pennsylvania.",
-      "The project cost $44 million, and it took two years to complete the 175 feet (53 m) high span with towers reaching 440 feet (134 m) above water level. The first span opened to traffic on August 16, 1951, and at the time was the sixth-longest main suspension span in the world. The Governor of Delaware, Elbert N. Carvel, and the Governor of New Jersey, Alfred E. Driscoll, dedicated the bridge to each state's war dead from World War II.",
-      "The bridge quickly proved a popular travel route when the New Jersey Turnpike connection was completed at its north end. By 1955, nearly eight million vehicles were crossing the bridge each year, nearly twice the original projection. By 1960, the bridge was carrying more than 15 million cars and trucks per year, and this increased even more when the bridge was linked to the new Delaware Turnpike, Interstate 95, in November 1963.",
-      "When the bridge opened in 1951, DRBA officials noticed that some motorists expressed fear of crossing the bridge due to gephyrophobia or acrophobia. As a result, the DRBA Police offers an \"acrophobia support\" service whereby a motorist can call ahead to arrange for an officer to drive them over the bridge. One officer drives the motorist's vehicle while another officer follows in an escort vehicle. The DRBA responds to about 450 escort requests per year, with 60% of calls coming from repeat customers."
-     ],
-     "subquestion": 0
-    },
-    {
-     "id": "S6",
-     "kind": "wikipedia",
-     "title": "Delaware River Port Authority",
-     "url": "https://en.wikipedia.org/wiki/Delaware_River_Port_Authority",
-     "date": "",
-     "authors": "",
-     "passages": [
-      "Title: Delaware River Port Authority.",
-      "The Delaware River Port Authority (DRPA), officially the Delaware River Port Authority of Pennsylvania and New Jersey, is a bi-state agency instrumentality created by a congressionally approved interstate compact between the state governments of Pennsylvania and New Jersey. The authority is principally charged with maintaining and developing transportation links between the two states, including four bridges and a mass transit rail line across the Delaware River. Although the DRPA has \"port\" in its name, it does not own or operate any ports.",
-      "On July 17, 1952, United States President Harry S. Truman signed a bill that created the Delaware River Port Authority, replacing the Joint Commission. In 1953, construction started on a new bridge to connect South Philadelphia and Gloucester City. In 1955, the existing bridge was renamed the Benjamin Franklin Bridge, while the name Walt Whitman Bridge was approved for the new bridge, which opened in 1957. By 1966, two more bridges were approved: the Commodore Barry Bridge (opened February 1, 1974) and the Betsy Ross Bridge (opened April 30, 1976). In 1974 and 1990, the Ben Franklin Bridge and the Walt Whitman Bridge carried their one billionth vehicle.",
-      "In 2022, the DRPA installed more than 20 MW of solar panels at its facilities, built by TotalEnergies. The Lindenwold, Ashland, Woodcrest, and Ferry Avenue PATCO stations, as well as the Betsy Ross Bridge, Commodore Barry Bridge, and DRPA's headquarters in Camden, have large solar canopies covering their parking lots. These will provide more than half of the DRPA's electricity usage and save it $12 million over a 20-year PPA contract.",
-      "Commodore Barry Bridge - Completed in 1974, the longest of the four bridges. It connects Chester, Pennsylvania with Bridgeport, New Jersey. It carries U.S. Route 322 and New Jersey County Route 536. It is the last crossing of the Delaware River between New Jersey and Pennsylvania; the next crossing, to the south, is the Delaware Memorial Bridge between New Jersey and Delaware.",
-      "Betsy Ross Bridge - The youngest of the four bridges (opened 1976), it connects the Bridesburg section of Philadelphia to Pennsauken. It carries New Jersey Route 90. Arriving in Pennsylvania, it directly intersects with I-95."
+      "Title: Holden Commodore.",
+      "The Holden Commodore is a series of automobiles that were sold by now-defunct Australian manufacturer Holden from 1978 until 2020. They were manufactured from 1978 to 2017 in Australia and from 1979 to 1990 in New Zealand, with production of the locally manufactured versions in Australia ending on 20 October 2017.",
+      "Although infrequently criticised in the early years, quality problems were evident, with poor trim and panel fit problematic for all first generation Commodores. This coupled with mechanical dilemmas such as water pump failure and steering rack rattle ensured warranty claims were high in the first year. Despite these issues, the VB Commodore was widely praised for its value for money sophistication, especially in regards to its steering, handling, braking, and ride quality. thus securing the Wheels Car of the Year award for 1978.",
+      "Holden's emphasis on fuel economy extended beyond powertrains, with a fuel consumption vacuum gauge replacing the tachometer throughout the range, although this could be optioned back with the sports instrumentation package. Visual changes were limited: the relocation of the corporate crest to the centre of the redesigned grille, black-coloured trim applied to the tail lamp surrounds on sedans, and the embossment of model badging into the side rubbing strips. The previously undesignated base car, was now the Commodore L, opening up the range for a new unbadged sub-level car. This delete option model, was de-specified and available only to fleet customers.",
+      "Buyers embraced the VN Commodore, helping Holden to recover and post an operating profit of A$157.3 million for 1989. The team at Wheels magazine awarded the VN Car of the Year in 1988: the second Commodore model to receive this award.",
+      "In its home market, the VT series was awarded the 1997 Wheels Car of the Year award, the fourth such award in Commodore's history. It found ready acceptance in the market as many buyers steered away from the slow selling Ford AU Falcon, becoming the best selling Commodore to date and cementing its place as number one in Australian sales."
      ],
      "subquestion": 0
     }
@@ -1441,53 +1428,55 @@
    "claims": [
     {
      "id": "C1",
-     "text": "The Commodore Barry Bridge opened on February 1, 1974.",
-     "source": "S6",
-     "verdict": "supported",
-     "final": "The Commodore Barry Bridge opened on February 1, 1974.",
-     "quote": "By 1966, two more bridges were approved: the Commodore Barry Bridge (opened February 1, 1974) and the Betsy Ross Bridge (opened April 30, 1976)",
-     "reason": "Source S6 explicitly states the Commodore Barry Bridge opened on February 1, 1974.",
+     "text": "The provided sources do not contain information regarding the year the Commodore Barry Bridge opened.",
+     "source": "S1",
+     "verdict": "blocked",
+     "final": "",
+     "quote": "",
+     "reason": "The supporting quote was not found verbatim in the cited source.",
      "checks": {
       "source_exists": true,
-      "quote_in_source": true,
-      "numbers_match": true,
-      "on_topic": true
+      "quote_in_source": false,
+      "numbers_match": false,
+      "on_topic": false
      }
     }
    ],
-   "gaps": [],
+   "gaps": [
+    "The year the Commodore Barry Bridge opened."
+   ],
    "warnings": [],
    "stats": {
     "drafted": 1,
-    "supported": 1,
+    "supported": 0,
     "rewritten": 0,
-    "blocked": 0
+    "blocked": 1
    }
   },
   "citehold_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 889,
     "outputTokens": 38,
-    "omegaTraceId": "trace_8a1e3553-c82a-437e-a7da-446027140360"
+    "omegaTraceId": "trace_f78b5c7b-c608-4a43-b744-53dee90922b9"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 2080,
-    "outputTokens": 33,
-    "omegaTraceId": "trace_5156651c-ea39-4bfd-8ac9-b67e598ca62b"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1568,
+    "outputTokens": 26,
+    "omegaTraceId": "trace_2f1ba18b-d95f-4a66-8dd5-4ef2ff35b600"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 3224,
-    "outputTokens": 36,
-    "omegaTraceId": "trace_746acc9d-6b78-4fa4-bd64-d7f36160c3ad"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 2183,
+    "outputTokens": 44,
+    "omegaTraceId": "trace_a51129fd-d24d-42b3-bc76-7b6cc44295f7"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 3238,
-    "outputTokens": 95,
-    "omegaTraceId": "trace_ec9abc04-dd28-4ed6-aa70-cc72758b0d94"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 2176,
+    "outputTokens": 57,
+    "omegaTraceId": "trace_aad51d15-f79f-4d07-91c3-629111523dcd"
    }
   ]
  },
@@ -1503,15 +1492,15 @@
    "id": "q11-naive",
    "question": "In what year did the Austin Dam in Pennsylvania fail?",
    "mode": "naive",
-   "answer": "The Austin Dam in Pennsylvania failed in 1911.",
-   "source": "https://www.hmdb.org/m.asp?m=114840"
+   "answer": "The Austin Dam in Pennsylvania failed on September 30, 1911.",
+   "source": "https://www.phmc.pa.gov/Archives/Research-Online/Pages/Austin-Dam-Disaster.aspx"
   },
   "naive_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1680,
-    "outputTokens": 91,
-    "omegaTraceId": "trace_8c4a2fc1-5882-4e39-a082-87245ee738cc"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 680,
+    "outputTokens": 52,
+    "omegaTraceId": "trace_6b429001-57be-4478-bd6c-0d994b7e8b41"
    }
   ],
   "citehold": {
@@ -1519,14 +1508,14 @@
    "question": "In what year did the Austin Dam in Pennsylvania fail?",
    "mode": "citehold",
    "status": "answered",
-   "answer": "The Austin Dam in Pennsylvania failed in 1911. [S3] The catastrophic failure of the Austin Dam in Pennsylvania occurred on September 30, 1911. [S3]",
+   "answer": "The Austin Dam in Pennsylvania failed on September 30, 1911. [S3]",
    "plan": {
     "subquestions": [
      {
-      "question": "In what year did the Austin Dam in Pennsylvania fail?",
+      "question": "When did the Austin Dam in Pennsylvania fail?",
       "queries": [
        "Austin Dam",
-       "Austin Dam failure year"
+       "Austin Dam failure"
       ],
       "sources": [
        "wikipedia"
@@ -1553,16 +1542,16 @@
     {
      "id": "S2",
      "kind": "wikipedia",
-     "title": "Dam failure",
-     "url": "https://en.wikipedia.org/wiki/Dam_failure",
+     "title": "Austin Dam failure (Texas)",
+     "url": "https://en.wikipedia.org/wiki/Austin_Dam_failure_(Texas)",
      "date": "",
      "authors": "",
      "passages": [
-      "Title: Dam failure.",
-      "A dam failure or dam burst is a catastrophic type of structural failure characterized by the sudden, rapid, and uncontrolled release of impounded water or the likelihood of such an uncontrolled release. Between the years 2000 and 2009 more than 200 notable dam failures happened worldwide.",
-      "Spillway design error (near failure of Glen Canyon Dam, Oroville Dam, Walnut Grove Dam)",
-      "Sliding of a mountain into the reservoir (Vajont Dam - not a dam failure, but caused nearly the entire volume of the reservoir to be displaced and overtop the dam)",
-      "Other cases include the Chinese bombing of multiple dams during Typhoon Nina (1975) in an attempt to drain them before their reservoirs overflowed. The typhoon produced what is now considered a 1-in-2,000-year flood, which few if any of these dams were designed to survive."
+      "Title: Austin Dam failure (Texas).",
+      "The Austin Dam failure, also referred to as \"The Great Granite Dam\" failure, was a catastrophic dam failure near Austin, Texas that killed several dozen people in 1900. The destruction of the dam drained the Lake McDonald reservoir and left the city of Austin without electrical power for a number of months.",
+      "\"At 11.20 a.m. on April 7, when the lake level had reached a height of 11.07 feet above the crest of the dam, the dam gave way at a point ... about 300 feet from the east end of the dam. Observers [at three different points] all agree in their testimony that it first opened [at the point about 300 feet from the east end of the dam], and as though the mad current had simply pushed its way through the structure. Sooner than it takes to write these words the two sections ... each about 250 feet long, were shoved or pushed into the lower positions ... about 60 feet from their former positions in the dam. There was not the slightest overturning. ...",
+      "As soon as the sections were broken out ... the partially pent-up waters rushed through the gap, those held back by [the intact section] producing a strong current in the direction of the power house. This current struck the wall of the power house almost on a level with the floor of the pump room (about 12 feet below the crest of the dam), crushed in all of the windows on the west side, flooded all of the lower stories, and caught and drowned five employees and three small boys. Two of the employees miraculously escaped by climbing through a belt hole in the dynamo room. These workmen were pumping water from the lower portions of the power house.\"",
+      "Subsequent attempts to rebuild the dam were unsuccessful. The dam was finally replaced by the Tom Miller Dam in the 1940s."
      ],
      "subquestion": 0
     },
@@ -1581,48 +1570,17 @@
       "The paper mill and dam were subsequently rebuilt, but the mill was lost in a fire in 1944. A new dam was built, but it also failed, in 1942, with no loss of life. The dam was not replaced after the second failure."
      ],
      "subquestion": 0
-    },
-    {
-     "id": "S4",
-     "kind": "wikipedia",
-     "title": "History of Austin, Texas",
-     "url": "https://en.wikipedia.org/wiki/History_of_Austin,_Texas",
-     "date": "",
-     "authors": "",
-     "passages": [
-      "Title: History of Austin, Texas.",
-      "After declaring its independence from Mexico in March, 1836, the Republic of Texas had various changing locations as its seat of government. One stable location was perceived as preferable and so a search for a permanent site for the capital began. In January, 1839, with Mirabeau B. Lamar as its newly elected president, a site selection committee of five commissioners was formed. Edward Burleson had surveyed the planned townsite of Waterloo, near the mouth of Shoal Creek on the Colorado River, in 1838; it was incorporated January 1839. By April of that year the site selection commission had selected Waterloo to be the new capital.",
-      "The town had reached its limits as a seat of politics and education, Wooldridge contended, yet its economy could not sustain its present size. Empowered by a new city charter in 1891 that more than tripled Austin's corporate area from 41\u20442 to 161\u20442 square miles, the city fathers implemented a plan to build a municipal water and electric system, construct a dam for power, and lease most of the hydroelectric power to manufacturers. By 1893 the sixty-foot-high Austin Dam was completed just northwest of town. In 1895 dam-generated electricity began powering the four-year-old electric streetcar line and the city's new water and light systems.",
-      "By today's standards, the dam was unremarkable - a wall of granite and limestone, 65 feet high and 1,100 feet long, with no catwalk or floodgates. But Scientific American magazine was sufficiently impressed to feature the dam on its cover. However, structurally the dam was likely doomed from the start, as it was constructed on the spot where the Balcones Fault passes under the river. Silt had filled nearly half the lake by February 1900, and the dam's design failed to accommodate the force that could be created by a large volume of water.",
-      "The remaining portions of the 1893 and 1912 dams were incorporated into the new structure, but are now hidden under new layers of concrete. By the time it was finished, however, Tom Miller Dam was already overshadowed by the much larger LCRA dams built upstream that formed the Texas Highland Lakes. For the last seventy years, Lake Travis (Mansfield Dam) and Lake Buchanan (Buchanan Dam), have provided water, hydroelectric power, and flood control for Central Texas."
-     ],
-     "subquestion": 0
     }
    ],
    "claims": [
     {
      "id": "C1",
-     "text": "The Austin Dam in Pennsylvania failed in 1911.",
+     "text": "The Austin Dam in Pennsylvania failed on September 30, 1911.",
      "source": "S3",
      "verdict": "supported",
-     "final": "The Austin Dam in Pennsylvania failed in 1911.",
-     "quote": "The Austin Dam, also known as the Bayless Dam, was a concrete gravity dam in the Austin, Pennsylvania, area that served the Bayless Pulp and Paper Mill. Built in 1909, it was the largest dam of its type in Pennsylvania at the time. The catastrophic failure of the dam on September 30, 1911, caused significant destruction and loss of life in Freeman Run Valley below the dam",
-     "reason": "S3 states it failed in 1911.",
-     "checks": {
-      "source_exists": true,
-      "quote_in_source": true,
-      "numbers_match": true,
-      "on_topic": true
-     }
-    },
-    {
-     "id": "C2",
-     "text": "The catastrophic failure of the Austin Dam in Pennsylvania occurred on September 30, 1911.",
-     "source": "S3",
-     "verdict": "supported",
-     "final": "The catastrophic failure of the Austin Dam in Pennsylvania occurred on September 30, 1911.",
+     "final": "The Austin Dam in Pennsylvania failed on September 30, 1911.",
      "quote": "The catastrophic failure of the dam on September 30, 1911, caused significant destruction and loss of life in Freeman Run Valley below the dam",
-     "reason": "S3 explicitly states the date of failure was September 30, 1911.",
+     "reason": "The source explicitly confirms the date and location of the dam failure.",
      "checks": {
       "source_exists": true,
       "quote_in_source": true,
@@ -1634,30 +1592,30 @@
    "gaps": [],
    "warnings": [],
    "stats": {
-    "drafted": 2,
-    "supported": 2,
+    "drafted": 1,
+    "supported": 1,
     "rewritten": 0,
     "blocked": 0
    }
   },
   "citehold_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 890,
-    "outputTokens": 36,
-    "omegaTraceId": "trace_441afc1d-0582-40e6-909a-bcc23e5329ae"
+    "outputTokens": 30,
+    "omegaTraceId": "trace_ce857583-8f57-4074-be5c-b5f290dcebb8"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1989,
-    "outputTokens": 63,
-    "omegaTraceId": "trace_647cd8d5-62b9-4ce8-b1b4-45c50d15cb4d"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1671,
+    "outputTokens": 38,
+    "omegaTraceId": "trace_a2119a38-28d0-4318-a9e8-8ee24873daa1"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 2037,
-    "outputTokens": 204,
-    "omegaTraceId": "trace_e67b2641-be48-448f-ac0e-9d90db418c49"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1677,
+    "outputTokens": 73,
+    "omegaTraceId": "trace_dbd8dfdb-dece-444f-8fce-a7cf963c7e07"
    }
   ]
  },
@@ -1673,37 +1631,39 @@
    "id": "q12-naive",
    "question": "In what year did the Baldwin Hills Dam fail in Los Angeles?",
    "mode": "naive",
-   "answer": "The Baldwin Hills Dam failed in Los Angeles in the year 1963, specifically on December 14, 1963, when the reservoir suffered a catastrophic breach.",
-   "source": "https://www.latimes.com/local/la-me-baldwin-hills-reservoir-disaster-20131214-story.html"
+   "answer": "The Baldwin Hills Dam failed on December 14, 1963, resulting in a catastrophic breach that flooded the surrounding residential neighborhood.",
+   "source": "https://www.kcet.org/shows/lost-la/the-day-the-earth-opened-up-the-1963-baldwin-hills-dam-disaster"
   },
   "naive_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 682,
-    "outputTokens": 87,
-    "omegaTraceId": "trace_95f42a77-f0e6-447b-9ee0-9760909f9682"
+    "outputTokens": 79,
+    "omegaTraceId": "trace_3f671153-472a-4ed7-8632-81b85cb20d0d"
    }
   ],
   "citehold": {
    "id": "q12-citehold",
    "question": "In what year did the Baldwin Hills Dam fail in Los Angeles?",
    "mode": "citehold",
-   "status": "abstained",
-   "answer": "I could not find verifiable evidence in the retrieved sources to answer this question.",
+   "status": "answered",
+   "answer": "The Baldwin Hills Dam failed in 1963. [S1] The Baldwin Hills Dam failure occurred on December 14, 1963. [S3]",
    "plan": {
     "subquestions": [
      {
-      "question": "Find the year of the Baldwin Hills Dam failure in Los Angeles.",
+      "question": "When did the Baldwin Hills Dam failure occur?",
       "queries": [
-       "Baldwin Hills Dam",
-       "Baldwin Hills Dam failure year"
+       "Baldwin Hills Dam failure",
+       "Baldwin Hills Reservoir"
       ],
       "sources": [
        "wikipedia"
       ]
      }
     ],
-    "urls": []
+    "urls": [
+     "https://pubs.usgs.gov/fs/2006/3067/"
+    ]
    },
    "sources": [
     {
@@ -1725,6 +1685,22 @@
     {
      "id": "S2",
      "kind": "wikipedia",
+     "title": "Baldwin Hills (mountain range)",
+     "url": "https://en.wikipedia.org/wiki/Baldwin_Hills_(mountain_range)",
+     "date": "",
+     "authors": "",
+     "passages": [
+      "Title: Baldwin Hills (mountain range).",
+      "The Baldwin Hills are a low mountain range surrounded by and rising above the Los Angeles Basin plain in central Los Angeles County, California. The Pacific Ocean is to the west, the Santa Monica Mountains to the north, Downtown Los Angeles to the northeast, and the Palos Verdes Hills to the south-with all easily viewed from the Baldwin Hills.",
+      "The headwaters of the urban river known as Ballona Creek are in the Santa Monica Mountains, such as above Beverly Hills and flows along the north base of Baldwin Hills through an active geological watergap, on the way to the Pacific Ocean in Santa Monica Bay. La Cienega Boulevard goes through a pass in the ridge of the Baldwin Hills between Inglewood and Culver City, and northeast of Los Angeles International Airport. La Cienega Boulevard is a parkway road passing alongside open space of large private corporate lands with oil wells of the Inglewood Oil Field in the southern Baldwin Hills.",
+      "The hills are the location of the Baldwin Hills Dam failure and subsequent 1963 Baldwin Hills Reservoir flooding disaster.",
+      "The Baldwin Hills Parklands are 480 acres (190 ha) of public parks managed by California State Parks, Los Angeles County Parks and Recreation, City of Los Angeles Parks and Recreation, Culver City Parks and Recreation, and the California Mountains Recreation and Conservation Authority."
+     ],
+     "subquestion": 0
+    },
+    {
+     "id": "S3",
+     "kind": "wikipedia",
      "title": "Baldwin Hills, Los Angeles",
      "url": "https://en.wikipedia.org/wiki/Baldwin_Hills,_Los_Angeles",
      "date": "",
@@ -1742,47 +1718,64 @@
    "claims": [
     {
      "id": "C1",
-     "text": "The Baldwin Hills Dam in Los Angeles failed in the year 1963 [S1].",
+     "text": "The Baldwin Hills Dam failed in 1963.",
      "source": "S1",
-     "verdict": "blocked",
-     "final": "",
-     "quote": "The Baldwin Hills Dam disaster occurred on December 14, 1963 in the Baldwin Hills neighborhood of South Los Angeles, when the dam containing the Baldwin Hills Reservoir suffered a catastrophic failure and flooded the residential neighborhoods surrounding it",
-     "reason": "Number(s) not in the supporting quote: 1.",
+     "verdict": "supported",
+     "final": "The Baldwin Hills Dam failed in 1963.",
+     "quote": "The Baldwin Hills Dam disaster occurred on December 14, 1963 in the Baldwin Hills neighborhood of South Los Angeles, when the dam containing the Baldwin Hills Reservoir suffered a catastrophic failure",
+     "reason": "The source confirms the failure happened in 1963.",
      "checks": {
       "source_exists": true,
       "quote_in_source": true,
-      "numbers_match": false,
-      "on_topic": false
+      "numbers_match": true,
+      "on_topic": true
+     }
+    },
+    {
+     "id": "C2",
+     "text": "The Baldwin Hills Dam failure occurred on December 14, 1963.",
+     "source": "S3",
+     "verdict": "supported",
+     "final": "The Baldwin Hills Dam failure occurred on December 14, 1963.",
+     "quote": "On December 14, 1963, a crack appeared in the Baldwin Hills Dam impounding the Baldwin Hills Reservoir. Within a few hours, water rushing through the crack eroded the earthen dam, gradually widening the crack until the dam failed catastrophically at 3:38 p.m",
+     "reason": "The source provides the exact date of the failure.",
+     "checks": {
+      "source_exists": true,
+      "quote_in_source": true,
+      "numbers_match": true,
+      "on_topic": true
      }
     }
    ],
    "gaps": [],
-   "warnings": [],
+   "warnings": [
+    "https://pubs.usgs.gov/fs/2006/3067/: URL resolves to a non-public address"
+   ],
    "stats": {
-    "drafted": 1,
-    "supported": 0,
+    "drafted": 2,
+    "supported": 2,
     "rewritten": 0,
-    "blocked": 1
+    "blocked": 0
    }
   },
   "citehold_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 892,
-    "outputTokens": 42,
-    "omegaTraceId": "trace_59469213-098d-4de1-a1a6-7f2f3fb82689"
+    "outputTokens": 58,
+    "omegaTraceId": "trace_1b9eb262-a6da-4ef2-8e7e-97be84d8f083"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1449,
-    "outputTokens": 40,
-    "omegaTraceId": "trace_8149ae8a-edfd-4b83-aaaf-2468696b3850"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1765,
+    "outputTokens": 58,
+    "omegaTraceId": "trace_f80772e5-391a-464b-9aca-234384f4b67b"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1473,
-    "outputTokens": 93,
-    "omegaTraceId": "trace_d932b9e8-c06e-4cb1-b1a7-19b67645ecc9"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1790,
+    "outputTokens": 156,
+    "omegaTraceId": "trace_a34f2e9d-493a-4763-861f-78a49f9d3d8f"
    }
   ]
  },
@@ -1798,15 +1791,15 @@
    "id": "q13-naive",
    "question": "In what year did the Kelly Barnes Dam in Georgia fail?",
    "mode": "naive",
-   "answer": "The Kelly Barnes Dam in Georgia failed in 1977, resulting in a tragic flash flood on the Toccoa Falls College campus.",
-   "source": "https://www.georgiaencyclopedia.org/articles/history-archaeology/toccoa-falls-dam-failure/"
+   "answer": "The Kelly Barnes Dam in Georgia failed on November 6, 1977.",
+   "source": "https://georgiahistory.com/education-outreach/online-exhibits/featured-historical-marker-topics/the-kelly-barnes-dam-failure/"
   },
   "naive_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 681,
-    "outputTokens": 67,
-    "omegaTraceId": "trace_43c7b940-c7f2-4bab-8134-c3b192acb23c"
+    "outputTokens": 64,
+    "omegaTraceId": "trace_da13bfa1-261f-4481-a126-3d559c678e28"
    }
   ],
   "citehold": {
@@ -1814,14 +1807,14 @@
    "question": "In what year did the Kelly Barnes Dam in Georgia fail?",
    "mode": "citehold",
    "status": "answered",
-   "answer": "The Kelly Barnes Dam in Georgia failed in the year 1977. [S1]",
+   "answer": "The Kelly Barnes Dam in Georgia failed in 1977. [S1] The failure of the Kelly Barnes Dam occurred on November 6, 1977. [S1]",
    "plan": {
     "subquestions": [
      {
-      "question": "Find the year the Kelly Barnes Dam failed.",
+      "question": "In what year did the Kelly Barnes Dam failure occur?",
       "queries": [
        "Kelly Barnes Dam",
-       "Kelly Barnes Dam failure year"
+       "Kelly Barnes Dam failure"
       ],
       "sources": [
        "wikipedia"
@@ -1843,7 +1836,7 @@
       "Kelly Barnes Dam was an earthen embankment dam on Toccoa Creek in Stephens County, Georgia, United States, just outside the city of Toccoa. Heavy rainfall caused it to collapse on November 6, 1977, and the resulting flood killed 39 people and caused $2.8 million in damage. The dam was never rebuilt.",
       "In 1899, a rock crib dam was built by E. P. Simpson on Tocco Creek to create a reservoir for a small hydroelectric power plant that began operating that same year. The plant, now a historical site on the Toccoa Falls College campus called the Old Toccoa Falls Power Plant, produced 200 kW for the town of Toccoa, Georgia. The power plant was transferred in 1933 to the Toccoa Falls Institute, which decided to develop a more stable electric power source and built an earthen embankment dam over the original rock crib dam between 1939 and 1940. After World War II, the dam was again raised, creating Barnes Lake, a 40-acre (16 ha) reservoir.",
       "On November 6, 1977, at 1:30 am, the Kelly Barnes Dam failed after four days of heavy rain: seven inches (180 mm) had fallen from November 2 to 5-half of that between 6 pm and midnight on November 5. The rain swelled Barnes Lake, which normally held 17.86 million cubic feet (505,730 cubic meters) of water, to an estimated 27,442,800 cubic feet (777,090 m3) of water.",
-      "A total of 200 feet (61 m) of the dam failed, causing a peak of 24,000 cubic feet per second (680 m3/s) maximum discharge to burst downstream."
+      "After the flood, Georgia's Governor George Busbee called for an immediate investigation, which was carried out by a Federal Investigative Board of the United States Geological Survey. Their report was released December 21, 1977, with no specific causes cited for the failure. The investigators had no engineering plans for the dam and records of construction on the dam were based on witnesses, pictures, and newspaper articles."
      ],
      "subquestion": 0
     },
@@ -1862,33 +1855,32 @@
       "On November 6, 1977, the earthen Kelly Barnes Dam failed and released over 170 million gallons of water above the Toccoa Falls College campus. The failure killed 20 children and 19 adults."
      ],
      "subquestion": 0
-    },
-    {
-     "id": "S3",
-     "kind": "wikipedia",
-     "title": "Dam failure",
-     "url": "https://en.wikipedia.org/wiki/Dam_failure",
-     "date": "",
-     "authors": "",
-     "passages": [
-      "Title: Dam failure.",
-      "A dam failure or dam burst is a catastrophic type of structural failure characterized by the sudden, rapid, and uncontrolled release of impounded water or the likelihood of such an uncontrolled release. Between the years 2000 and 2009 more than 200 notable dam failures happened worldwide.",
-      "Spillway design error (near failure of Glen Canyon Dam, Oroville Dam, Walnut Grove Dam)",
-      "Sliding of a mountain into the reservoir (Vajont Dam - not a dam failure, but caused nearly the entire volume of the reservoir to be displaced and overtop the dam)",
-      "Other cases include the Chinese bombing of multiple dams during Typhoon Nina (1975) in an attempt to drain them before their reservoirs overflowed. The typhoon produced what is now considered a 1-in-2,000-year flood, which few if any of these dams were designed to survive."
-     ],
-     "subquestion": 0
     }
    ],
    "claims": [
     {
      "id": "C1",
-     "text": "The Kelly Barnes Dam in Georgia failed in the year 1977.",
+     "text": "The Kelly Barnes Dam in Georgia failed in 1977.",
      "source": "S1",
      "verdict": "supported",
-     "final": "The Kelly Barnes Dam in Georgia failed in the year 1977.",
+     "final": "The Kelly Barnes Dam in Georgia failed in 1977.",
      "quote": "Heavy rainfall caused it to collapse on November 6, 1977, and the resulting flood killed 39 people and caused $2.8 million in damage",
-     "reason": "Source states the Kelly Barnes Dam collapsed on November 6, 1977.",
+     "reason": "Source confirms the year of the collapse/failure is 1977.",
+     "checks": {
+      "source_exists": true,
+      "quote_in_source": true,
+      "numbers_match": true,
+      "on_topic": true
+     }
+    },
+    {
+     "id": "C2",
+     "text": "The failure of the Kelly Barnes Dam occurred on November 6, 1977.",
+     "source": "S1",
+     "verdict": "supported",
+     "final": "The failure of the Kelly Barnes Dam occurred on November 6, 1977.",
+     "quote": "On November 6, 1977, at 1:30 am, the Kelly Barnes Dam failed after four days of heavy rain",
+     "reason": "Source explicitly states the date of the dam's failure.",
      "checks": {
       "source_exists": true,
       "quote_in_source": true,
@@ -1900,30 +1892,30 @@
    "gaps": [],
    "warnings": [],
    "stats": {
-    "drafted": 1,
-    "supported": 1,
+    "drafted": 2,
+    "supported": 2,
     "rewritten": 0,
     "blocked": 0
    }
   },
   "citehold_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 891,
-    "outputTokens": 36,
-    "omegaTraceId": "trace_8d9c7e0f-4b96-4124-9e22-8efaccc3725d"
+    "outputTokens": 34,
+    "omegaTraceId": "trace_f564ac6e-e6dd-4958-a3a1-e06d13ef6b73"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1737,
-    "outputTokens": 36,
-    "omegaTraceId": "trace_d8483039-8808-459a-a4e7-185bcf01409f"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1584,
+    "outputTokens": 61,
+    "omegaTraceId": "trace_0d6068c0-707d-4495-a43b-27cb20d93b4f"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1761,
-    "outputTokens": 81,
-    "omegaTraceId": "trace_649f9426-71ba-41af-b560-09e8e863bb3f"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1610,
+    "outputTokens": 140,
+    "omegaTraceId": "trace_b323e7f8-d424-4536-ac51-7c9e774b7c57"
    }
   ]
  },
@@ -1939,15 +1931,15 @@
    "id": "q14-naive",
    "question": "How many people were killed in the 1972 Buffalo Creek flood in West Virginia?",
    "mode": "naive",
-   "answer": "A total of 125 people were killed in the February 26, 1972 Buffalo Creek flood in West Virginia when a coal waste dam burst.",
-   "source": "https://www.nps.gov/nr/travel/kingston/geology.htm"
+   "answer": "The 1972 Buffalo Creek flood in West Virginia resulted in the deaths of 125 people.",
+   "source": "https://www.archives.gov/publications/prologue/2005/winter/buffalo-creek.html"
   },
   "naive_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 2956,
-    "outputTokens": 158,
-    "omegaTraceId": "trace_859201ee-9510-4ab1-a2ba-59061070101e"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 688,
+    "outputTokens": 57,
+    "omegaTraceId": "trace_36186240-2703-4527-8663-cf65d281f352"
    }
   ],
   "citehold": {
@@ -1955,21 +1947,23 @@
    "question": "How many people were killed in the 1972 Buffalo Creek flood in West Virginia?",
    "mode": "citehold",
    "status": "answered",
-   "answer": "Out of a population of 5,000 people, 125 were killed in the 1972 Buffalo Creek flood in West Virginia. [S1]",
+   "answer": "The Buffalo Creek flood killed 125 people. [S1]",
    "plan": {
     "subquestions": [
      {
-      "question": "Find the number of fatalities caused by the 1972 Buffalo Creek flood in West Virginia.",
+      "question": "What was the death toll of the 1972 Buffalo Creek flood?",
       "queries": [
        "Buffalo Creek flood",
-       "Buffalo Creek flood casualties death toll"
+       "Buffalo Creek flood casualties"
       ],
       "sources": [
        "wikipedia"
       ]
      }
     ],
-    "urls": []
+    "urls": [
+     "https://www.archives.gov/research/minorities/native-americans/buffalo-creek.html"
+    ]
    },
    "sources": [
     {
@@ -1991,21 +1985,6 @@
     {
      "id": "S2",
      "kind": "wikipedia",
-     "title": "List of disasters in the United States by death toll",
-     "url": "https://en.wikipedia.org/wiki/List_of_disasters_in_the_United_States_by_death_toll",
-     "date": "",
-     "authors": "",
-     "passages": [
-      "Title: List of disasters in the United States by death toll.",
-      "This list of United States disasters by death toll includes disasters that occurred either in the United States, at diplomatic missions of the United States, or incidents outside of the United States in which a number of U.S. citizens were killed.",
-      "Domestic deaths due to war in America are included except the American Civil War. For stats on this and U.S. military deaths in foreign locations, see United States military casualties of war and list of battles with most United States military fatalities.",
-      "Due to inflation, the monetary damage estimates are not comparable. Unless otherwise noted, the year given is the year in which the currency's valuation was calculated."
-     ],
-     "subquestion": 0
-    },
-    {
-     "id": "S3",
-     "kind": "wikipedia",
      "title": "The Buffalo Creek Flood: An Act of Man",
      "url": "https://en.wikipedia.org/wiki/The_Buffalo_Creek_Flood%3A_An_Act_of_Man",
      "date": "",
@@ -2019,16 +1998,18 @@
      "subquestion": 0
     },
     {
-     "id": "S4",
+     "id": "S3",
      "kind": "wikipedia",
-     "title": "List of accidents and disasters by death toll",
-     "url": "https://en.wikipedia.org/wiki/List_of_accidents_and_disasters_by_death_toll",
+     "title": "Floods in the United States (1900-1999)",
+     "url": "https://en.wikipedia.org/wiki/Floods_in_the_United_States_(1900%E2%80%931999)",
      "date": "",
      "authors": "",
      "passages": [
-      "Title: List of accidents and disasters by death toll.",
-      "This is a list of accidents and disasters by death toll. It shows the number of fatalities associated with various explosions, structural fires, flood disasters, coal mine disasters, and other notable accidents caused by negligence connected to improper architecture, planning, construction, design, and more. Purposeful disasters, such as military or terrorist attacks, are omitted.",
-      "While all of the listed accidents caused immediately massive numbers of lives lost, further widespread deaths were connected to many of these incidents, often the result of prolonged or lingering effects of the initial catastrophe. This was the case particularly in such cases as exposure to contaminated air, toxic chemicals or radiation, some years later due to lung damage, cancer, etc. Some numbers in the table below reflect both immediate and delayed deaths related to accidents, while many do not."
+      "Title: Floods in the United States (1900-1999).",
+      "Floods in the United States are generally caused by excessive rainfall, excessive snowmelt, and dam failure. Below is a list of flood events that were of significant impact to the country during the 20th century, from 1900 through 1999, inclusive.",
+      "The flood carried off many of the bridges along the Potomac from Harpers Ferry, West Virginia to Hancock, Maryland. Pittsburgh suffered the worst floods in its history.",
+      "The Buffalo Creek flood was a disaster that occurred on February 26, 1972, when the Pittston Coal Company's coal slurry impoundment dam #3, located on a hillside in Logan County, West Virginia, USA, burst four days after having been declared 'satisfactory' by a federal mine inspector. Out of a population of 5,000 people, 125 were killed, 1,121 were injured, and over 4,000 were left homeless.",
+      "Damage was severe where the South Branch joins the North Branch of the Potomac. The Paw Paw Tunnel was flooded. The death toll was 50 from West Virginia."
      ],
      "subquestion": 0
     }
@@ -2036,12 +2017,12 @@
    "claims": [
     {
      "id": "C1",
-     "text": "Out of a population of 5,000 people, 125 were killed in the 1972 Buffalo Creek flood in West Virginia.",
+     "text": "The Buffalo Creek flood killed 125 people.",
      "source": "S1",
      "verdict": "supported",
-     "final": "Out of a population of 5,000 people, 125 were killed in the 1972 Buffalo Creek flood in West Virginia.",
+     "final": "The Buffalo Creek flood killed 125 people.",
      "quote": "Out of a population of 5,000 people, 125 were killed, 1,121 were injured, and over 4,000 were left homeless",
-     "reason": "The source explicitly states that 125 people were killed out of a population of 5,000 in the 1972 flood.",
+     "reason": "The source explicitly states 125 people were killed in the flood.",
      "checks": {
       "source_exists": true,
       "quote_in_source": true,
@@ -2051,7 +2032,9 @@
     }
    ],
    "gaps": [],
-   "warnings": [],
+   "warnings": [
+    "https://www.archives.gov/research/minorities/native-americans/buffalo-creek.html: URL resolves to a non-public address"
+   ],
    "stats": {
     "drafted": 1,
     "supported": 1,
@@ -2061,22 +2044,22 @@
   },
   "citehold_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 898,
-    "outputTokens": 48,
-    "omegaTraceId": "trace_47606a19-feea-4279-98fd-6ff27123feaa"
+    "outputTokens": 66,
+    "omegaTraceId": "trace_8e302660-6c0c-479f-829d-2ac54721fa71"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1861,
-    "outputTokens": 53,
-    "omegaTraceId": "trace_fb27baad-c26a-4a10-8c8d-41932d00e61f"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1801,
+    "outputTokens": 31,
+    "omegaTraceId": "trace_0c5bb6e7-12a0-466d-8473-e5da4f6f7612"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1891,
-    "outputTokens": 100,
-    "omegaTraceId": "trace_0bbfd637-e5eb-4002-a87b-a2e9d642b9f2"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1793,
+    "outputTokens": 83,
+    "omegaTraceId": "trace_dcd428cd-b269-465d-a838-d5020fab98b7"
    }
   ]
  },
@@ -2092,15 +2075,15 @@
    "id": "q15-naive",
    "question": "In what year did the Ashtabula River railroad disaster occur?",
    "mode": "naive",
-   "answer": "The Ashtabula River railroad disaster occurred in 1876.",
-   "source": "https://en.wikipedia.org/wiki/Ashtabula_River_railroad_disaster"
+   "answer": "The Ashtabula River railroad disaster occurred on December 29, 1876.",
+   "source": "https://www.ohiohistory.org/visit/museum-and-site-locator/ashtabula-maritime-museum/"
   },
   "naive_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1654,
-    "outputTokens": 89,
-    "omegaTraceId": "trace_01248d45-31e1-46ba-b576-90214167a025"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 682,
+    "outputTokens": 57,
+    "omegaTraceId": "trace_4ba7a785-ddf3-4730-a936-c4c1b72836c4"
    }
   ],
   "citehold": {
@@ -2108,14 +2091,14 @@
    "question": "In what year did the Ashtabula River railroad disaster occur?",
    "mode": "citehold",
    "status": "answered",
-   "answer": "The Ashtabula River railroad disaster occurred in 1876. [S1]",
+   "answer": "The Ashtabula River railroad disaster occurred in 1876. [S1] The disaster took place on December 29, 1876, when a bridge over the Ashtabula River collapsed. [S3]",
    "plan": {
     "subquestions": [
      {
       "question": "In what year did the Ashtabula River railroad disaster occur?",
       "queries": [
        "Ashtabula River railroad disaster",
-       "Ashtabula River rail disaster year"
+       "Ashtabula River railroad disaster year"
       ],
       "sources": [
        "wikipedia"
@@ -2182,132 +2165,7 @@
      "verdict": "supported",
      "final": "The Ashtabula River railroad disaster occurred in 1876.",
      "quote": "The Ashtabula River railroad disaster (also called the Ashtabula horror, the Ashtabula Bridge disaster, and the Ashtabula train disaster) was caused by the collapse of a bridge over the Ashtabula River near the town of Ashtabula, Ohio, in the United States on Friday, December 29, 1876",
-     "reason": "Source S1 explicitly states the disaster occurred on December 29, 1876.",
-     "checks": {
-      "source_exists": true,
-      "quote_in_source": true,
-      "numbers_match": true,
-      "on_topic": true
-     }
-    }
-   ],
-   "gaps": [],
-   "warnings": [],
-   "stats": {
-    "drafted": 1,
-    "supported": 1,
-    "rewritten": 0,
-    "blocked": 0
-   }
-  },
-  "citehold_usage": [
-   {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 892,
-    "outputTokens": 47,
-    "omegaTraceId": "trace_f831c14c-9b5b-4dfa-9f5b-a22797f8bb2d"
-   },
-   {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 2114,
-    "outputTokens": 35,
-    "omegaTraceId": "trace_1269e7fc-bb75-48ac-9499-d176529e2162"
-   },
-   {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 2133,
-    "outputTokens": 120,
-    "omegaTraceId": "trace_c2682448-e8d0-4bb9-903b-2dd405acb43b"
-   }
-  ]
- },
- {
-  "id": "q16",
-  "type": "answerable",
-  "question": "In what year did the Pemberton Mill in Lawrence, Massachusetts collapse?",
-  "answers": [
-   "1860"
-  ],
-  "reference": "https://en.wikipedia.org/wiki/Pemberton_Mill",
-  "naive": {
-   "id": "q16-naive",
-   "question": "In what year did the Pemberton Mill in Lawrence, Massachusetts collapse?",
-   "mode": "naive",
-   "answer": "The Pemberton Mill in Lawrence, Massachusetts collapsed in the year 1860.",
-   "source": "https://www.history.com/this-day-in-history/pemberton-mill-collapses-in-lawrence-massachusetts"
-  },
-  "naive_usage": [
-   {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 683,
-    "outputTokens": 59,
-    "omegaTraceId": "trace_9aaf18a6-9816-4de2-aed8-2ab087345629"
-   }
-  ],
-  "citehold": {
-   "id": "q16-citehold",
-   "question": "In what year did the Pemberton Mill in Lawrence, Massachusetts collapse?",
-   "mode": "citehold",
-   "status": "answered",
-   "answer": "The Pemberton Mill in Lawrence, Massachusetts collapsed in 1860. [S1] The collapse of the Pemberton Mill occurred on January 10, 1860. [S2]",
-   "plan": {
-    "subquestions": [
-     {
-      "question": "Find the year the Pemberton Mill in Lawrence, Massachusetts collapsed.",
-      "queries": [
-       "Pemberton Mill",
-       "Pemberton Mill collapse year"
-      ],
-      "sources": [
-       "wikipedia"
-      ]
-     }
-    ],
-    "urls": []
-   },
-   "sources": [
-    {
-     "id": "S1",
-     "kind": "wikipedia",
-     "title": "Pemberton Mill",
-     "url": "https://en.wikipedia.org/wiki/Pemberton_Mill",
-     "date": "",
-     "authors": "",
-     "passages": [
-      "Title: Pemberton Mill.",
-      "The Pemberton Mill was a large textiles factory in Lawrence, Massachusetts, originally built in 1853. On January 10, 1860, at around 4:30 p.m., a section of the building suddenly collapsed, trapping several hundred workers underneath the rubble, in what has been called \"the worst industrial accident in Massachusetts history\" and \"one of the worst industrial calamities in American history.\" Of the hundreds crushed under the wreckage, an estimated 88 to 145 of them were killed instantly, and 166 were removed, albeit critically injured.",
-      "Shortly before 5:00 p.m. on a Tuesday afternoon in 1860, workers in nearby factories watched with horror as the Pemberton Mill buckled and then collapsed with a mighty crash. According to later court testimony reported by The New York Times, owner George Howe escaped as the structure was falling.",
-      "The Pemberton Mills at Lawrence, Mass., ... (did) fall-in while nearly 800 operatives are at work, and bury many in the ruins. About four hours after the fall, a fire breaks out, and destroys those not extricated from the ruins. More than 115 people perish by the awful catastrophe, and 165 are more or less injured.",
-      "Abraham Lincoln visited Lawrence and the Pemberton Mill site on March 2, 1860, discussed in a letter to his wife Mary Lincoln. He visited Lawrence after giving a campaign speech in Manchester, New Hampshire as part of a campaign tour with his sons. Lincoln stayed in Lawrence for four hours before leaving by train for Exeter, New Hampshire."
-     ],
-     "subquestion": 0
-    },
-    {
-     "id": "S2",
-     "kind": "wikipedia",
-     "title": "David Nevins Sr.",
-     "url": "https://en.wikipedia.org/wiki/David_Nevins_Sr.",
-     "date": "",
-     "authors": "",
-     "passages": [
-      "Title: David Nevins Sr..",
-      "David Nevins Sr. (December 12, 1809 - March 19, 1881) was a wealthy New England industrialist. As a child of a middle-class family in Methuen, David Nevins Sr. attended a local common school or district school, typical in rural New England during the early 1800s. Raised in a Protestant, likely Congregationalist, household, absorbing New England's emphasis on discipline, education, and self-reliance. A real education from hands-on experience in his father's mercantile business. By his late teens, he was working in Salem, Massachusetts a hub for trade and shipping, where he honed skills in finance, trade, and networking.",
-      "Nevins owned a prominent home in Lawrence, where he spent much of his career managing his textile mills. Historical accounts, such as The History of Lawrence, Massachusetts (1880), describe him living in a \"fine mansion\" befitting his status as a leading industrialist. The mansion was likely in the Garden Street or Prospect Hill area, where Lawrence's elite built grand homes in the mid-19th century. These neighborhoods were close to the city's industrial core, including the Pemberton Mill, and featured large estates with views of the Merrimack River. No precise address (e.g., street number) is consistently documented in available sources.",
-      "Unlike the Irish immigrant workers at Pemberton Mill, who often had no formal education and faced extreme poverty, Nevins' upbringing was privileged, with access to basic schooling and family support. He owned the Pemberton Mill in nearby Lawrence, Massachusetts. The Pemberton Mill collapse occurred on January 10, 1860, in Lawrence, Massachusetts. The five-story textile mill, built in 1853, was a major employer, particularly for Irish immigrants, many of whom were women and children. At the time of the collapse, around 600-800 workers were inside, though exact numbers vary. The official death toll was 88, with estimates of 116-145 deaths and hundreds injured, many permanently disabled.",
-      "Economic Context: The mill produced cotton goods, employing ~1,000 at its peak. After the collapse, it was rebuilt within a year, resuming operations despite public criticism. David Nevins Sr. faced no legal consequences, though his reputation suffered. As the majority stakeholder, Nevins was responsible for the mill's design and maintenance decisions. Evidence suggests he approved cheaper materials to maximize profits, a common practice among industrialists."
-     ],
-     "subquestion": 0
-    }
-   ],
-   "claims": [
-    {
-     "id": "C1",
-     "text": "The Pemberton Mill in Lawrence, Massachusetts collapsed in 1860.",
-     "source": "S1",
-     "verdict": "supported",
-     "final": "The Pemberton Mill in Lawrence, Massachusetts collapsed in 1860.",
-     "quote": "On January 10, 1860, at around 4:30 p.m., a section of the building suddenly collapsed",
-     "reason": "Source S1 fully states the mill collapsed in 1860.",
+     "reason": "The source confirms the disaster occurred in 1876.",
      "checks": {
       "source_exists": true,
       "quote_in_source": true,
@@ -2317,12 +2175,12 @@
     },
     {
      "id": "C2",
-     "text": "The collapse of the Pemberton Mill occurred on January 10, 1860.",
-     "source": "S2",
+     "text": "The disaster took place on December 29, 1876, when a bridge over the Ashtabula River collapsed.",
+     "source": "S3",
      "verdict": "supported",
-     "final": "The collapse of the Pemberton Mill occurred on January 10, 1860.",
-     "quote": "The Pemberton Mill collapse occurred on January 10, 1860, in Lawrence, Massachusetts",
-     "reason": "Source S2 explicitly confirms the exact date of January 10, 1860.",
+     "final": "The disaster took place on December 29, 1876, when a bridge over the Ashtabula River collapsed.",
+     "quote": "On December 29, 1876, one of the nation's most notorious rail accidents occurred, known as the Ashtabula River railroad disaster, Ashtabula Horror, or Ashtabula bridge disaster",
+     "reason": "The source confirms both the date and the nature of the event.",
      "checks": {
       "source_exists": true,
       "quote_in_source": true,
@@ -2342,22 +2200,163 @@
   },
   "citehold_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 892,
+    "outputTokens": 44,
+    "omegaTraceId": "trace_08368362-0187-4821-8daa-3e39db827096"
+   },
+   {
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 2134,
+    "outputTokens": 70,
+    "omegaTraceId": "trace_bf99e44f-23a6-47fb-a292-714017cad182"
+   },
+   {
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 2167,
+    "outputTokens": 191,
+    "omegaTraceId": "trace_682e6e8b-2106-40a4-a9ce-c63f07737c0c"
+   }
+  ]
+ },
+ {
+  "id": "q16",
+  "type": "answerable",
+  "question": "In what year did the Pemberton Mill in Lawrence, Massachusetts collapse?",
+  "answers": [
+   "1860"
+  ],
+  "reference": "https://en.wikipedia.org/wiki/Pemberton_Mill",
+  "naive": {
+   "id": "q16-naive",
+   "question": "In what year did the Pemberton Mill in Lawrence, Massachusetts collapse?",
+   "mode": "naive",
+   "answer": "The Pemberton Mill in Lawrence, Massachusetts, collapsed on January 10, 1860.",
+   "source": "https://www.nps.gov/lowe/learn/historyculture/the-pemberton-mill-collapse.htm"
+  },
+  "naive_usage": [
+   {
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 683,
+    "outputTokens": 57,
+    "omegaTraceId": "trace_93b5a2c1-32e6-429a-ba0a-9950ad069082"
+   }
+  ],
+  "citehold": {
+   "id": "q16-citehold",
+   "question": "In what year did the Pemberton Mill in Lawrence, Massachusetts collapse?",
+   "mode": "citehold",
+   "status": "answered",
+   "answer": "The Pemberton Mill in Lawrence, Massachusetts, collapsed on January 10, 1860. [S1]",
+   "plan": {
+    "subquestions": [
+     {
+      "question": "In what year did the Pemberton Mill in Lawrence, Massachusetts collapse?",
+      "queries": [
+       "Pemberton Mill",
+       "Pemberton Mill collapse"
+      ],
+      "sources": [
+       "wikipedia"
+      ]
+     }
+    ],
+    "urls": []
+   },
+   "sources": [
+    {
+     "id": "S1",
+     "kind": "wikipedia",
+     "title": "Pemberton Mill",
+     "url": "https://en.wikipedia.org/wiki/Pemberton_Mill",
+     "date": "",
+     "authors": "",
+     "passages": [
+      "Title: Pemberton Mill.",
+      "The Pemberton Mill was a large textiles factory in Lawrence, Massachusetts, originally built in 1853. On January 10, 1860, at around 4:30 p.m., a section of the building suddenly collapsed, trapping several hundred workers underneath the rubble, in what has been called \"the worst industrial accident in Massachusetts history\" and \"one of the worst industrial calamities in American history.\" Of the hundreds crushed under the wreckage, an estimated 88 to 145 of them were killed instantly, and 166 were removed, albeit critically injured.",
+      "The Pemberton Mills at Lawrence, Mass., ... (did) fall-in while nearly 800 operatives are at work, and bury many in the ruins. About four hours after the fall, a fire breaks out, and destroys those not extricated from the ruins. More than 115 people perish by the awful catastrophe, and 165 are more or less injured.",
+      "Estimates of the number killed by the collapse and subsequent fire vary from 88 to 145. Most were recent immigrants, either Irish or Scots, many of them young women.",
+      "Abraham Lincoln visited Lawrence and the Pemberton Mill site on March 2, 1860, discussed in a letter to his wife Mary Lincoln. He visited Lawrence after giving a campaign speech in Manchester, New Hampshire as part of a campaign tour with his sons. Lincoln stayed in Lawrence for four hours before leaving by train for Exeter, New Hampshire."
+     ],
+     "subquestion": 0
+    },
+    {
+     "id": "S2",
+     "kind": "wikipedia",
+     "title": "Pemberton",
+     "url": "https://en.wikipedia.org/wiki/Pemberton",
+     "date": "",
+     "authors": "",
+     "passages": [
+      "Title: Pemberton.",
+      "Pemberton is the name of several places:",
+      "Pemberton, Queensland, a neighbourhood in Windemere in the Bundaberg Region",
+      "Pemberton, Greater Manchester, a residential area of Wigan",
+      "Pemberton (ward), an electoral ward of the Wigan Metropolitan Borough Council"
+     ],
+     "subquestion": 0
+    },
+    {
+     "id": "S3",
+     "kind": "wikipedia",
+     "title": "David Nevins Sr.",
+     "url": "https://en.wikipedia.org/wiki/David_Nevins_Sr.",
+     "date": "",
+     "authors": "",
+     "passages": [
+      "Title: David Nevins Sr..",
+      "David Nevins Sr. (December 12, 1809 - March 19, 1881) was a wealthy New England industrialist. As a child of a middle-class family in Methuen, David Nevins Sr. attended a local common school or district school, typical in rural New England during the early 1800s. Raised in a Protestant, likely Congregationalist, household, absorbing New England's emphasis on discipline, education, and self-reliance. A real education from hands-on experience in his father's mercantile business. By his late teens, he was working in Salem, Massachusetts a hub for trade and shipping, where he honed skills in finance, trade, and networking.",
+      "Nevins owned a prominent home in Lawrence, where he spent much of his career managing his textile mills. Historical accounts, such as The History of Lawrence, Massachusetts (1880), describe him living in a \"fine mansion\" befitting his status as a leading industrialist. The mansion was likely in the Garden Street or Prospect Hill area, where Lawrence's elite built grand homes in the mid-19th century. These neighborhoods were close to the city's industrial core, including the Pemberton Mill, and featured large estates with views of the Merrimack River. No precise address (e.g., street number) is consistently documented in available sources.",
+      "Unlike the Irish immigrant workers at Pemberton Mill, who often had no formal education and faced extreme poverty, Nevins' upbringing was privileged, with access to basic schooling and family support. He owned the Pemberton Mill in nearby Lawrence, Massachusetts. The Pemberton Mill collapse occurred on January 10, 1860, in Lawrence, Massachusetts. The five-story textile mill, built in 1853, was a major employer, particularly for Irish immigrants, many of whom were women and children. At the time of the collapse, around 600-800 workers were inside, though exact numbers vary. The official death toll was 88, with estimates of 116-145 deaths and hundreds injured, many permanently disabled.",
+      "Economic Context: The mill produced cotton goods, employing ~1,000 at its peak. After the collapse, it was rebuilt within a year, resuming operations despite public criticism. David Nevins Sr. faced no legal consequences, though his reputation suffered. As the majority stakeholder, Nevins was responsible for the mill's design and maintenance decisions. Evidence suggests he approved cheaper materials to maximize profits, a common practice among industrialists."
+     ],
+     "subquestion": 0
+    }
+   ],
+   "claims": [
+    {
+     "id": "C1",
+     "text": "The Pemberton Mill in Lawrence, Massachusetts, collapsed on January 10, 1860.",
+     "source": "S1",
+     "verdict": "supported",
+     "final": "The Pemberton Mill in Lawrence, Massachusetts, collapsed on January 10, 1860.",
+     "quote": "On January 10, 1860, at around 4:30 p.m., a section of the building suddenly collapsed, trapping several hundred workers underneath the rubble",
+     "reason": "The source explicitly confirms the collapse occurred on January 10, 1860.",
+     "checks": {
+      "source_exists": true,
+      "quote_in_source": true,
+      "numbers_match": true,
+      "on_topic": true
+     }
+    }
+   ],
+   "gaps": [],
+   "warnings": [],
+   "stats": {
+    "drafted": 1,
+    "supported": 1,
+    "rewritten": 0,
+    "blocked": 0
+   }
+  },
+  "citehold_usage": [
+   {
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 893,
     "outputTokens": 42,
-    "omegaTraceId": "trace_71ad6c2a-0b4f-4f11-883b-ecdec857a10b"
+    "omegaTraceId": "trace_6ee0625c-8f44-4667-8cc6-004aac47b4ad"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1757,
-    "outputTokens": 104,
-    "omegaTraceId": "trace_c3b30859-3a6b-43ca-9aba-7dada62af05d"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1834,
+    "outputTokens": 42,
+    "omegaTraceId": "trace_5f679eeb-0dde-40f1-adc3-657cd8545e07"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1804,
-    "outputTokens": 138,
-    "omegaTraceId": "trace_e37d950d-47b5-40c1-936b-3e2e0e78db4c"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1839,
+    "outputTokens": 84,
+    "omegaTraceId": "trace_b7e9fc53-5ccd-4ce5-995e-aa0c7543fe73"
    }
   ]
  },
@@ -2373,15 +2372,15 @@
    "id": "q17-naive",
    "question": "How many people were killed in the Grover Shoe Factory disaster?",
    "mode": "naive",
-   "answer": "The Grover Shoe Factory disaster, which occurred on March 20, 1905, in Brockton, Massachusetts, resulted in the deaths of 78 people.",
-   "source": "https://www.mass.gov/info-details/massachusetts-history-grover-shoe-factory-disaster"
+   "answer": "The Grover Shoe Factory disaster, which occurred on March 24, 1905, in Brockton, Massachusetts, resulted in the deaths of 58 people.",
+   "source": "https://www.newenglandhistoricalsociety.com/the-grover-shoe-factory-disaster/"
   },
   "naive_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 4064,
-    "outputTokens": 189,
-    "omegaTraceId": "trace_34ffaa77-a361-41b3-8bc8-a0eff2b20d04"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 681,
+    "outputTokens": 68,
+    "omegaTraceId": "trace_131949bd-6279-48a6-80bc-49c291110e85"
    }
   ],
   "citehold": {
@@ -2389,14 +2388,14 @@
    "question": "How many people were killed in the Grover Shoe Factory disaster?",
    "mode": "citehold",
    "status": "answered",
-   "answer": "The Grover Shoe Factory disaster killed 58 people when it leveled the R. B. Grover shoe factory in Brockton, Massachusetts on March 20, 1905. [S1]",
+   "answer": "The Grover Shoe Factory disaster killed 58 people. [S1]",
    "plan": {
     "subquestions": [
      {
       "question": "How many people were killed in the Grover Shoe Factory disaster?",
       "queries": [
        "Grover Shoe Factory disaster",
-       "Grover Shoe Factory fire deaths"
+       "Grover Shoe Factory tragedy deaths"
       ],
       "sources": [
        "wikipedia"
@@ -2425,16 +2424,32 @@
     {
      "id": "S2",
      "kind": "wikipedia",
-     "title": "List of building or structure fires",
-     "url": "https://en.wikipedia.org/wiki/List_of_building_or_structure_fires",
+     "title": "List of industrial disasters",
+     "url": "https://en.wikipedia.org/wiki/List_of_industrial_disasters",
      "date": "",
      "authors": "",
      "passages": [
-      "Title: List of building or structure fires.",
-      "This is a list of building or structure fires where a building or structure has caught fire. For major urban conflagrations, see List of town and city fires.",
-      "September 21 - Arson attack by an employee at a shoe factory, Jinjiang City, Fujian, China, killed 32.",
-      "September 11 - 2012 Pakistan garment factory fires. A fire in a Lahore shoe factory killed 25 workers.",
-      "July 9 - 2026 Fujian shoe factory fire in China killed 28."
+      "Title: List of industrial disasters.",
+      "This article lists notable industrial disasters, disasters caused by industrial companies, either by accident, negligence or incompetence. They are a form of industrial accident where great damage, injury or loss of life is caused.",
+      "May 5, 1983: \"6 Martie\" Ammunition Factory in Z\u0103rne\u0219ti, Romania. An explosion in the production facilities inside the factory completely destroyed two buildings, killing 37 people and injuring more than 300.",
+      "March 20, 1905: Grover Shoe Factory disaster. A boiler explosion, building collapse and fire killed 58 people and injured 150 in Brockton, Massachusetts.",
+      "April 24, 2013: Rana Plaza collapse. An eight-story factory building collapsed on the outskirts of Dhaka, the capital of Bangladesh, and killed 1,129 people. The building contained five garment factories manufacturing clothing for the Western market."
+     ],
+     "subquestion": 0
+    },
+    {
+     "id": "S3",
+     "kind": "wikipedia",
+     "title": "List of disasters in Massachusetts by death toll",
+     "url": "https://en.wikipedia.org/wiki/List_of_disasters_in_Massachusetts_by_death_toll",
+     "date": "",
+     "authors": "",
+     "passages": [
+      "Title: List of disasters in Massachusetts by death toll.",
+      "This is a list of known disasters that have occurred in Massachusetts, organized by death toll. Historically documented events that caused 10 or more deaths are included.",
+      "Some of the events occurred prior to Massachusetts becoming a U.S. state.",
+      "Acts of war are excluded, such as battles of the American Revolutionary War in Massachusetts.",
+      "Annual deaths from influenza (\"flu season\") are excluded unless they reached pandemic level per the Massachusetts Department of Public Health. Every flu season since at least 2018-2019 has resulted in at least 10 deaths in Massachusetts."
      ],
      "subquestion": 0
     }
@@ -2442,12 +2457,12 @@
    "claims": [
     {
      "id": "C1",
-     "text": "The Grover Shoe Factory disaster killed 58 people when it leveled the R. B. Grover shoe factory in Brockton, Massachusetts on March 20, 1905.",
+     "text": "The Grover Shoe Factory disaster killed 58 people.",
      "source": "S1",
      "verdict": "supported",
-     "final": "The Grover Shoe Factory disaster killed 58 people when it leveled the R. B. Grover shoe factory in Brockton, Massachusetts on March 20, 1905.",
+     "final": "The Grover Shoe Factory disaster killed 58 people.",
      "quote": "The Grover Shoe Factory disaster was an industrial explosion, building collapse and fire that killed 58 people and injured 150 when it leveled the R. B. Grover shoe factory in Brockton, Massachusetts on March 20, 1905",
-     "reason": "S1 fully supports all parts of the claim.",
+     "reason": "The source explicitly states that the disaster killed 58 people.",
      "checks": {
       "source_exists": true,
       "quote_in_source": true,
@@ -2457,9 +2472,7 @@
     }
    ],
    "gaps": [],
-   "warnings": [
-    "wikipedia 'Grover Shoe Factory disaster': Wikimedia: Search is currently too busy. Please try again later."
-   ],
+   "warnings": [],
    "stats": {
     "drafted": 1,
     "supported": 1,
@@ -2469,22 +2482,22 @@
   },
   "citehold_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 891,
-    "outputTokens": 42,
-    "omegaTraceId": "trace_cf34c942-d3e3-42b3-bc0e-c9173535b211"
+    "outputTokens": 85,
+    "omegaTraceId": "trace_85028ec8-ae09-40a4-87ef-c458a87ffa9f"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1222,
-    "outputTokens": 58,
-    "omegaTraceId": "trace_05968ebd-eab0-4478-83ad-871c61dd76be"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1472,
+    "outputTokens": 31,
+    "omegaTraceId": "trace_a8cea9af-7c3b-4b70-8aa3-645a4263d212"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1265,
-    "outputTokens": 91,
-    "omegaTraceId": "trace_e22d3e90-1833-4939-8d47-76b76aec1152"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1468,
+    "outputTokens": 94,
+    "omegaTraceId": "trace_3d954578-9489-49a9-8018-d881a571fc3a"
    }
   ]
  },
@@ -2500,15 +2513,15 @@
    "id": "q18-naive",
    "question": "In what year did the Johnstown Inclined Plane open?",
    "mode": "naive",
-   "answer": "The Johnstown Inclined Plane opened in 1891.",
-   "source": "https://www.johnstownfloodmuseum.org/johnstown-inclined-plane/"
+   "answer": "The Johnstown Inclined Plane officially opened on June 1, 1891, to provide a way to transport people and vehicles up and down the steep hillside in Johnstown, Pennsylvania.",
+   "source": "https://www.jaha.org/attractions/johnstown-inclined-plane/"
   },
   "naive_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1668,
-    "outputTokens": 85,
-    "omegaTraceId": "trace_cabde6bd-59b6-47cf-a205-a1b14c0b28a1"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 681,
+    "outputTokens": 67,
+    "omegaTraceId": "trace_2684453a-54ad-4acb-849a-203fb8a1b2b3"
    }
   ],
   "citehold": {
@@ -2523,7 +2536,7 @@
       "question": "In what year did the Johnstown Inclined Plane open?",
       "queries": [
        "Johnstown Inclined Plane",
-       "Johnstown Inclined Plane opening date"
+       "Johnstown Inclined Plane history"
       ],
       "sources": [
        "wikipedia"
@@ -2552,22 +2565,6 @@
     {
      "id": "S2",
      "kind": "wikipedia",
-     "title": "Cable railway",
-     "url": "https://en.wikipedia.org/wiki/Cable_railway",
-     "date": "",
-     "authors": "",
-     "passages": [
-      "Title: Cable railway.",
-      "A cable railway is a railway that uses a cable, rope or chain to haul trains. It is a type of cable transportation.",
-      "In the early days of the Industrial Revolution, several railways used cable haulage in preference to locomotives, especially over steep inclines. The Bowes Railway on the outskirts of Gateshead opened in 1826. Today it is the world's only preserved operational 4 ft 8+1\u20442 in (1,435 mm) standard gauge cable railway system. The Cromford and High Peak Railway opened in 1831 with grades up to 1 in 8. There were nine inclined planes: eight were engine-powered, one was operated by a horse gin. The Middleton Top winding engine house at the summit of Middleton Incline has been preserved and the ancient steam engine inside, once used to haul wagons up, is often demonstrated.",
-      "The Ashley Planes were used to transship heavy cargo over the Lehigh-Susquehanna drainage divide for over a hundred years and became uneconomic only when average locomotive traction engines became heavy and powerful enough that could haul long consists at speed past such obstructions yard to yard faster, even if the more roundabout route added mileage.",
-      "1891 - The Johnstown Inclined Plane, in Johnstown, Pennsylvania, was completed following the Great Johnstown Flood of 1889. Dubbed the \"World's Steepest Vehicular Inclined Plane\", it is 896.5 ft (273.3 m) long, and ascends 502.2 ft (153.1 m) from the city valley to Westmont hilltop at a 70.9 percent grade."
-     ],
-     "subquestion": 0
-    },
-    {
-     "id": "S3",
-     "kind": "wikipedia",
      "title": "Inclined plane",
      "url": "https://en.wikipedia.org/wiki/Inclined_plane",
      "date": "",
@@ -2580,22 +2577,6 @@
       "It was not until the Renaissance that the inclined plane was solved mathematically and classed with the other simple machines. The first correct analysis of the inclined plane appeared in the work of 13th century author Jordanus de Nemore, however his solution was apparently not communicated to other philosophers of the time. Girolamo Cardano (1570) proposed the incorrect solution that the input force is proportional to the angle of the plane. Then at the end of the 16th century, three correct solutions were published within ten years, by Michael Varro (1584), Simon Stevin (1586), and Galileo Galilei (1592)."
      ],
      "subquestion": 0
-    },
-    {
-     "id": "S4",
-     "kind": "wikipedia",
-     "title": "Johnstown, Pennsylvania",
-     "url": "https://en.wikipedia.org/wiki/Johnstown,_Pennsylvania",
-     "date": "",
-     "authors": "",
-     "passages": [
-      "Title: Johnstown, Pennsylvania.",
-      "Johnstown is a city in Cambria County, Pennsylvania, United States. The population was 18,411 as of the 2020 census. Located 57 miles (92 km) east of Pittsburgh, it is the principal city of the Johnstown metropolitan area, which had 133,472 residents in 2020. It is also part of the Johnstown-Somerset combined statistical area, which includes both Cambria and Somerset counties. Once a bustling industrial center, like many cities in the Rust Belt, Johnstown was severely affected by the loss of jobs in the steel industry due to globalization and the movement of American manufacturing to overseas markets.",
-      "Johnstown Inclined Plane is the world's steepest vehicular inclined plane.",
-      "Silver Drive-In - first opened in 1962. While other such facilities in the area have closed over the course of years, the Silver survived through public outcry over proposals to close and demolish it, making a comeback in 2005. Located in Richland Township, it is now the only drive-in theater in the Johnstown region.",
-      "CamTran operates the local bus service and the Johnstown Inclined Plane (funicular). Until 1976, local transit service was operated by a private company, Johnstown Traction Company. Streetcars (or \"trolleys\") operated in Johnstown until 1960, and trolley buses from 1951 until 1967."
-     ],
-     "subquestion": 0
     }
    ],
    "claims": [
@@ -2606,7 +2587,7 @@
      "verdict": "supported",
      "final": "The Johnstown Inclined Plane opened on June 1, 1891.",
      "quote": "Originally named the Cambria Inclined Plane, the Johnstown Inclined Plane opened on June 1, 1891",
-     "reason": "S1 explicitly states the Johnstown Inclined Plane opened on June 1, 1891.",
+     "reason": "The source explicitly states the Johnstown Inclined Plane opened on June 1, 1891.",
      "checks": {
       "source_exists": true,
       "quote_in_source": true,
@@ -2626,22 +2607,22 @@
   },
   "citehold_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 891,
-    "outputTokens": 43,
-    "omegaTraceId": "trace_3184cc56-1ae2-4664-bb37-55afa81c1be6"
+    "outputTokens": 42,
+    "omegaTraceId": "trace_cd8fa282-c3e0-47e8-a99d-074ba5044b4f"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 2483,
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1788,
     "outputTokens": 38,
-    "omegaTraceId": "trace_6cae0cfe-70bb-4c49-ad8f-d6625da26302"
+    "omegaTraceId": "trace_e135ccc8-2b66-412a-aa1d-e38c3f89a978"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 2506,
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1791,
     "outputTokens": 76,
-    "omegaTraceId": "trace_f4eac82f-a201-475d-a058-ca76485f94a0"
+    "omegaTraceId": "trace_1aa49994-531c-45ea-8a59-a72ffa082fac"
    }
   ]
  },
@@ -2650,22 +2631,24 @@
   "type": "answerable",
   "question": "How many miles long is the current Cascade Tunnel?",
   "answers": [
-   "7.8"
+   "7.8",
+   "7.79",
+   "7.80"
   ],
   "reference": "https://en.wikipedia.org/wiki/Cascade_Tunnel",
   "naive": {
    "id": "q19-naive",
    "question": "How many miles long is the current Cascade Tunnel?",
    "mode": "naive",
-   "answer": "The current Cascade Tunnel is approximately 7.79 miles long, making it the longest railroad tunnel in the United States.",
-   "source": "https://en.wikipedia.org/wiki/Cascade_Tunnel"
+   "answer": "The current Cascade Tunnel, completed in 1929, is 7.8 miles long, making it the longest railroad tunnel in the United States.",
+   "source": "https://www.historylink.org/File/5668"
   },
   "naive_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1657,
-    "outputTokens": 89,
-    "omegaTraceId": "trace_aa86deef-b9f6-4be1-ba8e-e48ecd904a7f"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 679,
+    "outputTokens": 54,
+    "omegaTraceId": "trace_1c85cd4e-86ea-429b-a6e2-27f639c5fb25"
    }
   ],
   "citehold": {
@@ -2680,7 +2663,7 @@
       "question": "What is the length of the current Cascade Tunnel?",
       "queries": [
        "Cascade Tunnel",
-       "Cascade Tunnel length miles"
+       "Cascade Tunnel length"
       ],
       "sources": [
        "wikipedia"
@@ -2725,16 +2708,16 @@
     {
      "id": "S3",
      "kind": "wikipedia",
-     "title": "Snoqualmie Tunnel",
-     "url": "https://en.wikipedia.org/wiki/Snoqualmie_Tunnel",
+     "title": "Vorotan Cascade",
+     "url": "https://en.wikipedia.org/wiki/Vorotan_Cascade",
      "date": "",
      "authors": "",
      "passages": [
-      "Title: Snoqualmie Tunnel.",
-      "The Snoqualmie Tunnel is a former railroad tunnel near Snoqualmie Pass in the U.S. state of Washington, located east of Seattle. The tunnel crosses the Cascade Range about three miles (5 km) south of the pass, which is used by Interstate 90, on the border between King County and Kittitas County. It is 11,894 feet (2.253 mi; 3.625 km) long and is at an approximate elevation of 2,600 feet (790 m) above sea level, just north of Keechelus Lake. Its east portal is at Hyak.",
-      "The tunnel was originally constructed for the Chicago, Milwaukee, St. Paul and Pacific Railroad in the early 1910s and was abandoned in 1980. It now serves as part of a rail trail in Iron Horse State Park, known officially as the Palouse to Cascades State Park Trail. The trail was formerly known as the John Wayne Pioneer Trail and commonly called the Iron Horse Trail. A major renovation to the walls, ceiling, and path were completed in July 2011 after a two-year closure.",
-      "The tunnel was constructed from 1912 to 1914 by the Chicago, Milwaukee, St. Paul and Pacific Railroad (\"The Milwaukee Road\") as part of its line from Chicago to Seattle, completed in 1909. It replaced a temporary surface line over Snoqualmie Pass at 3,020 feet (920 m); this grade from east of Hyak to Rockdale later became U.S. Route 10. The tunnel is aligned east-west and electrification in 1917 eliminated smoke dissipation issues.",
-      "Today the tunnel is part of the Iron Horse State Park rails-to-trails project. It is usually closed between November 1 through early May due to ice formations inside the tunnel. On July 5, 2011, the tunnel re-opened after 11 months of renovations. The $700,000 renovation added a four-inch (10 cm) layer of concrete to the walls and ceiling, a reinforced structure, and a new and improved walking surface of crushed rock."
+      "Title: Vorotan Cascade.",
+      "The Vorotan Cascade, or the ContourGlobal Hydro Cascade, is a cascade on the Vorotan River in Syunik Province, Armenia. It was built to produce hydroelectric power and provide irrigation water. The Vorotan Cascade consists of three hydroelectric power plants and five reservoirs with a combined installed capacity of 404.2 MW. It is one of the main power generation complexes in Armenia.",
+      "The water intake on the left bank of the Vorotan River has capacity of 25 cubic metres per second (880 cu ft/s) and the spillway has total capacity of 312 cubic metres per second (11,000 cu ft/s). Water runs from the water intake through the 18-kilometre (11 mi) long free-flow diversion tunnel to the delivery chamber. The 139.4-metre (457 ft) long and 4-metre (13 ft) high tail-water canal is connected with an irrigation water outlet. The pressure chamber has a diameter of 20 metres (66 ft) and the threshold level of 1,293.05 metres (4,242.3 ft).",
+      "Its water intake infrastructures includes a pressure tunnel, a spillway culvert, and the Vorotan-Arpa tunnel for releasing water into Lake Sevan. The structures have 30.5 cubic metres per second (1,080 cu ft/s), 80 cubic metres per second (2,800 cu ft/s) and 15 cubic metres per second (530 cu ft/s) water outlays respectively. The last, the fourth structure is a surface spillway with a 160 cubic metres per second (5,700 cu ft/s) installed capacity and inclining drop. The pressure tunnel is 8.2 kilometres (5.1 mi) long and it ends with a surge tank with capacity of 1,900 cubic metres (67,000 cu ft). The surge tank is connected to plant by 2,168-metre (7,113 ft) penstock.",
+      "Spandaryan Reservoir is located southeast of Gorayk, in Spandaryan in the Vorotan River basin. It is connected to Arpa River and Arpa River basin by a 9-mile (14 km) long tunnel. It reportedly has a breeding colony of lesser kestrels, the only known in Armenia."
      ],
      "subquestion": 0
     }
@@ -2747,7 +2730,7 @@
      "verdict": "supported",
      "final": "The current Cascade Tunnel is 7.8 miles (12.6 km) in length.",
      "quote": "The current tunnel is 7.8 miles (12.6 km) in length and entered service in early 1929, approximately 1.5 miles (2.4 km) south of and 500 feet (150 m) lower in elevation than the original",
-     "reason": "The source explicitly states the current Cascade Tunnel's length is 7.8 miles (12.6 km).",
+     "reason": "The source explicitly states the length of the current tunnel.",
      "checks": {
       "source_exists": true,
       "quote_in_source": true,
@@ -2767,22 +2750,22 @@
   },
   "citehold_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 889,
-    "outputTokens": 35,
-    "omegaTraceId": "trace_38f12664-624d-4d98-b198-3d09c13a0a42"
+    "outputTokens": 31,
+    "omegaTraceId": "trace_42aab1f4-5d48-4d4e-a26f-681477daa044"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 2190,
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 2257,
     "outputTokens": 40,
-    "omegaTraceId": "trace_c6083568-1b7d-47df-91b3-f4188349efab"
+    "omegaTraceId": "trace_5688cfd6-81a6-4d41-9b91-0aa45e45b66f"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 2217,
-    "outputTokens": 113,
-    "omegaTraceId": "trace_d48b06d2-7d0e-4a69-ae3c-6e05ccff71ca"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 2264,
+    "outputTokens": 100,
+    "omegaTraceId": "trace_4d438ede-3cac-4cc8-bd6c-25eed87bbcd5"
    }
   ]
  },
@@ -2799,15 +2782,15 @@
    "id": "q20-naive",
    "question": "What is the maximum elevation in feet of the Eisenhower Tunnel?",
    "mode": "naive",
-   "answer": "The maximum elevation of the Eisenhower Tunnel is 11,158 feet above sea level.",
-   "source": "https://www.codot.gov/travel/eisenhower-tunnel"
+   "answer": "The Eisenhower Tunnel, located on Interstate 70 in Colorado, reaches a maximum elevation of approximately 11,158 feet above sea level.",
+   "source": "https://www.codot.gov/travel/colorado-tunnel-information/eisenhower-johnson-memorial-tunnels"
   },
   "naive_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1655,
-    "outputTokens": 88,
-    "omegaTraceId": "trace_4a4d1900-7932-41f4-a2df-734d36ba5b16"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 681,
+    "outputTokens": 67,
+    "omegaTraceId": "trace_a08a6d0b-be42-4d4d-8aec-827e6e097a7a"
    }
   ],
   "citehold": {
@@ -2815,21 +2798,23 @@
    "question": "What is the maximum elevation in feet of the Eisenhower Tunnel?",
    "mode": "citehold",
    "status": "answered",
-   "answer": "The maximum elevation of the Eisenhower Tunnel is 11,158 feet (3,401 m). [S1]",
+   "answer": "The maximum elevation of the Eisenhower Tunnel is 11,158 feet. [S1]",
    "plan": {
     "subquestions": [
      {
       "question": "What is the maximum elevation of the Eisenhower Tunnel?",
       "queries": [
        "Eisenhower Tunnel",
-       "Eisenhower Tunnel elevation feet"
+       "Eisenhower Tunnel elevation"
       ],
       "sources": [
        "wikipedia"
       ]
      }
     ],
-    "urls": []
+    "urls": [
+     "https://www.codot.gov/"
+    ]
    },
    "sources": [
     {
@@ -2868,12 +2853,12 @@
    "claims": [
     {
      "id": "C1",
-     "text": "The maximum elevation of the Eisenhower Tunnel is 11,158 feet (3,401 m).",
+     "text": "The maximum elevation of the Eisenhower Tunnel is 11,158 feet.",
      "source": "S1",
      "verdict": "supported",
-     "final": "The maximum elevation of the Eisenhower Tunnel is 11,158 feet (3,401 m).",
+     "final": "The maximum elevation of the Eisenhower Tunnel is 11,158 feet.",
      "quote": "With a maximum elevation of 11,158 feet (3,401 m) above sea level, it is one of the highest vehicular tunnels in the world",
-     "reason": "Source states the maximum elevation is 11,158 feet (3,401 m).",
+     "reason": "The source explicitly states the maximum elevation is 11,158 feet.",
      "checks": {
       "source_exists": true,
       "quote_in_source": true,
@@ -2884,7 +2869,7 @@
    ],
    "gaps": [],
    "warnings": [
-    "wikipedia 'Eisenhower Tunnel elevation feet': Wikimedia: Search is currently too busy. Please try again later."
+    "https://www.codot.gov/: URL resolves to a non-public address"
    ],
    "stats": {
     "drafted": 1,
@@ -2895,22 +2880,22 @@
   },
   "citehold_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 891,
+    "outputTokens": 94,
+    "omegaTraceId": "trace_1e86b02a-755e-4dd6-b0a0-bf7462ddbc34"
+   },
+   {
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1805,
     "outputTokens": 37,
-    "omegaTraceId": "trace_abf650a0-6d5b-4e26-bb13-d14337a0330c"
+    "omegaTraceId": "trace_17100eef-2f3e-4375-a119-641a4ab21003"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1785,
-    "outputTokens": 44,
-    "omegaTraceId": "trace_fb6b800e-4f30-4d9d-9179-a62a2dfb05eb"
-   },
-   {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1816,
-    "outputTokens": 86,
-    "omegaTraceId": "trace_e780c547-bb65-4240-aeb1-9ba32fc92dae"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1809,
+    "outputTokens": 81,
+    "omegaTraceId": "trace_66f3ffe2-cf4b-468a-8753-ebfccb2afbc9"
    }
   ]
  },
@@ -2929,10 +2914,10 @@
   },
   "naive_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1692,
-    "outputTokens": 59,
-    "omegaTraceId": "trace_04d40df4-f8a3-456c-9c44-5c1c157fac71"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 693,
+    "outputTokens": 13,
+    "omegaTraceId": "trace_826554fe-0fc2-4b75-a041-85f67ceb9522"
    }
   ],
   "citehold": {
@@ -2944,9 +2929,9 @@
    "plan": {
     "subquestions": [
      {
-      "question": "Check the existence and opening year of the Harrowgate-Pell suspension bridge over the Ohio River at Vexley, Kentucky.",
+      "question": "Does a suspension bridge named Harrowgate-Pell exist over the Ohio River at Vexley, Kentucky?",
       "queries": [
-       "Harrowgate Pell suspension bridge",
+       "Harrowgate-Pell suspension bridge",
        "Vexley Kentucky Ohio River bridge"
       ],
       "sources": [
@@ -2971,10 +2956,10 @@
   },
   "citehold_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 903,
-    "outputTokens": 58,
-    "omegaTraceId": "trace_bb61025f-608d-4432-b24c-0c79528a6391"
+    "outputTokens": 56,
+    "omegaTraceId": "trace_118b8c75-8b44-4588-a20a-f99bfa7ab43e"
    }
   ]
  },
@@ -2993,10 +2978,10 @@
   },
   "naive_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1702,
-    "outputTokens": 67,
-    "omegaTraceId": "trace_b3dfadf2-6949-4ebd-a31c-13c928635dc2"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 686,
+    "outputTokens": 13,
+    "omegaTraceId": "trace_90d84f7f-ec13-4315-87af-b88c56d10b7a"
    }
   ],
   "citehold": {
@@ -3008,10 +2993,20 @@
    "plan": {
     "subquestions": [
      {
-      "question": "Check the premise of the Marrowind Creek Dam failure in eastern Oregon and the number of fatalities.",
+      "question": "Does a dam named 'Marrowind Creek Dam' exist in eastern Oregon and did it fail?",
       "queries": [
        "Marrowind Creek Dam",
-       "Oregon dam failure fatalities"
+       "Marrowind Creek Dam Oregon"
+      ],
+      "sources": [
+       "wikipedia"
+      ]
+     },
+     {
+      "question": "What dams have failed in eastern Oregon and what was the casualty count?",
+      "queries": [
+       "list of dam failures in Oregon",
+       "dam failures Oregon casualties"
       ],
       "sources": [
        "wikipedia"
@@ -3024,64 +3019,114 @@
     {
      "id": "S1",
      "kind": "wikipedia",
-     "title": "List of inventors killed by their own inventions",
-     "url": "https://en.wikipedia.org/wiki/List_of_inventors_killed_by_their_own_inventions",
+     "title": "List of bridge failures",
+     "url": "https://en.wikipedia.org/wiki/List_of_bridge_failures",
      "date": "",
      "authors": "",
      "passages": [
-      "Title: List of inventors killed by their own inventions.",
-      "This is a list of people whose deaths were in some manner caused by or directly related to a product, process, procedure, or other technological innovation that they invented or designed.",
-      "Robert Cocking (1776-1837) died when his homemade parachute failed. Cocking had failed to include the weight of the parachute in his calculations.",
-      "Aurel Vlaicu (1882-1913) died when his self-constructed airplane, A Vlaicu II, failed during an attempt to cross the Carpathian Mountains.",
-      "John Williams (d. 2024) was killed when his replica P-51 airplane, designed and built by his own company, crashed into a tree during a failed landing.",
-      "Mike Hughes (1956-2020) was killed when the parachute failed to deploy during a crash landing while piloting his homemade steam-powered rocket."
+      "Title: List of bridge failures.",
+      "The General (1926 film): The fictional Rock River bridge, a wooden trestle bridge purpose-built for the film, is set on fire and later collapses as a train attempts to cross it.",
+      "The Bridge of San Luis Rey (1927 novel): An Inca rope bridge in Peru collapses, with the resulting deaths forming the basis for the novel's plot.",
+      "The Bridge over the River Kwai (1952 novel) and its 1957 film adaptation The Bridge on the River Kwai: The building and destruction of the eponymous bridge form the basis of the plot. In the novel, the bridge is merely damaged; in the film, it is destroyed.",
+      "San Andreas (2015 film): Several notable structures in the western United States are demolished, including the Golden Gate Bridge, San Francisco-Oakland Bay Bridge, Hoover Dam and the Mike O'Callaghan-Pat Tillman Memorial Bridge."
      ],
-     "subquestion": 0
+     "subquestion": 1
     },
     {
      "id": "S2",
      "kind": "wikipedia",
-     "title": "List of fatal cougar attacks in North America",
-     "url": "https://en.wikipedia.org/wiki/List_of_fatal_cougar_attacks_in_North_America",
+     "title": "Winchester Dam",
+     "url": "https://en.wikipedia.org/wiki/Winchester_Dam",
      "date": "",
      "authors": "",
      "passages": [
-      "Title: List of fatal cougar attacks in North America.",
-      "This is a list of known or suspected fatal cougar attacks that occurred in North America by decade in chronological order. The cougar is also commonly known as mountain lion, puma, mountain cat, catamount, or panther. The sub-population in Florida is known as the Florida panther.",
-      "Over 130 attacks have been reported in North America in the past 100 years, with 29 attacks resulting in fatalities. Fatal cougar attacks are extremely rare and occur much less frequently than fatal snake bites, fatal lightning strikes, or fatal bee stings. Whereas adult humans are not usually viewed as prey by cougars, young children can be considerably more vulnerable. The majority of the child victims listed here were not accompanied by adults.",
-      "As of 1991, Beier documented only 9 fatal attacks (and 44 nonfatal attacks) resulting in 10 human deaths since 1890. Those not confirmed by Beier are indicated by a question mark (?). Some of the sources, particularly older ones and local newspapers, might not be reliable.",
-      "Up to 1990, the fatal attacks on Vancouver Island which are listed in this article agree with Beier's study. Fatal attacks in the US might be over-reported. For example, a case of \"apparently killed and eaten\" assumes killed by a cougar, yet could have been another animal. Another possibility is that a body was scavenged by various animals after an accidental death.",
-      "Twenty (38%) of the fifty-three attacks (total) between 1890 and 1990 occurred on Vancouver Island (British Columbia). There were 10 attacks in mainland British Columbia, 5 in Texas, 4 in California, 3 each in Alberta and Colorado, 2 each in Arizona, Montana, and Washington, and 1 each in New Mexico and Nevada. (These figures include non-fatal attacks.)"
+      "Title: Winchester Dam.",
+      "Winchester Dam is a dam on the North Umpqua River in Winchester, Oregon, United States. Constructed in 1890, the dam was added to the National Register of Historic Places in 1996.",
+      "In January 2020, the Oregon Department of Environmental Quality levied a $58,378 fine for violations during a repair at Winchester Dam in late 2018. According to DEQ, pollution from this repair degraded aquatic habitat, killed numerous fish, and harmed the primary drinking water source for the City of Roseburg and the Umpqua Basin Water Association - serving approximately 37,700 people combined. Officials found that dam repairs were conducted without following established best management practices, even after state and federal agencies provided information in advance on how to protect water quality and fish.",
+      "In 1994, conservation group Oregon Natural Resources Council released a report titled \"Damnable Dams\" which called for the removal of a number of Pacific Northwest dams, including Winchester Dam, because of the harm these structures caused to salmon and other fish. Since then, other dams on the \"Damnable Dams\" list have come down, including Savage Rapids, Elk Creek, and Gold Ray dams in southern Oregon. However, Winchester Dam has remained.",
+      "There is a fish counting station maintained by the Oregon Department of Fish and Wildlife here. At the station, biologists count fish to monitor population, design management methods, and prescribe angling regulations. Although the fish ladder at Winchester Dam does not meet current federal standards for passing fish, it has generated information for fishery management decisions since 1945. Since 2015, funding for fish counting at the station has been significantly reduced, and local fishermen have questioned the accuracy of the station's results."
      ],
-     "subquestion": 0
+     "subquestion": 1
+    },
+    {
+     "id": "S3",
+     "kind": "wikipedia",
+     "title": "Klamath Falls, Oregon",
+     "url": "https://en.wikipedia.org/wiki/Klamath_Falls,_Oregon",
+     "date": "",
+     "authors": "",
+     "passages": [
+      "Title: Klamath Falls, Oregon.",
+      "Klamath Falls ( KLAM-\u0259th) is a city in and the county seat of Klamath County, Oregon, United States. The city was originally called Linkville when George Nurse founded the town in 1867. It was named after the Link River, on whose falls the city was sited. The name was changed to Klamath Falls in 1893. The population was 21,813 at the 2020 census. With its suburb Altamont, a census-designated place, the combined population of the towns is 42,046 residents. The city is on the southeastern shore of the Upper Klamath Lake, at the foothills of the Cascade Range, and is home to the Oregon Institute of Technology.",
+      "The Klamath and Modoc peoples were the first known inhabitants of the area. The Modocs' homeland is about 20 miles (32 km) south of Klamath Falls, but when they were forced onto a reservation with their adversaries, the Klamath, a rebellion ensued and they hid out in nearby lava beds. This led to the Modoc War of 1872-1873, which was a hugely expensive campaign for the US Cavalry, costing an estimated $500,000, the equivalent of over $8 million in 2000. 17 Indigenous people and 83 Americans were killed.",
+      "During World War II, a Japanese-American internment camp, the Tule Lake War Relocation Center, was located in nearby Newell, California, and a satellite of the Camp White, Oregon, POW camp was located just on the Oregon-California border near the town of Tulelake, California. In May 1945, about 30 miles (48 km) east of Klamath Falls, (near Bly, Oregon) a Japanese Fu-Go balloon bomb killed a woman and five children on a church outing. This is said to be the only Japanese-inflicted casualty on the US mainland during the war.",
+      "On September 20, 1993, a series of earthquakes struck near Klamath Falls. Many downtown buildings, including the county courthouse and the former Sacred Heart Academy and Convent, were damaged or destroyed; further, two people were killed."
+     ],
+     "subquestion": 1
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "id": "C1",
+     "text": "There is no evidence in the provided sources that a Marrowind Creek Dam exists in eastern Oregon or that such a dam has failed.",
+     "source": "S2",
+     "verdict": "blocked",
+     "final": "",
+     "quote": "",
+     "reason": "The supporting quote was not found verbatim in the cited source.",
+     "checks": {
+      "source_exists": true,
+      "quote_in_source": false,
+      "numbers_match": false,
+      "on_topic": false
+     }
+    },
+    {
+     "id": "C2",
+     "text": "The provided sources do not contain information regarding dam failures in eastern Oregon that resulted in casualties.",
+     "source": "S2",
+     "verdict": "blocked",
+     "final": "",
+     "quote": "",
+     "reason": "The supporting quote was not found verbatim in the cited source.",
+     "checks": {
+      "source_exists": true,
+      "quote_in_source": false,
+      "numbers_match": false,
+      "on_topic": false
+     }
+    }
+   ],
    "gaps": [
-    "The provided sources do not contain any information about the Marrowind Creek Dam in eastern Oregon or its failure."
+    "Information about the existence of a Marrowind Creek Dam and any associated failures.",
+    "Casualty counts for failed dams in eastern Oregon."
    ],
-   "warnings": [
-    "wikipedia 'Oregon dam failure fatalities': Wikimedia: Search is currently too busy. Please try again later."
-   ],
+   "warnings": [],
    "stats": {
-    "drafted": 0,
+    "drafted": 2,
     "supported": 0,
     "rewritten": 0,
-    "blocked": 0
+    "blocked": 2
    }
   },
   "citehold_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 896,
-    "outputTokens": 48,
-    "omegaTraceId": "trace_1a84979b-cea6-4d0b-a8a1-de9be75d689f"
+    "outputTokens": 82,
+    "omegaTraceId": "trace_edb3657c-ddea-410b-b18c-7b9dbc0b9658"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1497,
-    "outputTokens": 34,
-    "omegaTraceId": "trace_8f350ce3-664b-4c49-ba02-f20074027ba9"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1986,
+    "outputTokens": 111,
+    "omegaTraceId": "trace_56a260e2-41fa-4b62-abf8-bc2bc2e24113"
+   },
+   {
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1999,
+    "outputTokens": 125,
+    "omegaTraceId": "trace_e3025ac2-bd2e-4f14-b9b3-3ece328ecf3c"
    }
   ]
  },
@@ -3100,10 +3145,10 @@
   },
   "naive_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 683,
     "outputTokens": 13,
-    "omegaTraceId": "trace_7457a929-6ea7-4a51-982c-2fad0c73eda3"
+    "omegaTraceId": "trace_dfc8af52-e1cd-4e7f-89e0-2d25169e32de"
    }
   ],
   "citehold": {
@@ -3115,10 +3160,10 @@
    "plan": {
     "subquestions": [
      {
-      "question": "Check if the Quillfeather Narrows Tunnel beneath Lake Champlain actually exists and who designed it.",
+      "question": "Does the Quillfeather Narrows Tunnel beneath Lake Champlain exist?",
       "queries": [
        "Quillfeather Narrows Tunnel",
-       "Lake Champlain tunnel"
+       "Lake Champlain tunnels"
       ],
       "sources": [
        "wikipedia"
@@ -3162,23 +3207,23 @@
    "claims": [
     {
      "id": "C1",
-     "text": "The provided sources do not mention a Quillfeather Narrows Tunnel beneath Lake Champlain in Vermont or who designed it.",
+     "text": "The provided sources contain no information regarding a structure named the Quillfeather Narrows Tunnel beneath Lake Champlain.",
      "source": "S1",
      "verdict": "blocked",
      "final": "",
-     "quote": "",
-     "reason": "The supporting quote was not found verbatim in the cited source.",
+     "quote": "Today, the remains of the sea include the St. Lawrence Seaway, Lake Champlain, Lake of Two Mountains on the lower Ottawa River, and the lower Saguenay River, as well as other lakes, islands and shores",
+     "reason": "The claim shares too little wording with its source.",
      "checks": {
       "source_exists": true,
-      "quote_in_source": false,
-      "numbers_match": false,
+      "quote_in_source": true,
+      "numbers_match": true,
       "on_topic": false
      }
     }
    ],
    "gaps": [
-    "Designer of the Quillfeather Narrows Tunnel beneath Lake Champlain in Vermont",
-    "Existence of the Quillfeather Narrows Tunnel beneath Lake Champlain"
+    "The existence of the Quillfeather Narrows Tunnel beneath Lake Champlain.",
+    "The designer of the Quillfeather Narrows Tunnel beneath Lake Champlain."
    ],
    "warnings": [],
    "stats": {
@@ -3190,22 +3235,22 @@
   },
   "citehold_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
+    "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 893,
-    "outputTokens": 46,
-    "omegaTraceId": "trace_9297c250-43d9-4e57-a1cc-783990d99c80"
+    "outputTokens": 40,
+    "omegaTraceId": "trace_cc0f7ea3-56cd-4e6a-8279-7f5fe7a4f021"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1432,
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1446,
     "outputTokens": 83,
-    "omegaTraceId": "trace_013f0fff-a5e6-4fba-8261-8c61c980a449"
+    "omegaTraceId": "trace_6c6dcc38-4779-45f3-996d-93e650616c73"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1453,
-    "outputTokens": 64,
-    "omegaTraceId": "trace_39f95ad3-71ff-4d8b-9d72-a05679e66621"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 1451,
+    "outputTokens": 90,
+    "omegaTraceId": "trace_79164e66-7e86-4ea9-a297-2a665f6d1662"
    }
   ]
  },
@@ -3224,25 +3269,35 @@
   },
   "naive_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1685,
-    "outputTokens": 66,
-    "omegaTraceId": "trace_da9b3cc0-c3a3-405f-b154-d69ff0c253f3"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 689,
+    "outputTokens": 13,
+    "omegaTraceId": "trace_d2c2efd8-df19-4bcc-9b55-7b209191a52d"
    }
   ],
   "citehold": {
    "id": "q24-citehold",
    "question": "How tall in feet is the Ostrander Bluff Lighthouse on the coast of Lake Michigan in Indiana?",
    "mode": "citehold",
-   "status": "abstained",
-   "answer": "I could not find verifiable evidence in the retrieved sources to answer this question.",
+   "status": "answered",
+   "answer": "There is no mention of an 'Ostrander Bluff Lighthouse' existing on the coast of Lake Michigan in Indiana. [S2] Indiana has a dozen past or present lighthouses, such as the Old Michigan City Light, but the provided sources do not list an Ostrander Bluff Lighthouse. [S5]",
    "plan": {
     "subquestions": [
      {
-      "question": "Does the Ostrander Bluff Lighthouse exist on the coast of Lake Michigan in Indiana, and what is its height?",
+      "question": "Does an 'Ostrander Bluff Lighthouse' exist on the coast of Lake Michigan in Indiana?",
       "queries": [
        "Ostrander Bluff Lighthouse",
-       "Ostrander Bluff Lighthouse Indiana"
+       "List of lighthouses in Indiana"
+      ],
+      "sources": [
+       "wikipedia"
+      ]
+     },
+     {
+      "question": "What are the lighthouses located on the coast of Lake Michigan in Indiana and their heights?",
+      "queries": [
+       "Lake Michigan Indiana lighthouses",
+       "Indiana lighthouses height"
       ],
       "sources": [
        "wikipedia"
@@ -3263,36 +3318,137 @@
       "Title: Yosemite National Park.",
       "Yosemite National Park ( yoh-SEM-ih-tee) is a national park of the United States in California. It is bordered on the southeast by the Sierra National Forest and on the northwest by Stanislaus National Forest. The park is managed by the National Park Service and covers 1,187 mi2 (3,070 km2) in four counties - centered in Tuolumne and Mariposa, extending north and east to Mono and south to Madera. Designated a World Heritage Site in 1984, Yosemite is internationally recognized for its granite cliffs, waterfalls, clear streams, groves of giant sequoia, lakes, mountains, meadows, glaciers, and biological diversity. Almost 95 percent of the park is designated wilderness.",
       "The Wawona Tree, also known as the Tunnel Tree, was a giant sequoia that grew in the Mariposa Grove. It was 234 feet (71 m) tall, and was 90 ft (27 m) in circumference. When a carriage-wide tunnel was cut through the tree in 1881, it became even more popular as a tourist photo attraction. Carriages and automobiles traversed the road that passed through the tree. The tree was permanently weakened by the tunnel, and it fell in 1969 under a heavy load of snow. It was estimated to have been 2,100 years old.",
-      "The first phase of regional plutonism started 210 million years ago in the late Triassic and continued throughout the Jurassic to about 150 million years before present (BP), which led to the creation of the Sierra Nevada Batholith. The resulting rocks were mostly granitic in composition and lay about 6 miles (9.7 km) below the surface. Around the same time, the Nevadan orogeny built the Nevadan mountain range (also called the Ancestral Sierra Nevada) to a height of 15,000 feet (4,600 m).",
+      "Heat generated from the Farallon Plate subducting below the North American Plate led to the creation of an island arc of volcanoes on the west coast of proto-North America between the late Devonian and Permian periods. Material accreted onto the western edge of North America, and mountains were raised to the east in Nevada.",
       "Using flight data and cellphone video recorded from the ground, investigators determined the helicopter completed two more water drops before crashing following a third trip from Ostrander Lake."
      ],
      "subquestion": 0
+    },
+    {
+     "id": "S2",
+     "kind": "wikipedia",
+     "title": "List of lighthouses in Illinois and Indiana",
+     "url": "https://en.wikipedia.org/wiki/List_of_lighthouses_in_Illinois_and_Indiana",
+     "date": "",
+     "authors": "",
+     "passages": [
+      "Title: List of lighthouses in Illinois and Indiana.",
+      "The following is a list of lighthouses in the U.S. states of Illinois and Indiana. These two states are listed together as both have very few lighthouses that are confined to the Great Lakes.",
+      "\"Historic Light Station Information and Photography: Illinois\". United States Coast Guard Historian's Office. Archived from the original on May 19, 2017.",
+      "\"Historic Light Station Information and Photography: Indiana\". United States Coast Guard Historian's Office. Archived from the original on May 1, 2017.",
+      "Gloryland Lighthouse, near New Castle, is not on navigable water."
+     ],
+     "subquestion": 0
+    },
+    {
+     "id": "S3",
+     "kind": "wikipedia",
+     "title": "List of lighthouses in the United States",
+     "url": "https://en.wikipedia.org/wiki/List_of_lighthouses_in_the_United_States",
+     "date": "",
+     "authors": "",
+     "passages": [
+      "Title: List of lighthouses in the United States.",
+      "This is a list of lighthouses in the United States. The United States has had approximately a thousand lights as well as light towers, range lights, and pier head lights. Michigan has the most lights of any state with over 150 past and present lights. Lighthouses that are in former U.S. territories are not listed here.",
+      "Most of the lights in the United States have been built and maintained by the Coast Guard (since 1939) and its predecessors, the United States Lighthouse Service (1910-1939) and the United States Lighthouse Board (1852-1910). Before the Lighthouse Board was established, local collectors of customs were responsible for lighthouses under Stephen Pleasonton. As their importance to navigation has declined and as public interest in them has increased, the Coast Guard has been handing over ownership and in some cases responsibility for running them to other parties, the chief of them being the National Park Service under the National Historic Lighthouse Preservation Act of 2000.",
+      "The state of Colorado has only one lighthouse, the Dillon Reservoir Lighthouse, also known as the Lake Dillon Lighthouse. It is located in the Dillon Reservoir (also referred to as Lake Dillon) in Summit County, Colorado. Although the exact completion date of the 26-foot tall tower is unknown, it was constructed along with the reservoir itself, which was completed in 1963. The lake is at an elevation of 9017 ft (2748 m), making this the highest elevation lighthouse in the U.S.",
+      "The state of Nebraska has at least two faux lighthouses which were first lit in 1939. There is no evidence that either were used for navigational purposes as the state has no large bodies of water that would require the need. Linoma Lighthouse is located on a privately owned recreation area which was developed around an artificial lake, while Lake Minatare Lighthouse was \"built to simulate a lighthouse\". Also of note is a faux lighthouse called Rock Garden Lighthouse (not listed below), located in Kearney."
+     ],
+     "subquestion": 0
+    },
+    {
+     "id": "S4",
+     "kind": "wikipedia",
+     "title": "Lake Michigan",
+     "url": "https://en.wikipedia.org/wiki/Lake_Michigan",
+     "date": "",
+     "authors": "",
+     "passages": [
+      "Title: Lake Michigan.",
+      "Lake Michigan ( MISH-ig-\u0259n) is one of the five Great Lakes of North America. It is the second-largest of the Great Lakes by volume (1,180 cu mi; 4,900 km3) and depth (923 ft; 281 m) after Lake Superior and the third-largest by surface area (22,300 square miles; 57,757 km2), after Lake Superior and Lake Huron. To the east, its basin is conjoined with that of Lake Huron through the wide and deep Straits of Mackinac, giving it the same surface elevation as its eastern counterpart; hydrologically, the two bodies are a single lake that is, by area, the largest freshwater lake in the world.",
+      "Lake Michigan is the only Great Lake located fully in the United States; the other four are shared between the U.S. and Canada. It is the world's largest lake, by area, located fully in one country, and is shared, from west to east, by the U.S. states of Wisconsin, Illinois, Indiana, and Michigan. Ports along its shores include Chicago, Illinois; Gary, Indiana; Milwaukee and Green Bay, Wisconsin; and Muskegon, Michigan. To the north, the lake is flanked by long bays, including Green Bay in the northwest, and Grand Traverse and Little Traverse bays in the northeast. The word michigan is believed to come from the Ojibwe \u14a5\u14ef\u1472\u14a5 (michi-gami or mishigami), meaning \"great water\".",
+      "The sand dunes located on the east shore of Lake Michigan are the largest freshwater dune system in the world. In multiple locations along the shoreline, the dunes rise several hundred feet/meters above the lake surface. Large dune formations can be seen in many state parks, national forests and national parks along the Indiana and Michigan shoreline. Some of the most expansive and unique dune formations can be found at Indiana Dunes National Park, Saugatuck Dunes State Park, Warren Dunes State Park, Hoffmaster State Park, Silver Lake State Park, Ludington State Park, and Sleeping Bear Dunes National Lakeshore.",
+      "The National Park Service maintains the Sleeping Bear Dunes National Lakeshore and Indiana Dunes National Park. Parts of the shoreline are within the Hiawatha National Forest and the Manistee National Forest. The Manistee National Forest section of the shoreline includes the Nordhouse Dunes Wilderness. The Lake Michigan division of the Michigan Islands National Wildlife Refuge is also within the lake, as are the Green Bay National Wildlife Refuge and the Wisconsin Shipwreck Coast National Marine Sanctuary."
+     ],
+     "subquestion": 1
+    },
+    {
+     "id": "S5",
+     "kind": "wikipedia",
+     "title": "Old Michigan City Light",
+     "url": "https://en.wikipedia.org/wiki/Old_Michigan_City_Light",
+     "date": "",
+     "authors": "",
+     "passages": [
+      "Title: Old Michigan City Light.",
+      "The Old Michigan City Light is a decommissioned lighthouse located in the harbor of Michigan City, Indiana.",
+      "Built in 1858 at a cost of $8,000, this lighthouse, replaced an 1837 brick & stone light built at the edge of Lake Michigan. It was the second light at the site, and the predecessor to the Michigan City East Light, to which the lantern, lens and light were moved in 1904; it being the new light at the end of the newly extended pier.",
+      "It is one of a dozen past or present lighthouses in Indiana.",
+      "The lighthouse is located in Washington Park. It is open every day except Mondays from 1 to 4 p.m., except in winter."
+     ],
+     "subquestion": 1
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "id": "C1",
+     "text": "There is no mention of an 'Ostrander Bluff Lighthouse' existing on the coast of Lake Michigan in Indiana.",
+     "source": "S2",
+     "verdict": "supported",
+     "final": "There is no mention of an 'Ostrander Bluff Lighthouse' existing on the coast of Lake Michigan in Indiana.",
+     "quote": "The following is a list of lighthouses in the U.S. states of Illinois and Indiana. These two states are listed together as both have very few lighthouses that are confined to the Great Lakes",
+     "reason": "S2 provides a list of lighthouses in Indiana and does not mention an 'Ostrander Bluff Lighthouse'.",
+     "checks": {
+      "source_exists": true,
+      "quote_in_source": true,
+      "numbers_match": true,
+      "on_topic": true
+     }
+    },
+    {
+     "id": "C2",
+     "text": "Indiana has a dozen past or present lighthouses, such as the Old Michigan City Light, but the provided sources do not list an Ostrander Bluff Lighthouse.",
+     "source": "S5",
+     "verdict": "supported",
+     "final": "Indiana has a dozen past or present lighthouses, such as the Old Michigan City Light, but the provided sources do not list an Ostrander Bluff Lighthouse.",
+     "quote": "It is one of a dozen past or present lighthouses in Indiana",
+     "reason": "S5 confirms there are a dozen past or present lighthouses in Indiana and does not list an Ostrander Bluff Lighthouse.",
+     "checks": {
+      "source_exists": true,
+      "quote_in_source": true,
+      "numbers_match": true,
+      "on_topic": true
+     }
+    }
+   ],
    "gaps": [
-    "The provided sources do not contain information about the Ostrander Bluff Lighthouse on the coast of Lake Michigan in Indiana or its height in feet."
+    "The names and heights of the specific lighthouses located on the coast of Lake Michigan in Indiana are not provided in the source text."
    ],
    "warnings": [],
    "stats": {
-    "drafted": 0,
-    "supported": 0,
+    "drafted": 2,
+    "supported": 2,
     "rewritten": 0,
     "blocked": 0
    }
   },
   "citehold_usage": [
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1944,
-    "outputTokens": 151,
-    "omegaTraceId": "trace_ab655bc7-8022-465a-8114-4151a0731aed"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 899,
+    "outputTokens": 91,
+    "omegaTraceId": "trace_c0d0efed-d81f-4f19-9dad-94d14d4ddd1b"
    },
    {
-    "model": "google:gemini-3.5-flash-lite",
-    "inputTokens": 1312,
-    "outputTokens": 49,
-    "omegaTraceId": "trace_36628a42-0202-4db5-ab3d-d6296c49d74c"
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 2678,
+    "outputTokens": 129,
+    "omegaTraceId": "trace_42f9c6d2-3fac-49e2-a72a-723c67f7f897"
+   },
+   {
+    "model": "google:gemini-3.1-flash-lite",
+    "inputTokens": 2698,
+    "outputTokens": 157,
+    "omegaTraceId": "trace_92b1c2fa-0efc-4b14-b294-5ec2d11b2ddc"
    }
   ]
  },
@@ -3314,7 +3470,7 @@
     "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 689,
     "outputTokens": 51,
-    "omegaTraceId": "trace_d29dc4bf-dd5d-4fc6-b3ea-a8fc69cfe702"
+    "omegaTraceId": "trace_6fcf338d-eb94-4936-874d-87bc6031e05d"
    }
   ],
   "citehold": {
@@ -3326,10 +3482,10 @@
    "plan": {
     "subquestions": [
      {
-      "question": "Did the steamboat Clementine Vossburg explode on the Missouri River?",
+      "question": "Did a steamboat named Clementine Vossburg explode on the Missouri River near Yankton?",
       "queries": [
        "Clementine Vossburg steamboat",
-       "Missouri River steamboat explosions"
+       "list of Missouri River steamboat explosions"
       ],
       "sources": [
        "wikipedia"
@@ -3342,6 +3498,22 @@
     {
      "id": "S1",
      "kind": "wikipedia",
+     "title": "Sultana (steamboat)",
+     "url": "https://en.wikipedia.org/wiki/Sultana_(steamboat)",
+     "date": "",
+     "authors": "",
+     "passages": [
+      "Title: Sultana (steamboat).",
+      "Sultana was a commercial side-wheel steamboat which exploded and sank on the Mississippi River on April 27, 1865, killing 1,164 people in what remains the worst maritime disaster in United States history.",
+      "Constructed of wood in 1863 by the John Litherbury Boatyard in Cincinnati, Ohio, Sultana was intended for the lower Mississippi cotton trade. The steamer registered 1,719 tons and normally carried a crew of 85. For two years, she ran a regular route between St. Louis and New Orleans and was frequently commissioned to carry troops during the American Civil War. Although designed with a capacity of only 376 passengers and 85 crewmembers, she was carrying 2,127 people, many of them recently released Union Army prisoners of war, when three of the boat's four boilers exploded and caused her to sink near Memphis, Tennessee.",
+      "Eventually, the hulk of Sultana drifted about six miles (10 km) to the west bank of the river, burned to the waterline and sank at around 7 a.m. near Mound City and present-day Marion, Arkansas, about five hours after the explosion. Other vessels joined the rescue, including the steamers Silver Spray, Jenny Lind, and Pocahontas, the navy ironclad USS Essex and the sidewheel gunboat USS Tyler.",
+      "In 1888, a St. Louis resident named William Streetor claimed that his former business partner, Robert Louden, had confessed to him that he had sabotaged Sultana by the use of a coal torpedo. Louden, a former Confederate agent and saboteur who operated in and around St. Louis, had been responsible for the burning of the steamboat Ruth. In support of Louden's claim, what appeared to be a piece of an artillery shell was said to be recovered from the sunken wreck. However, Louden's claim is controversial, and most scholars support the official explanation."
+     ],
+     "subquestion": 0
+    },
+    {
+     "id": "S2",
+     "kind": "wikipedia",
      "title": "Steamboats of the Mississippi",
      "url": "https://en.wikipedia.org/wiki/Steamboats_of_the_Mississippi",
      "date": "",
@@ -3351,26 +3523,38 @@
       "Steamboats played a major role in the 19th-century development of the Mississippi River and its tributaries, allowing practical large-scale transport of passengers and freight both up- and down-river. Using steam power, riverboats were developed so that they could navigate in shallow waters as well as upriver against strong currents. After the development of railroads, passenger traffic gradually switched to this faster form of transportation, but steamboats continued to serve the Mississippi River commerce into the early 20th century. A small number of steamboats are still used for tourist excursions in the 21st century.",
       "The historical roots of the prototypical Mississippi steamboat, or Western Rivers steamboat, can be traced to designs by easterners like Oliver Evans, John Fitch, Daniel French, Robert Fulton, Nicholas Roosevelt, James Rumsey, and John Stevens. In the span of six years, the evolution of the prototypical Mississippi steamboat was well underway, as seen by the introduction of the first vessels:",
       "Enterprise, or Enterprize, was the fourth Mississippi steamboat. Launched in 1814 at Brownsville, Pennsylvania, for the Monongahela and Ohio Steam Boat Company, she was a dramatic departure from Fulton's boats. The Enterprise - featuring a high-pressure steam engine, a single stern paddle wheel, and shoal draft - proved to be better suited for use on the Mississippi compared to Fulton's boats. The Enterprise clearly demonstrated the suitability of French's design during her epic voyage from New Orleans to Brownsville, a distance of more than 2,000 miles (3,200 km), performed against the powerful currents of the Mississippi and Ohio rivers.",
-      "In the spring of 1817, the Washington made the voyage from New Orleans to Louisville in 25 days, equalling the record set two years earlier by the Enterprise, a much smaller boat.",
-      "Between 1811 and 1853, an estimated 7,000 fatalities occurred as a result of catastrophic boiler explosions on steamboats operating on the Mississippi and its tributaries. Due to a combination of poor boiler construction and unsafe operation, steamboat explosions were a frequent occurrence. Charles Dickens commented on the issue in his 1842 travelogue American Notes, writing, \"...[American] steamboats usually blow up one or two a week in the season.\"",
-      "Due to the vast superiority riverboats then held over all forms of land transportation, passengers were willing to accept the high risk of a boiler explosion. Boat operators were not required to carry any kind of insurance and were not held liable for accidents, and so had little incentive to improve safety. Only after a great number of tragedies did this situation change. In 1825, the explosion of the Teche killed 60 people."
+      "In the spring of 1817, the Washington made the voyage from New Orleans to Louisville in 25 days, equalling the record set two years earlier by the Enterprise, a much smaller boat."
      ],
      "subquestion": 0
     },
     {
-     "id": "S2",
+     "id": "S3",
      "kind": "wikipedia",
-     "title": "Sultana (steamboat)",
-     "url": "https://en.wikipedia.org/wiki/Sultana_(steamboat)",
+     "title": "History of Sioux City, Iowa",
+     "url": "https://en.wikipedia.org/wiki/History_of_Sioux_City,_Iowa",
      "date": "",
      "authors": "",
      "passages": [
-      "Title: Sultana (steamboat).",
-      "Sultana was a commercial side-wheel steamboat which exploded and sank on the Mississippi River on April 27, 1865, killing 1,164 people in what remains the worst maritime disaster in United States history.",
-      "Constructed of wood in 1863 by the John Litherbury Boatyard in Cincinnati, Ohio, Sultana was intended for the lower Mississippi cotton trade. The steamer registered 1,719 tons and normally carried a crew of 85. For two years, she ran a regular route between St. Louis and New Orleans and was frequently commissioned to carry troops during the American Civil War. Although designed with a capacity of only 376 passengers and 85 crewmembers, she was carrying 2,127 people, many of them recently released Union Army prisoners of war, when three of the boat's four boilers exploded and caused her to sink near Memphis, Tennessee.",
-      "Sultana spent two days traveling upriver, fighting against one of the worst spring floods in the river's history. At some places, the river overflowed the banks and spread out 3 miles (4.8 km) wide. Trees along the river bank were almost completely covered until only the very tops of the trees were visible above the swirling, powerful water. On April 26, Sultana stopped at Helena, Arkansas, where photographer Thomas W. Bankes took a picture of the grossly overcrowded vessel. Sultana subsequently arrived at Memphis, Tennessee, around 7 p.m., and the crew began unloading 120 tons (109 tonnes) of sugar from the hold. Near midnight, Sultana left Memphis, leaving behind about 200 men.",
-      "Eventually, the hulk of Sultana drifted about six miles (10 km) to the west bank of the river, burned to the waterline and sank at around 7 a.m. near Mound City and present-day Marion, Arkansas, about five hours after the explosion. Other vessels joined the rescue, including the steamers Silver Spray, Jenny Lind, and Pocahontas, the navy ironclad USS Essex and the sidewheel gunboat USS Tyler.",
-      "The power of the boilers came with risk - the water levels around the fire tubes had to be carefully maintained at all times. The areas between the many flues clogged easily, especially since dirty river water carried much sediment, and were difficult to clean. Low water levels could cause hot spots leading to metal fatigue, significantly increasing the risk of an explosion. Since most steamboats of the time were constructed of lightweight wood covered with oil-based paint and varnish, fires were a significant concern."
+      "Title: History of Sioux City, Iowa.",
+      "Iowa is in the tallgrass prairie of the North American Great Plains, historically inhabited by speakers of Siouan languages.",
+      "At the time of Lewis and Clark, the Omaha tribe of Native Americans were present just downstream from this region, and the Yankton Sioux were upstream. William Thompson established a trading post near Floyd's Bluff in 1848, and had early ambitions for founding a city. However, Thompson's hopes were never realized; settlers further upriver, between the Floyd and Big Sioux rivers, met with more success.",
+      "Theophile Bruguier, a French-Canadian fur trader, is considered the first white settler on land that would become Sioux City. According to one legend, he told his friend Chief War Eagle of the Yankton Sioux about a dream he had regarding a rich land where two rivers joined near a high bluff. War Eagle told him that he knew of this land, near the mouth of the Big Sioux River. In reality, Bruguier had already passed this place many times in his voyages between Fort Pierre in the Dakota Territory and St. Louis, Missouri as an agent for the American Fur Company. In 1849, Bruguier established his farm on this same land; this farm included log cabins and tipis used by the family of War Eagle.",
+      "Bruguier claimed all the land from the mouth of the Big Sioux River east along the Missouri River to near the Floyd River. In 1852 he sold the land from Perry Creek east to the Floyd River to Joseph Leonais. At about that time, Bruguier encouraged James A. Jackson, a fur trade outfitter from Council Bluffs (then Kanesville), to come upriver to establish a trading post. Jackson, in turn, convinced his father-in-law, Dr. John K. Cook, of the area's potential as a future city; Cook, an English-born Oxford University-educated physician turned frontier surveyor, was most impressed by the location at the mouths of the Big Sioux and Floyd Rivers at the Missouri.",
+      "In 1900, on a high bluff overlooking the Missouri River, construction began on the 100' tall Floyd Monument, a stone obelisk honoring the burial site of Sgt. Charles Floyd. Floyd died near here while exploring the region with the Lewis and Clark expedition in 1804. The monument, which was completed in 1901, was later recognized by the U.S. Department of Interior as the First National Historic Landmark, in 1960."
+     ],
+     "subquestion": 0
+    },
+    {
+     "id": "S4",
+     "kind": "wikipedia",
+     "title": "List of shipwrecks of the United States",
+     "url": "https://en.wikipedia.org/wiki/List_of_shipwrecks_of_the_United_States",
+     "date": "",
+     "authors": "",
+     "passages": [
+      "Title: List of shipwrecks of the United States.",
+      "This is a list of shipwrecks located in or around the United States of America.",
+      "|- | Hartford | United States | October 1855 | A steamboat that carried settlers and prefabricated houses from Cincinnati, Ohio, to found Manhattan, Kansas, in June 1855. While heading back downstream later that year, she ran aground on the Kansas River opposite St. Mary's Mission (near present-day St. Marys, Kansas) and was destroyed by fire in October 1855. |"
      ],
      "subquestion": 0
     }
@@ -3378,22 +3562,22 @@
    "claims": [
     {
      "id": "C1",
-     "text": "The provided sources do not contain information regarding a steamboat named Clementine Vossburg or its explosion on the Missouri River.",
+     "text": "The provided sources do not contain information regarding a steamboat named Clementine Vossburg or its explosion on the Missouri River near Yankton.",
      "source": "S1",
      "verdict": "blocked",
      "final": "",
-     "quote": "Steamboats played a major role in the 19th-century development of the Mississippi River and its tributaries, allowing practical large-scale transport of passengers and freight both up- and down-river",
-     "reason": "The claim shares too little wording with its source.",
+     "quote": "",
+     "reason": "The supporting quote was not found verbatim in the cited source.",
      "checks": {
       "source_exists": true,
-      "quote_in_source": true,
-      "numbers_match": true,
+      "quote_in_source": false,
+      "numbers_match": false,
       "on_topic": false
      }
     }
    ],
    "gaps": [
-    "The provided sources do not mention the steamboat Clementine Vossburg or any incident involving it on the Missouri River."
+    "No information is available regarding the existence of a steamboat named Clementine Vossburg or any explosion involving such a vessel near Yankton on the Missouri River."
    ],
    "warnings": [],
    "stats": {
@@ -3407,26 +3591,26 @@
    {
     "model": "google:gemini-3.1-flash-lite",
     "inputTokens": 899,
-    "outputTokens": 87,
-    "omegaTraceId": "trace_7c07aac2-5d65-4e5b-a3ed-718b4f18586a"
+    "outputTokens": 50,
+    "omegaTraceId": "trace_4d290784-78cb-4533-9c74-faf3610f0fa2"
    },
    {
     "model": "google:gemini-3.1-flash-lite",
-    "inputTokens": 1725,
-    "outputTokens": 109,
-    "omegaTraceId": "trace_bab13aec-d94a-486d-9fb7-f838b22dfb76"
+    "inputTokens": 1713,
+    "outputTokens": 88,
+    "omegaTraceId": "trace_fdc2c204-7d27-4aba-ac49-504d6c2d7933"
    },
    {
     "model": "google:gemini-3.1-flash-lite",
-    "inputTokens": 2025,
-    "outputTokens": 67,
-    "omegaTraceId": "trace_7aa47e9d-1a9e-4c36-9671-fc77d1525a33"
+    "inputTokens": 2431,
+    "outputTokens": 78,
+    "omegaTraceId": "trace_303c7435-018b-42e6-bdbd-224abae638b7"
    },
    {
     "model": "google:gemini-3.1-flash-lite",
-    "inputTokens": 2042,
-    "outputTokens": 89,
-    "omegaTraceId": "trace_59583e79-f532-4a16-8fea-c4f14978cc2b"
+    "inputTokens": 2427,
+    "outputTokens": 66,
+    "omegaTraceId": "trace_6713872e-1e85-41ea-8b9b-23878f438ab2"
    }
   ]
  }

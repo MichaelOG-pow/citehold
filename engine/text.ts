@@ -47,11 +47,20 @@ export function passages(text: string, maxLen = 700): string[] {
   return out;
 }
 
-/** BM25-style ranking of passages against a query; always keeps the lead passage. */
-export function selectPassages(text: string, query: string, k = 4): string[] {
+const WANTS_DATE = /\b(what|which) year\b|\bwhen\b|\bdate\b/i;
+const WANTS_NUM = /\bhow (many|much|tall|high|long|far|deep|wide|old|large|big)\b|\b(height|length|number|elevation|population|cost|distance)\b/i;
+
+/**
+ * BM25-style ranking of passages against a query; always keeps the lead passage.
+ * `ignore` drops words (such as the article's own title) that say nothing about which passage matters.
+ */
+export function selectPassages(text: string, query: string, k = 4, ignore = ""): string[] {
   const ps = passages(text);
   if (ps.length <= k) return ps;
-  const q = [...new Set(terms(query))];
+  const skip = new Set(terms(ignore));
+  const all = [...new Set(terms(query))];
+  const q = all.some((t) => !skip.has(t)) ? all.filter((t) => !skip.has(t)) : all;
+  const cue = WANTS_DATE.test(query) ? /\b(1[0-9]{3}|20[0-9]{2})\b/ : WANTS_NUM.test(query) ? /\d/ : null;
   const toks = ps.map((p) => terms(p));
   const avg = toks.reduce((a, t) => a + t.length, 0) / toks.length || 1;
   const df = new Map(q.map((t) => [t, toks.filter((d) => d.includes(t)).length]));
@@ -64,6 +73,7 @@ export function selectPassages(text: string, query: string, k = 4): string[] {
       const idf = Math.log(1 + (ps.length - n + 0.5) / (n + 0.5));
       s += idf * (f * 2.2) / (f + 1.2 * (0.25 + 0.75 * d.length / avg));
     }
+    if (cue && s > 0 && cue.test(ps[i])) s *= 1.5;
     return { i, s };
   });
   const picked = new Set<number>([0]);
@@ -179,4 +189,12 @@ export function closestSentence(claim: string, source: string[]): string | null 
     }
   }
   return score >= 0.5 ? best : null;
+}
+
+/** Statements about what the sources lack belong in the gaps list, not among the claims. */
+export function isAbsenceClaim(c: string): boolean {
+  return /\b(provided|given|available|retrieved|these|the) (sources?|texts?|documents?|excerpts?|passages?)\b[^.]*\b(not|no|lack|neither)\b/i.test(c)
+    || /\b(no|not) (mention|mentioned|information|evidence|record|specified|provided|stated|listed)\b[^.]*\b(sources?|texts?|excerpts?|passages?)\b/i.test(c)
+    || /^there (is|are) no (mention|information|record)/i.test(c)
+    || /\bno (information|mention|evidence) (is|was) (available|provided|found)\b/i.test(c);
 }
