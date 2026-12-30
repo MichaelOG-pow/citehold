@@ -254,13 +254,14 @@
    "93"
   ],
   [
-   "Median pipeline time per question (includes 3s pacing per call)",
+   "Median pipeline time per question (includes 2.5-3s pacing per call)",
    "3.7s",
    "13.1s"
   ]
  ],
+ "findings": "CiteHold did not win everywhere. Both agents declined all 5 invented subjects. The naive agent corrected the Teton Dam premise (h16) while CiteHold abstained, and on h25 CiteHold named a state instead of a city. CiteHold used about 3x the model calls. The quote metric is 0% for the naive agent by design, because it was asked only for a URL. Optional web-page fetches were unavailable on the benchmark host, so evidence came from the built-in public APIs. After this run, three fixes were made and only the affected questions were rerun (results/postfix_rerun.json); the table shows the original run.",
  "resume": {
-  "question": "Why did the St. Francis Dam fail in 1928, and what changed in California afterwards?",
+  "question": "What caused the 1976 Teton Dam failure in Idaho, and how many people died?",
   "killed_during": "verify",
   "steps_restored": [
    "plan",
@@ -274,10 +275,10 @@
   ],
   "model_calls_not_repeated": 2,
   "timing": {
-   "before_kill_s": 4.73,
-   "resume_to_finish_s": 2.92,
-   "restore_checkpoints_s": 1.59,
-   "work_not_repeated_s": 2.97
+   "before_kill_s": 6.83,
+   "resume_to_finish_s": 3.12,
+   "restore_checkpoints_s": 1.8,
+   "work_not_repeated_s": 5.03
   },
   "checks": {
    "interrupted": true,
@@ -290,7 +291,7 @@
    "every_citation_resolves": true
   },
   "passed": true,
-  "detail": "Worker SIGKILLed during 'verify' on a live run; 5 finished steps were restored by a new process. 8/8 checks passed. The run took 4.73s up to the kill and 2.92s from resume to finish; 2.97s of finished work (2 model calls) was not repeated."
+  "detail": "Worker SIGKILLed during 'verify' on a live run; 5 finished steps were restored by a new process. 8/8 checks passed. The run took 6.83s up to the kill and 3.12s from resume to finish; 5.03s of finished work (2 model calls) was not repeated."
  },
  "rows": [
   {

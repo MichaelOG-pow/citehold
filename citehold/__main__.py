@@ -45,6 +45,8 @@ def drive(sup, rid, stop_at=None):
         print(f"[{c['verdict'].upper()}] {c['final'] or c['text']} ({c['source']})")
         if c["quote"]:
             print(f'    "{c["quote"]}"')
+        for x in c.get("context", []):
+            print(f'    also: "{x}"')
         if c["verdict"] != "supported":
             print(f"    why: {c['reason']}")
     for g in r.get("gaps", []):

@@ -1,0 +1,143 @@
+{
+    "run": "sample2",
+    "question": "In which town was the designer of Oregon's Yaquina Bay Bridge born?",
+    "spans": [
+        {
+            "trace_id": "ed71bc410ed04302adf087dfb4a20ed7",
+            "span_id": "5fcec703d4724c98",
+            "parent_id": "efdbf59e56c540f7",
+            "name": "plan",
+            "start_ms": 1798592314699.0,
+            "end_ms": 1798592318319.0,
+            "status": "OK",
+            "attributes": {
+                "session.id": "h23-citehold",
+                "input.value": "In which town was the designer of Oregon's Yaquina Bay Bridge born?",
+                "output.value": "{\"subquestions\": [{\"question\": \"Who was the designer of the Yaquina Bay Bridge?\", \"queries\": [\"Yaquina Bay Bridge\", \"Yaquina Bay Bridge architect\"], \"sources\": [\"wikipedia\"]}, {\"question\": \"Where was Conde McCullough born?\", \"queries\": [\"Conde McCullough\", \"Conde McCullough birthplace\"], \"sources\": [\"wikipedia\"]}], \"urls\": []}",
+                "gen_ai.request.model": "google:gemini-3.1-flash-lite",
+                "gen_ai.usage.input_tokens": 940,
+                "gen_ai.usage.output_tokens": 63,
+                "citehold.omega_trace_id": "trace_6bf151d3-8dd9-4302-89de-20b064d6eb87",
+                "gen_ai.span.kind": "AGENT"
+            },
+            "project": "citehold"
+        },
+        {
+            "trace_id": "ed71bc410ed04302adf087dfb4a20ed7",
+            "span_id": "c634e891a8064958",
+            "parent_id": "efdbf59e56c540f7",
+            "name": "retrieve-1",
+            "start_ms": 1798592318320.0,
+            "end_ms": 1798592318813.0,
+            "status": "OK",
+            "attributes": {
+                "session.id": "h23-citehold",
+                "input.value": "{\"question\": \"Who was the designer of the Yaquina Bay Bridge?\", \"queries\": [\"Yaquina Bay Bridge\", \"Yaquina Bay Bridge architect\"], \"sources\": [\"wikipedia\"]}",
+                "output.value": "[{\"title\": \"Yaquina Bay Bridge\", \"url\": \"https://en.wikipedia.org/wiki/Yaquina_Bay_Bridge\"}, {\"title\": \"Yaquina Bay\", \"url\": \"https://en.wikipedia.org/wiki/Yaquina_Bay\"}, {\"title\": \"Historic Columbia River Highway\", \"url\": \"https://en.wikipedia.org/wiki/Historic_Columbia_River_Highway\"}]",
+                "gen_ai.retrieval.query": "{\"question\": \"Who was the designer of the Yaquina Bay Bridge?\", \"queries\": [\"Yaquina Bay Bridge\", \"Yaquina Bay Bridge architect\"], \"sources\": [\"wikipedia\"]}",
+                "citehold.documents": 3,
+                "gen_ai.span.kind": "RETRIEVER"
+            },
+            "project": "citehold"
+        },
+        {
+            "trace_id": "ed71bc410ed04302adf087dfb4a20ed7",
+            "span_id": "49f8d78402cc4d57",
+            "parent_id": "efdbf59e56c540f7",
+            "name": "retrieve-2",
+            "start_ms": 1798592318822.0002,
+            "end_ms": 1798592319437.0,
+            "status": "OK",
+            "attributes": {
+                "session.id": "h23-citehold",
+                "input.value": "{\"question\": \"Where was Conde McCullough born?\", \"queries\": [\"Conde McCullough\", \"Conde McCullough birthplace\"], \"sources\": [\"wikipedia\"]}",
+                "output.value": "[{\"title\": \"Conde McCullough\", \"url\": \"https://en.wikipedia.org/wiki/Conde_McCullough\"}, {\"title\": \"Smith Rock State Park\", \"url\": \"https://en.wikipedia.org/wiki/Smith_Rock_State_Park\"}, {\"title\": \"Conde McCullough Memorial Bridge\", \"url\": \"https://en.wikipedia.org/wiki/Conde_McCullough_Memorial_Bridge\"}, {\"title\": \"Lower Klamath National Wildlife Refuge\", \"url\": \"https://en.wikipedia.org/wiki/Lower_Klamath_National_Wildlife_Refuge\"}]",
+                "gen_ai.retrieval.query": "{\"question\": \"Where was Conde McCullough born?\", \"queries\": [\"Conde McCullough\", \"Conde McCullough birthplace\"], \"sources\": [\"wikipedia\"]}",
+                "citehold.documents": 4,
+                "gen_ai.span.kind": "RETRIEVER"
+            },
+            "project": "citehold"
+        },
+        {
+            "trace_id": "ed71bc410ed04302adf087dfb4a20ed7",
+            "span_id": "133d627651d3485b",
+            "parent_id": "efdbf59e56c540f7",
+            "name": "draft",
+            "start_ms": 1798592319439.0,
+            "end_ms": 1798592323126.0002,
+            "status": "OK",
+            "attributes": {
+                "session.id": "h23-citehold",
+                "input.value": "In which town was the designer of Oregon's Yaquina Bay Bridge born?",
+                "output.value": "{\"claims\": [{\"id\": \"C1\", \"text\": \"The designer of the Yaquina Bay Bridge was Conde McCullough.\", \"source\": \"S1\"}, {\"id\": \"C2\", \"text\": \"Conde McCullough was born in the town of Redfield, South Dakota.\", \"source\": \"S4\"}], \"gaps\": [], \"followup\": [], \"resolved\": true}",
+                "gen_ai.request.model": "google:gemini-3.1-flash-lite",
+                "gen_ai.usage.input_tokens": 5124,
+                "gen_ai.usage.output_tokens": 59,
+                "citehold.omega_trace_id": "trace_71110af9-d4a9-4d66-8b1e-b7436c073a06",
+                "gen_ai.span.kind": "AGENT"
+            },
+            "project": "citehold"
+        },
+        {
+            "trace_id": "ed71bc410ed04302adf087dfb4a20ed7",
+            "span_id": "61cae526480449e2",
+            "parent_id": "efdbf59e56c540f7",
+            "name": "verify",
+            "start_ms": 1798592323128.0,
+            "end_ms": 1798592327139.0,
+            "status": "OK",
+            "attributes": {
+                "session.id": "h23-citehold",
+                "input.value": "[{\"id\": \"C1\", \"text\": \"The designer of the Yaquina Bay Bridge was Conde McCullough.\", \"source\": \"S1\"}, {\"id\": \"C2\", \"text\": \"Conde McCullough was born in the town of Redfield, South Dakota.\", \"source\": \"S4\"}]",
+                "output.value": "[{\"id\": \"C1\", \"verdict\": \"supported\", \"source\": \"S1\", \"quote\": \"It is one of the most recognizable of the U.S. Route 101 bridges designed by Conde McCullough\", \"rewrite\": \"\", \"reason\": \"The source confirms Conde McCullough designed the Yaquina Bay Bridge.\"}, {\"id\": \"C2\", \"verdict\": \"supported\", \"source\": \"S4\", \"quote\": \"Conde McCullough was born in Redfield, South Dakota, on May 30, 1887.\", \"rewrite\": \"\", \"reason\": \"The source explicitly states Conde McCullough's place of birth as Redfield, South Dakota.\"}]",
+                "gen_ai.request.model": "google:gemini-3.1-flash-lite",
+                "gen_ai.usage.input_tokens": 5019,
+                "gen_ai.usage.output_tokens": 123,
+                "citehold.omega_trace_id": "trace_5ecab584-70b4-4d25-be00-86c14a1af668",
+                "gen_ai.span.kind": "EVALUATOR"
+            },
+            "project": "citehold"
+        },
+        {
+            "trace_id": "ed71bc410ed04302adf087dfb4a20ed7",
+            "span_id": "4d349912b7024aa2",
+            "parent_id": "efdbf59e56c540f7",
+            "name": "grounding-gate",
+            "start_ms": 1798592327238.1946,
+            "end_ms": 1798592327238.5312,
+            "status": "OK",
+            "attributes": {
+                "session.id": "h23-citehold",
+                "citehold.drafted": 2,
+                "citehold.supported": 2,
+                "citehold.rewritten": 0,
+                "citehold.blocked": 0,
+                "output.value": "[{\"id\": \"C1\", \"verdict\": \"supported\", \"reason\": \"The source confirms Conde McCullough designed the Yaquina Bay Bridge.\"}, {\"id\": \"C2\", \"verdict\": \"supported\", \"reason\": \"The source explicitly states Conde McCullough's place of birth as Redfield, South Dakota.\"}]",
+                "gen_ai.span.kind": "GUARDRAIL"
+            },
+            "project": "citehold"
+        },
+        {
+            "trace_id": "ed71bc410ed04302adf087dfb4a20ed7",
+            "span_id": "efdbf59e56c540f7",
+            "parent_id": null,
+            "name": "citehold.research",
+            "start_ms": 1798592312985.0264,
+            "end_ms": 1798592327238.665,
+            "status": "OK",
+            "attributes": {
+                "session.id": "h23-citehold",
+                "input.value": "In which town was the designer of Oregon's Yaquina Bay Bridge born?",
+                "citehold.attempt": 1,
+                "output.value": "The designer of the Yaquina Bay Bridge was Conde McCullough. [S1] Conde McCullough was born in the town of Redfield, South Dakota. [S4]",
+                "citehold.drafted": 2,
+                "citehold.supported": 2,
+                "citehold.rewritten": 0,
+                "citehold.blocked": 0,
+                "citehold.outcome": "done",
+                "gen_ai.span.kind": "AGENT"
+            },
+            "project": "citehold"
+        }
+    ]
+}

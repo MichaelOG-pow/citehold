@@ -1,0 +1,270 @@
+{
+    "run": "sample1",
+    "question": "What caused the 1976 Teton Dam failure in Idaho, and how many people died?",
+    "spans": [
+        {
+            "trace_id": "07dc9d7bf45c488488bdb82a85ffe7ba",
+            "span_id": "2516b127cefb4d1a",
+            "parent_id": "f9f6a4897adc4491",
+            "name": "plan",
+            "start_ms": 1798593255077.0,
+            "end_ms": 1798593256536.0,
+            "status": "OK",
+            "attributes": {
+                "session.id": "sample1",
+                "input.value": "What caused the 1976 Teton Dam failure in Idaho, and how many people died?",
+                "output.value": "{\"subquestions\": [{\"question\": \"What caused the 1976 Teton Dam failure?\", \"queries\": [\"Teton Dam\", \"Teton Dam failure causes\"], \"sources\": [\"wikipedia\"]}, {\"question\": \"How many people died in the Teton Dam disaster?\", \"queries\": [\"Teton Dam casualties\", \"1976 Teton Dam deaths\"], \"sources\": [\"wikipedia\"]}], \"urls\": [\"https://www.usbr.gov/pn/about/teton.html\"]}",
+                "gen_ai.request.model": "google:gemini-3.1-flash-lite",
+                "gen_ai.usage.input_tokens": 945,
+                "gen_ai.usage.output_tokens": 173,
+                "citehold.omega_trace_id": "trace_2124f6d7-3733-450c-811d-6257d2405fe3",
+                "gen_ai.span.kind": "AGENT"
+            },
+            "project": "citehold"
+        },
+        {
+            "trace_id": "07dc9d7bf45c488488bdb82a85ffe7ba",
+            "span_id": "394db4ec0815461a",
+            "parent_id": "f9f6a4897adc4491",
+            "name": "fetch-pages",
+            "start_ms": 1798593256537.9998,
+            "end_ms": 1798593258123.0,
+            "status": "OK",
+            "attributes": {
+                "session.id": "sample1",
+                "input.value": "[\"https://www.usbr.gov/pn/about/teton.html\"]",
+                "output.value": "[{\"title\": \"Teton Dam History | Bureau of Reclamation\", \"url\": \"https://www.usbr.gov/pn/about/Teton.html\"}]",
+                "gen_ai.retrieval.query": "[\"https://www.usbr.gov/pn/about/teton.html\"]",
+                "citehold.documents": 1,
+                "gen_ai.span.kind": "RETRIEVER"
+            },
+            "project": "citehold"
+        },
+        {
+            "trace_id": "07dc9d7bf45c488488bdb82a85ffe7ba",
+            "span_id": "facf58354599485c",
+            "parent_id": "f9f6a4897adc4491",
+            "name": "retrieve-1",
+            "start_ms": 1798593258131.0,
+            "end_ms": 1798593258700.0,
+            "status": "OK",
+            "attributes": {
+                "session.id": "sample1",
+                "input.value": "{\"question\": \"What caused the 1976 Teton Dam failure?\", \"queries\": [\"Teton Dam\", \"Teton Dam failure causes\"], \"sources\": [\"wikipedia\"]}",
+                "output.value": "[{\"title\": \"Teton Dam\", \"url\": \"https://en.wikipedia.org/wiki/Teton_Dam\"}, {\"title\": \"Teton\", \"url\": \"https://en.wikipedia.org/wiki/Teton\"}, {\"title\": \"Dam failure\", \"url\": \"https://en.wikipedia.org/wiki/Dam_failure\"}]",
+                "gen_ai.retrieval.query": "{\"question\": \"What caused the 1976 Teton Dam failure?\", \"queries\": [\"Teton Dam\", \"Teton Dam failure causes\"], \"sources\": [\"wikipedia\"]}",
+                "citehold.documents": 3,
+                "gen_ai.span.kind": "RETRIEVER"
+            },
+            "project": "citehold"
+        },
+        {
+            "trace_id": "07dc9d7bf45c488488bdb82a85ffe7ba",
+            "span_id": "d61cff8eb7e74b0c",
+            "parent_id": "f9f6a4897adc4491",
+            "name": "retrieve-2",
+            "start_ms": 1798593258703.0,
+            "end_ms": 1798593259144.0,
+            "status": "OK",
+            "attributes": {
+                "session.id": "sample1",
+                "input.value": "{\"question\": \"How many people died in the Teton Dam disaster?\", \"queries\": [\"Teton Dam casualties\", \"1976 Teton Dam deaths\"], \"sources\": [\"wikipedia\"]}",
+                "output.value": "[{\"title\": \"Dam failure\", \"url\": \"https://en.wikipedia.org/wiki/Dam_failure\"}, {\"title\": \"Teton Dam\", \"url\": \"https://en.wikipedia.org/wiki/Teton_Dam\"}, {\"title\": \"Cheyenne River Indian Reservation\", \"url\": \"https://en.wikipedia.org/wiki/Cheyenne_River_Indian_Reservation\"}, {\"title\": \"Baldwin Hills Dam disaster\", \"url\": \"https://en.wikipedia.org/wiki/Baldwin_Hills_Dam_disaster\"}]",
+                "gen_ai.retrieval.query": "{\"question\": \"How many people died in the Teton Dam disaster?\", \"queries\": [\"Teton Dam casualties\", \"1976 Teton Dam deaths\"], \"sources\": [\"wikipedia\"]}",
+                "citehold.documents": 4,
+                "gen_ai.span.kind": "RETRIEVER"
+            },
+            "project": "citehold"
+        },
+        {
+            "trace_id": "07dc9d7bf45c488488bdb82a85ffe7ba",
+            "span_id": "2b62b92da7914072",
+            "parent_id": "f9f6a4897adc4491",
+            "name": "draft",
+            "start_ms": 1798593259145.9998,
+            "end_ms": 1798593260108.0,
+            "status": "OK",
+            "attributes": {
+                "session.id": "sample1",
+                "input.value": "What caused the 1976 Teton Dam failure in Idaho, and how many people died?",
+                "output.value": "{\"claims\": [{\"id\": \"C1\", \"text\": \"The Teton Dam failure was caused by internal erosion, also known as piping.\", \"source\": \"S4\"}, {\"id\": \"C2\", \"text\": \"An investigating panel identified piping as the most probable cause of the failure.\", \"source\": \"S2\"}, {\"id\": \"C3\", \"text\": \"The failure mechanism likely involved the flow of water through joints in unsealed rock or cracking caused by differential strains or hydraulic fracturing of the core material.\", \"source\": \"S2\"}, {\"id\": \"C4\", \"text\": \"The collapse of the Teton Dam killed 11 people.\", \"source\": \"S2\"}, {\"id\": \"C5\", \"text\": \"One additional death was attributed to an elderly woman who died during the evacuation following the dam failure.\", \"source\": \"S2\"}], \"gaps\": [], \"followup\": [], \"resolved\": true}",
+                "gen_ai.request.model": "google:gemini-3.1-flash-lite",
+                "gen_ai.usage.input_tokens": 3574,
+                "gen_ai.usage.output_tokens": 147,
+                "citehold.omega_trace_id": "trace_cb76a22d-428a-4ca3-bedf-a835111a1c21",
+                "gen_ai.span.kind": "AGENT"
+            },
+            "project": "citehold"
+        },
+        {
+            "trace_id": "07dc9d7bf45c488488bdb82a85ffe7ba",
+            "span_id": "d387ef650f8347d2",
+            "parent_id": "f9f6a4897adc4491",
+            "name": "verify",
+            "start_ms": 1798593260109.0,
+            "end_ms": 1798593260229.5798,
+            "status": "ERROR",
+            "attributes": {
+                "session.id": "sample1",
+                "citehold.interrupted": true,
+                "gen_ai.span.kind": "EVALUATOR",
+                "error.type": "_OTHER"
+            },
+            "project": "citehold"
+        },
+        {
+            "trace_id": "07dc9d7bf45c488488bdb82a85ffe7ba",
+            "span_id": "f9f6a4897adc4491",
+            "parent_id": null,
+            "name": "citehold.research",
+            "start_ms": 1798593253401.34,
+            "end_ms": 1798593260229.8909,
+            "status": "ERROR",
+            "attributes": {
+                "session.id": "sample1",
+                "input.value": "What caused the 1976 Teton Dam failure in Idaho, and how many people died?",
+                "citehold.attempt": 1,
+                "citehold.outcome": "interrupted",
+                "gen_ai.span.kind": "AGENT",
+                "error.type": "_OTHER"
+            },
+            "project": "citehold"
+        },
+        {
+            "trace_id": "da927f2f7d314ca0aae77c6a33ea3e13",
+            "span_id": "f631367f8a6e46dd",
+            "parent_id": "dbe68ce168c04053",
+            "name": "plan (replayed from checkpoint)",
+            "start_ms": 1798593262012.0,
+            "end_ms": 1798593262025.0,
+            "status": "OK",
+            "attributes": {
+                "session.id": "sample1",
+                "citehold.replayed": true,
+                "gen_ai.span.kind": "CHAIN"
+            },
+            "project": "citehold"
+        },
+        {
+            "trace_id": "da927f2f7d314ca0aae77c6a33ea3e13",
+            "span_id": "1adce6ce87744f69",
+            "parent_id": "dbe68ce168c04053",
+            "name": "fetch-pages (replayed from checkpoint)",
+            "start_ms": 1798593262025.0,
+            "end_ms": 1798593262025.9998,
+            "status": "OK",
+            "attributes": {
+                "session.id": "sample1",
+                "citehold.replayed": true,
+                "gen_ai.span.kind": "CHAIN"
+            },
+            "project": "citehold"
+        },
+        {
+            "trace_id": "da927f2f7d314ca0aae77c6a33ea3e13",
+            "span_id": "30122f9674654630",
+            "parent_id": "dbe68ce168c04053",
+            "name": "retrieve-1 (replayed from checkpoint)",
+            "start_ms": 1798593262025.9998,
+            "end_ms": 1798593262025.9998,
+            "status": "OK",
+            "attributes": {
+                "session.id": "sample1",
+                "citehold.replayed": true,
+                "gen_ai.span.kind": "CHAIN"
+            },
+            "project": "citehold"
+        },
+        {
+            "trace_id": "da927f2f7d314ca0aae77c6a33ea3e13",
+            "span_id": "69658289c9db460c",
+            "parent_id": "dbe68ce168c04053",
+            "name": "retrieve-2 (replayed from checkpoint)",
+            "start_ms": 1798593262025.9998,
+            "end_ms": 1798593262027.0,
+            "status": "OK",
+            "attributes": {
+                "session.id": "sample1",
+                "citehold.replayed": true,
+                "gen_ai.span.kind": "CHAIN"
+            },
+            "project": "citehold"
+        },
+        {
+            "trace_id": "da927f2f7d314ca0aae77c6a33ea3e13",
+            "span_id": "ae2c3e7b33004ce9",
+            "parent_id": "dbe68ce168c04053",
+            "name": "draft (replayed from checkpoint)",
+            "start_ms": 1798593262027.0,
+            "end_ms": 1798593262028.0,
+            "status": "OK",
+            "attributes": {
+                "session.id": "sample1",
+                "citehold.replayed": true,
+                "gen_ai.span.kind": "CHAIN"
+            },
+            "project": "citehold"
+        },
+        {
+            "trace_id": "da927f2f7d314ca0aae77c6a33ea3e13",
+            "span_id": "0f6599ff0426486d",
+            "parent_id": "dbe68ce168c04053",
+            "name": "verify",
+            "start_ms": 1798593262041.0,
+            "end_ms": 1798593263309.0,
+            "status": "OK",
+            "attributes": {
+                "session.id": "sample1",
+                "input.value": "[{\"id\": \"C1\", \"text\": \"The Teton Dam failure was caused by internal erosion, also known as piping.\", \"source\": \"S4\"}, {\"id\": \"C2\", \"text\": \"An investigating panel identified piping as the most probable cause of the failure.\", \"source\": \"S2\"}, {\"id\": \"C3\", \"text\": \"The failure mechanism likely involved the flow of water through joints in unsealed rock or cracking caused by differential strains or hydraulic fracturing of the core material.\", \"source\": \"S2\"}, {\"id\": \"C4\", \"text\": \"The collapse of the Teton Dam killed 11 people.\", \"source\": \"S2\"}, {\"id\": \"C5\", \"text\": \"One additional death was attributed to an elderly woman who died during the evacuation following the dam failure.\", \"source\": \"S2\"}]",
+                "output.value": "[{\"id\": \"C1\", \"verdict\": \"supported\", \"source\": \"S4\", \"quote\": \"Internal erosion or piping, especially in earthen dams (Teton Dam)\", \"rewrite\": \"\", \"reason\": \"The source identifies Teton Dam failure as being caused by internal erosion or piping.\"}, {\"id\": \"C2\", \"verdict\": \"supported\", \"source\": \"S2\", \"quote\": \"An investigating panel had quickly identified piping as the most probable cause of the failure\", \"rewrite\": \"\", \"reason\": \"The source confirms the panel identified piping as the most probable cause.\"}, {\"id\": \"C3\", \"verdict\": \"supported\", \"source\": \"S2\", \"quote\": \"The first was the flow of water under highly erodible and unprotected fill, through joints in unsealed rock beneath the grout cap and development of an erosion tunnel. The second was \\\"cracking caused by differential strains or hydraulic fracturing of the core material.\\\"\", \"rewrite\": \"\", \"reason\": \"The source describes these two mechanisms as the possible causes of failure.\"}, {\"id\": \"C4\", \"verdict\": \"supported\", \"source\": \"S2\", \"quote\": \"The collapse of Teton Dam killed 11 people and 16,000 livestock.\", \"rewrite\": \"\", \"reason\": \"The source explicitly states that the collapse killed 11 people.\"}, {\"id\": \"C5\", \"verdict\": \"supported\", \"source\": \"S2\", \"quote\": \"An elderly woman living in the city of Teton died as a result of the evacuation.\", \"rewrite\": \"\", \"reason\": \"The source confirms this additional death occurred due to the evacuation.\"}]",
+                "gen_ai.request.model": "google:gemini-3.1-flash-lite",
+                "gen_ai.usage.input_tokens": 3559,
+                "gen_ai.usage.output_tokens": 295,
+                "citehold.omega_trace_id": "trace_076a7ccd-4464-454f-92d8-952159b4b839",
+                "gen_ai.span.kind": "EVALUATOR"
+            },
+            "project": "citehold"
+        },
+        {
+            "trace_id": "da927f2f7d314ca0aae77c6a33ea3e13",
+            "span_id": "2d066ea2277d424c",
+            "parent_id": "dbe68ce168c04053",
+            "name": "grounding-gate",
+            "start_ms": 1798593263348.8052,
+            "end_ms": 1798593263349.4175,
+            "status": "OK",
+            "attributes": {
+                "session.id": "sample1",
+                "citehold.drafted": 5,
+                "citehold.supported": 5,
+                "citehold.rewritten": 0,
+                "citehold.blocked": 0,
+                "output.value": "[{\"id\": \"C1\", \"verdict\": \"supported\", \"reason\": \"The source identifies Teton Dam failure as being caused by internal erosion or piping.\"}, {\"id\": \"C2\", \"verdict\": \"supported\", \"reason\": \"The source confirms the panel identified piping as the most probable cause.\"}, {\"id\": \"C3\", \"verdict\": \"supported\", \"reason\": \"The source describes these two mechanisms as the possible causes of failure.\"}, {\"id\": \"C4\", \"verdict\": \"supported\", \"reason\": \"The source explicitly states that the collapse killed 11 people.\"}, {\"id\": \"C5\", \"verdict\": \"supported\", \"reason\": \"The source confirms this additional death occurred due to the evacuation.\"}]",
+                "gen_ai.span.kind": "GUARDRAIL"
+            },
+            "project": "citehold"
+        },
+        {
+            "trace_id": "da927f2f7d314ca0aae77c6a33ea3e13",
+            "span_id": "dbe68ce168c04053",
+            "parent_id": null,
+            "name": "citehold.research",
+            "start_ms": 1798593260232.7617,
+            "end_ms": 1798593263349.5293,
+            "status": "OK",
+            "attributes": {
+                "session.id": "sample1",
+                "input.value": "What caused the 1976 Teton Dam failure in Idaho, and how many people died?",
+                "citehold.attempt": 2,
+                "output.value": "The Teton Dam failure was caused by internal erosion, also known as piping. [S4] An investigating panel identified piping as the most probable cause of the failure. [S2] The failure mechanism likely involved the flow of water through joints in unsealed rock or cracking caused by differential strains or hydraulic fracturing of the core material. [S2] The collapse of the Teton Dam killed 11 people. [S2] One additional death was attributed to an elderly woman who died during the evacuation following the dam failure. [S2]",
+                "citehold.drafted": 5,
+                "citehold.supported": 5,
+                "citehold.rewritten": 0,
+                "citehold.blocked": 0,
+                "citehold.outcome": "done",
+                "gen_ai.span.kind": "AGENT"
+            },
+            "project": "citehold"
+        }
+    ]
+}

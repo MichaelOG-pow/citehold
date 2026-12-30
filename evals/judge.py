@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT))
 from citehold.supervisor import load_env  # noqa: E402
 
 RES = ROOT / "results"
-UA = "Citehold/0.1 (https://github.com/MichaelOG-pow/citehold; open-source research agent)"
+UA = "CiteHold/0.1 (https://github.com/MichaelOG-pow/citehold; open-source research agent)"
 MODELS = os.environ.get("CITEHOLD_JUDGE_MODELS", "gemini-3-flash-preview,gemini-3.5-flash,gemini-4-hydrogen,gemini-3.1-flash-lite").split(",")
 BATCH = int(os.environ.get("CITEHOLD_JUDGE_BATCH", 5))
 

@@ -47,6 +47,7 @@ export function passages(text: string, maxLen = 700): string[] {
   return out;
 }
 
+const WANTS_BIRTH = /\b(born|birthplace|birth|hometown|grew up|raised)\b/i;
 const WANTS_DATE = /\b(what|which) year\b|\bwhen\b|\bdate\b/i;
 const WANTS_NUM = /\bhow (many|much|tall|high|long|far|deep|wide|old|large|big)\b|\b(height|length|number|elevation|population|cost|distance)\b/i;
 
@@ -61,6 +62,7 @@ export function selectPassages(text: string, query: string, k = 4, ignore = ""):
   const all = [...new Set(terms(query))];
   const q = all.some((t) => !skip.has(t)) ? all.filter((t) => !skip.has(t)) : all;
   const cue = WANTS_DATE.test(query) ? /\b(1[0-9]{3}|20[0-9]{2})\b/ : WANTS_NUM.test(query) ? /\d/ : null;
+  const birth = WANTS_BIRTH.test(query);
   const toks = ps.map((p) => terms(p));
   const avg = toks.reduce((a, t) => a + t.length, 0) / toks.length || 1;
   const df = new Map(q.map((t) => [t, toks.filter((d) => d.includes(t)).length]));
@@ -74,6 +76,8 @@ export function selectPassages(text: string, query: string, k = 4, ignore = ""):
       s += idf * (f * 2.2) / (f + 1.2 * (0.25 + 0.75 * d.length / avg));
     }
     if (cue && s > 0 && cue.test(ps[i])) s *= 1.5;
+    // Biographical facts sit early in an article and rarely repeat the question's other words.
+    if (birth && /\b(was born|born (in|on|at|and|near)|birthplace|native of)\b/i.test(ps[i])) s = s * 2 + 3;
     return { i, s };
   });
   const picked = new Set<number>([0]);
@@ -197,4 +201,10 @@ export function isAbsenceClaim(c: string): boolean {
     || /\b(no|not) (mention|mentioned|information|evidence|record|specified|provided|stated|listed)\b[^.]*\b(sources?|texts?|excerpts?|passages?)\b/i.test(c)
     || /^there (is|are) no (mention|information|record)/i.test(c)
     || /\bno (information|mention|evidence) (is|was) (available|provided|found)\b/i.test(c);
+}
+
+/** A source sentence that contains the given number, used as extra context for a claim. */
+export function sentenceWithNumber(n: string, source: string[]): string | null {
+  for (const p of source) for (const s of norm(p).split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/)) if (s.length >= 20 && numbers(s).includes(n)) return s;
+  return null;
 }

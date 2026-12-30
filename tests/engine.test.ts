@@ -120,3 +120,20 @@ test("an unresolved draft triggers a second-hop search and is marked partial if 
   const open = await runPipeline(j, job(), crew(false), tools);
   assert.equal(open.status, "partial");
 });
+
+test("background numbers from elsewhere in the same source need a second check", async () => {
+  const { runPipeline } = await import("../engine/pipeline.ts");
+  const { makeCrew } = await import("../engine/agents.ts");
+  const { fakeModel, fakeTools } = await import("./fakes.ts");
+  const crew = (ok: boolean) => makeCrew((role, input) => {
+    if (role === "researcher") return { claims: [{ text: "The Example Bridge, opened in 1937, was designed by Dana Whitfield.", source: "S1" }], gaps: [], followup: [] };
+    if (role === "verifier") return { verdicts: [{ id: "C1", verdict: input.includes("for context") && !ok ? "unsupported" : "supported", source: "S1", quote: "designed by the engineer Dana Whitfield" }] };
+    return fakeModel(role, input);
+  });
+  const j = { id: "t4", question: "Who designed the Example Bridge?" };
+  const yes = await runPipeline(j, job(), crew(true), fakeTools);
+  assert.equal(yes.claims[0].verdict, "supported");
+  assert.match(yes.claims[0].context[0], /1937/);
+  const no = await runPipeline(j, job(), crew(false), fakeTools);
+  assert.equal(no.claims[0].verdict, "blocked");
+});

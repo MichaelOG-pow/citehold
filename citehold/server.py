@@ -1,4 +1,4 @@
-"""FastAPI server for the Citehold web UI."""
+"""FastAPI server for the CiteHold web UI."""
 import json
 import os
 import threading
@@ -6,14 +6,14 @@ import time
 from collections import deque
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 
 from .supervisor import ROOT, Supervisor, load_env
 from .tracing import cloud_enabled
 
 load_env()
-app = FastAPI(title="Citehold")
+app = FastAPI(title="CiteHold")
 sup = Supervisor()
 RESULTS = ROOT / "results"
 MAX_ACTIVE = int(os.environ.get("CITEHOLD_MAX_ACTIVE", 2))
@@ -32,6 +32,7 @@ class Ask(BaseModel):
     question: str = Field(min_length=8, max_length=600)
     urls: list[str] = Field(default_factory=list, max_length=3)
     api_key: str | None = Field(default=None, max_length=200)
+    stop_midway: bool = False
 
 
 class Resume(BaseModel):
@@ -39,11 +40,11 @@ class Resume(BaseModel):
 
 
 def admit(api_key, charge=True):
-    if not api_key and not has_key():
+    if not (api_key or "").strip() and not has_key():
         raise HTTPException(400, "This server has no model key. Add your own Gemini API key under Options.")
     if len(sup.procs) >= MAX_ACTIVE:
         raise HTTPException(429, "The server is busy with other runs. Try again in a minute.")
-    if charge and not api_key:
+    if charge and not (api_key or "").strip():
         now = time.time()
         while recent and now - recent[0] > 86400:
             recent.popleft()
@@ -51,8 +52,8 @@ def admit(api_key, charge=True):
             raise HTTPException(429, "The shared demo quota is used up. Add your own Gemini API key under Options, or open a sample run.")
 
 
-def launch(rid, api_key):
-    sup.start(rid, api_key=(api_key or "").strip() or None)
+def launch(rid, api_key, stop_at=None):
+    sup.start(rid, api_key=(api_key or "").strip() or None, stop_at=stop_at)
 
 
 @app.get("/")
@@ -70,7 +71,7 @@ def config():
     samples = []
     for f in sorted((RESULTS / "samples").glob("*.json")):
         v = json.loads(f.read_text())
-        samples.append({"id": v["job"]["id"], "question": v["job"]["question"]})
+        samples.append({"id": v["job"]["id"], "question": v["job"]["question"], "label": v.get("label", "")})
     return {"has_key": has_key(), "cloud_tracing": cloud_enabled(), "samples": samples,
             "model": os.environ.get("CITEHOLD_MODEL", "google:gemini-3.5-flash-lite")}
 
@@ -96,7 +97,9 @@ def create(body: Ask):
     with gate:
         admit(body.api_key)
         rid = sup.create(body.question.strip(), urls)
-        launch(rid, body.api_key)
+        if not (body.api_key or "").strip():
+            recent.append(time.time())
+        launch(rid, body.api_key, "verify" if body.stop_midway else None)
     return {"id": rid}
 
 
@@ -137,3 +140,10 @@ def resume(rid: str, body: Resume):
         admit(body.api_key, charge=False)
         launch(rid, body.api_key)
     return {"ok": True}
+
+@app.get("/api/runs/{rid}/trace")
+def export_trace(rid: str):
+    """Download a run's traceAI spans as JSON."""
+    v = get_run(rid)
+    return JSONResponse({"run": rid, "question": v["job"]["question"], "spans": v["trace"]},
+                        headers={"Content-Disposition": f'attachment; filename="citehold-trace-{rid}.json"'})

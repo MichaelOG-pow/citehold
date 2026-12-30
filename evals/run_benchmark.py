@@ -1,4 +1,4 @@
-"""Run the naive baseline and Citehold on the same questions. Resumable: finished runs are reused."""
+"""Run the naive baseline and CiteHold on the same questions. Resumable: finished runs are reused."""
 import argparse
 import json
 import sys
@@ -19,6 +19,7 @@ def main():
     ap.add_argument("--out", default=str(ROOT / "results" / "runs.json"))
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--only", default="")
+    ap.add_argument("--arms", default="naive,citehold")
     a = ap.parse_args()
     qs = json.loads((ROOT / "evals" / "benchmark.json").read_text())
     sup = Supervisor(a.data)
@@ -26,8 +27,10 @@ def main():
     for q in qs:
         if a.only and q["id"] not in a.only.split(","):
             continue
-        jobs.append(sup.create(q["question"], mode="naive", rid=q["id"] + "-naive"))
-        jobs.append(sup.create(q["question"], rid=q["id"] + "-citehold", maxClaims=4, maxSubquestions=2))
+        if "naive" in a.arms:
+            jobs.append(sup.create(q["question"], mode="naive", rid=q["id"] + "-naive"))
+        if "citehold" in a.arms:
+            jobs.append(sup.create(q["question"], rid=q["id"] + "-citehold", maxClaims=4, maxSubquestions=2))
 
     def go(rid):
         for i in range(3):

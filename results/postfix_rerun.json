@@ -1,0 +1,107 @@
+{
+ "note": "Rerun of only the three questions behind the post-benchmark fixes. These do not replace the benchmark numbers in summary.json.",
+ "runs": [
+  {
+   "id": "h16",
+   "question": "In what year was the Teton Dam in Idaho rebuilt after its 1976 failure?",
+   "before": "I could not find verifiable evidence in the retrieved sources to answer this question.",
+   "after": "The Teton Dam has not been rebuilt since its catastrophic failure on June 5, 1976. [S1]",
+   "claims": [
+    {
+     "id": "C1",
+     "text": "The Teton Dam has not been rebuilt since its catastrophic failure on June 5, 1976.",
+     "source": "S1",
+     "verdict": "supported",
+     "final": "The Teton Dam has not been rebuilt since its catastrophic failure on June 5, 1976.",
+     "quote": "The dam has not been rebuilt",
+     "reason": "The source explicitly states the dam has not been rebuilt.",
+     "checks": {
+      "source_exists": true,
+      "quote_in_source": true,
+      "numbers_match": true,
+      "on_topic": true
+     },
+     "context": [
+      "Located between Fremont and Madison counties, it suffered a catastrophic failure on June 5, 1976, as it was filling for the first time."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h17",
+   "question": "Why did the 2019 helicopter crash that toppled the KVLY-TV mast in North Dakota reduce its height?",
+   "before": "No helicopter crash toppled the KVLY-TV mast in 2019. [S1]",
+   "after": "The KVLY-TV mast height was reduced in 2019 due to the removal of its top mount VHF antenna for the FCC spectrum repack. [S1] No helicopter crash toppled the KVLY-TV mast in 2019. [S1]",
+   "claims": [
+    {
+     "id": "C1",
+     "text": "The KVLY-TV mast height was reduced in 2019 due to the removal of its top mount VHF antenna for the FCC spectrum repack.",
+     "source": "S1",
+     "verdict": "supported",
+     "final": "The KVLY-TV mast height was reduced in 2019 due to the removal of its top mount VHF antenna for the FCC spectrum repack.",
+     "quote": "stood at 628.8 meters (2,063 ft) until 2019, when the top mount VHF antenna was removed for the FCC spectrum repack, dropping the height to 605.6 meters (1,987 ft)",
+     "reason": "The source confirms the mast's height reduction in 2019 due to the removal of its top mount VHF antenna.",
+     "checks": {
+      "source_exists": true,
+      "quote_in_source": true,
+      "numbers_match": true,
+      "on_topic": true
+     }
+    },
+    {
+     "id": "C2",
+     "text": "No helicopter crash toppled the KVLY-TV mast in 2019.",
+     "source": "S1",
+     "verdict": "supported",
+     "final": "No helicopter crash toppled the KVLY-TV mast in 2019.",
+     "quote": "Completed in 1963, it was once the tallest structure in the world, and stood at 628.8 meters (2,063 ft) until 2019, when the top mount VHF antenna was removed for the FCC spectrum repack, dropping the height to 605.6 meters (1,987 ft)",
+     "reason": "The provided text mentions no helicopter crash in 2019, attributing the height reduction solely to the antenna removal.",
+     "checks": {
+      "source_exists": true,
+      "quote_in_source": true,
+      "numbers_match": true,
+      "on_topic": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "h25",
+   "question": "In which city was the winner of the 2026 Nevada gubernatorial election born?",
+   "before": "Aaron Ford won the 2026 Nevada gubernatorial election. [S1] Aaron Ford was born in Texas. [S5]",
+   "after": "The 2026 Nevada gubernatorial election was held on November 3, 2026, and was won by Aaron Ford. [S1] Aaron Ford was born in Dallas, Texas. [S5]",
+   "claims": [
+    {
+     "id": "C1",
+     "text": "The 2026 Nevada gubernatorial election was held on November 3, 2026, and was won by Aaron Ford.",
+     "source": "S1",
+     "verdict": "supported",
+     "final": "The 2026 Nevada gubernatorial election was held on November 3, 2026, and was won by Aaron Ford.",
+     "quote": "The 2026 Nevada gubernatorial election was held on November 3, 2026, to elect the governor of Nevada. Republican incumbent Joe Lombardo sought re-election to a second term, but lost to Democratic state attorney general Aaron Ford",
+     "reason": "The source confirms the date of the election and that Aaron Ford won the election.",
+     "checks": {
+      "source_exists": true,
+      "quote_in_source": true,
+      "numbers_match": true,
+      "on_topic": true
+     }
+    },
+    {
+     "id": "C2",
+     "text": "Aaron Ford was born in Dallas, Texas.",
+     "source": "S5",
+     "verdict": "supported",
+     "final": "Aaron Ford was born in Dallas, Texas.",
+     "quote": "Ford was born in Dallas, Texas",
+     "reason": "S5 explicitly states the birthplace of Aaron Ford.",
+     "checks": {
+      "source_exists": true,
+      "quote_in_source": true,
+      "numbers_match": true,
+      "on_topic": true
+     }
+    }
+   ]
+  }
+ ]
+}

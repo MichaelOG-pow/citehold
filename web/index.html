@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Citehold: research you can check</title>
+<title>CiteHold: research you can check</title>
 <style>
 :root{--bg:#f6f5f0;--card:#fff;--ink:#1c2321;--mute:#66706c;--line:#e2e0d8;--acc:#1f5c4d;--ok:#1d7a4c;--okb:#e5f3ea;--warn:#9a6200;--warnb:#fbf0d9;--bad:#b0362c;--badb:#fbe8e5;--blue:#2f5d9e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -20,7 +20,7 @@ h2{font:600 19px Georgia,serif;margin:0 0 12px}h3{font-size:13px;text-transform:
 .grid{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}@media(max-width:850px){.grid,.opts{grid-template-columns:1fr}}
 .bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar .q{flex:1;font:600 18px Georgia,serif;min-width:240px}
 .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:12px;background:#eceae3;color:var(--mute)}
-.pill.done,.pill.supported{background:var(--okb);color:var(--ok)}.pill.rewritten,.pill.interrupted,.pill.abstained{background:var(--warnb);color:var(--warn)}
+.pill.done,.pill.supported{background:var(--okb);color:var(--ok)}.pill.rewritten,.pill.interrupted,.pill.abstained,.pill.off_target,.pill.stale{background:var(--warnb);color:var(--warn)}
 .pill.blocked,.pill.failed,.pill.error,.pill.hallucinated{background:var(--badb);color:var(--bad)}.pill.running,.pill.correct{background:#e6eef9;color:var(--blue)}.pill.correct{background:var(--okb);color:var(--ok)}
 .steps{list-style:none;margin:0;padding:0}.steps li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}.steps li:last-child{border:0}
 .dot{width:18px;text-align:center;flex:none}.steps small{display:block;color:var(--mute);font-size:12px}.steps .restored small{color:var(--blue)}
@@ -42,13 +42,14 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 .cmp{display:grid;grid-template-columns:200px 1fr 60px;gap:6px 12px;align-items:center;font-size:14px}.cmp .t{height:12px;background:#f1f0ea;border-radius:6px;overflow:hidden}.cmp .t div{height:100%}
 .hide{display:none}.list a{display:block;padding:6px 0;color:var(--acc);cursor:pointer;text-decoration:none}
 </style></head><body>
-<header><h1>Cite<span>hold</span></h1><nav><button data-tab="research" class="on">Research</button><button data-tab="trace">Trace</button><button data-tab="bench">Benchmark</button></nav><div class="hdr-r" id="hdr"></div></header>
+<header><h1>Cite<span>Hold</span></h1><nav><button data-tab="research" class="on">Research</button><button data-tab="trace">Trace</button><button data-tab="bench">Benchmark</button></nav><div class="hdr-r" id="hdr"></div></header>
 <main>
 <section id="research">
  <div class="card">
   <h2>Ask a research question. Every claim comes back with its source.</h2>
-  <form class="ask" id="form"><input type="text" id="q" maxlength="600" placeholder="e.g. Why did the St. Francis Dam fail, and what changed afterwards?" autocomplete="off"><button class="btn" id="go">Research</button></form>
+  <form class="ask" id="form"><input type="text" id="q" maxlength="600" placeholder="e.g. Why did the Teton Dam fail, and what changed afterwards?" autocomplete="off"><button class="btn" id="go">Research</button></form>
   <div class="chips" id="examples"></div>
+  <label class="meta" style="display:block;margin-top:10px;cursor:pointer"><input type="checkbox" id="midway"> Crash test: kill the worker just before verification, so you can resume it</label>
   <details id="optd"><summary>Options</summary><div class="opts">
    <label>Extra source URLs (optional, up to 3, one per line)<textarea id="urls" rows="2"></textarea></label>
    <label>Your own Gemini API key (optional, kept in this tab only)<input type="password" id="key" autocomplete="off"></label></div></details>
@@ -64,7 +65,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const link=(u,t)=>/^https?:\/\//.test(u||"")?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a>':esc(t);
-const EX=["Why did the St. Francis Dam fail in 1928, and what changed in California afterwards?","How does retrieval-augmented generation reduce hallucination in language models?","What evidence links creatine supplementation to improved memory in older adults?","In what year did the Harrowgate–Pell suspension bridge in Kentucky open?"];
+const EX=["In which town was the designer of Oregon's Yaquina Bay Bridge born?","Why did the 2019 helicopter crash that toppled the KVLY-TV mast in North Dakota reduce its height?","What was the original 1877 name of the community that became Lucas, Kansas?","How many people died when the Marrowfield Viaduct in eastern Kentucky collapsed in 1908?"];
 const LABEL={plan:"Plan sub-questions","fetch-pages":"Fetch web pages",draft:"Draft claims","retrieve-followup":"Follow-up search",redraft:"Redraft claims",verify:"Verify every claim",reverify:"Re-check rewrites"};
 const label=s=>LABEL[s]||s.replace("retrieve-","Retrieve sources ");
 let cur=null,timer=null,cfg={};
@@ -75,7 +76,7 @@ function tab(t){document.querySelectorAll("nav button").forEach(b=>b.classList.t
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 $("#examples").innerHTML=EX.map(e=>'<button class="chip" type="button">'+esc(e)+'</button>').join("");
 document.querySelectorAll("#examples .chip").forEach(c=>c.onclick=()=>{$("#q").value=c.textContent;$("#q").focus()});
-$("#form").onsubmit=async e=>{e.preventDefault();msg("");$("#go").disabled=true;try{const d=await api("/api/runs",{question:$("#q").value,urls:$("#urls").value.split("\n").map(s=>s.trim()).filter(Boolean),api_key:key()});open_(d.id)}catch(x){msg(x.message)}$("#go").disabled=false};
+$("#form").onsubmit=async e=>{e.preventDefault();msg("");$("#go").disabled=true;try{const d=await api("/api/runs",{question:$("#q").value,urls:$("#urls").value.split("\n").map(s=>s.trim()).filter(Boolean),api_key:key(),stop_midway:$("#midway").checked});open_(d.id)}catch(x){msg(x.message)}$("#go").disabled=false};
 function remember(id,q){const l=JSON.parse(localStorage.ch||"[]").filter(x=>x.id!==id);l.unshift({id,question:q});localStorage.ch=JSON.stringify(l.slice(0,8))}
 function open_(id){location.hash=id}
 window.onhashchange=route;
@@ -83,7 +84,7 @@ function route(){clearTimeout(timer);const id=location.hash.slice(1);if(id==="be
 async function poll(id){clearTimeout(timer);try{cur=await api("/api/runs/"+id);if(!cur.sample)remember(id,cur.job.question);render();if(!$("#trace").classList.contains("hide"))trace();if(cur.state.status==="running"||cur.state.status==="queued")timer=setTimeout(()=>poll(id),700)}catch(e){msg(e.message)}}
 async function act(a){msg("");try{await api("/api/runs/"+cur.job.id+"/"+a,a==="resume"?{api_key:key()}:{});}catch(e){msg(e.message)}poll(cur.job.id)}
 async function home(){let l=JSON.parse(localStorage.ch||"[]");try{const s=await api("/api/runs");if(s.length)l=s.slice(0,8)}catch(e){}
- const row=x=>'<a href="#'+esc(x.id)+'">'+esc(x.question)+(x.status?' <span class="pill '+esc(x.status)+'">'+esc(x.status)+'</span>':'')+'</a>';
+ const row=x=>'<a href="#'+esc(x.id)+'">'+esc(x.question)+(x.label?' <span class="pill">'+esc(x.label)+'</span>':'')+(x.status?' <span class="pill '+esc(x.status)+'">'+esc(x.status)+'</span>':'')+'</a>';
  $("#recent").innerHTML=l.map(row).join("")||'<span class="meta">No runs yet.</span>';$("#samples").innerHTML=(cfg.samples||[]).map(row).join("")||'<span class="meta">None.</span>'}
 function render(){const v=cur,st=v.state.status,r=v.result;$("#home").classList.add("hide");
  const get=n=>(v.steps.find(s=>s.step===n)||{}).result;
@@ -96,6 +97,7 @@ function render(){const v=cur,st=v.state.status,r=v.result;$("#home").classList.
  if(st==="interrupted")h+='<div class="note warn"><b>Worker stopped.</b> '+done+' finished step'+(done==1?"":"s")+' are saved in the Omega journal on disk. Resume to continue without repeating them.</div>';
  if(st==="failed")h+='<div class="note err"><b>Run failed.</b> '+esc(v.state.error)+' Finished steps are saved.</div>';
  if(rep)h+='<div class="note"><b>Resumed after interruption.</b> '+rep+' step'+(rep==1?"":"s")+' restored from checkpoint and not run again. No step completed twice: '+(v.steps.every(s=>s.executions<=1)?"confirmed":"check trace")+'.</div>';
+ if(v.baseline)h+='<div class="note err"><b>Same question, same model, no retrieval or checking:</b> “'+esc(v.baseline)+'”</div>';
  h+='<div class="grid"><div class="card"><h3>Pipeline</h3><ul class="steps">';
  if(!v.steps.length)h+='<li><span class="dot">…</span>Starting worker</li>';
  for(const s of v.steps){const ic={done:s.replayed?"↺":"✓",running:"◌",interrupted:"■",error:"✕"}[s.status]||"·";
@@ -103,14 +105,14 @@ function render(){const v=cur,st=v.state.status,r=v.result;$("#home").classList.
   h+='<li class="'+(s.replayed?"restored":"")+'"><span class="dot">'+ic+'</span><div>'+esc(label(s.step))+'<small>'+esc(sub)+'</small></div></li>'}
  h+='</ul></div><div>';
  if(r){const kept=r.claims.filter(c=>c.verdict!=="blocked");const S=Object.fromEntries(r.sources.map(s=>[s.id,s]));
-  h+='<div class="card"><h3>Verified answer</h3><div class="answer">'+(kept.length?kept.map(c=>esc(c.final)+' <a class="cite" href="'+esc(S[c.source].url)+'" target="_blank" rel="noopener" title="'+esc(S[c.source].title)+'">'+c.source+'</a>').join(" "):esc(r.answer))+'</div>';
+  h+='<div class="card"><h3>Verified answer</h3>'+(r.status==="partial"?'<div class="note warn">The retrieved sources only partly answer this question. Below is what could be verified.</div>':'')+'<div class="answer">'+(kept.length?kept.map(c=>esc(c.final)+' <a class="cite" href="'+esc(S[c.source].url)+'" target="_blank" rel="noopener" title="'+esc(S[c.source].title)+'">'+c.source+'</a>').join(" "):esc(r.answer))+'</div>';
   h+='<div class="stats"><span class="pill supported">'+r.stats.supported+' supported</span><span class="pill rewritten">'+r.stats.rewritten+' rewritten</span><span class="pill blocked">'+r.stats.blocked+' blocked</span><span class="pill">'+r.sources.length+' sources read</span></div>';
   if(r.gaps.length)h+='<p class="meta" style="margin-bottom:0"><b>Not established by the sources:</b> '+r.gaps.map(esc).join("; ")+'</p>';
   h+='</div>';
   if(r.claims.length){h+='<div class="card"><h3>Claim verdicts</h3>';
    for(const c of r.claims){const s=S[c.source];
     h+='<div class="claim '+c.verdict+'"><div class="top"><span class="pill '+c.verdict+'">'+c.verdict+'</span><div>'+(c.verdict==="rewritten"?'<div class="old">'+esc(c.text)+'</div>'+esc(c.final):c.verdict==="blocked"?'<span class="old">'+esc(c.text)+'</span>':esc(c.final))+'</div></div>';
-    if(c.quote)h+='<blockquote>“'+esc(c.quote)+'”</blockquote>';
+    if(c.quote)h+='<blockquote>“'+esc(c.quote)+'”</blockquote>';for(const x of c.context||[])h+='<blockquote><span class="meta">Same source: </span>“'+esc(x)+'”</blockquote>';
     h+='<div class="meta">'+(s?esc(c.source)+' · '+link(s.url,s.title):esc(c.source))+(c.reason?' — '+esc(c.reason):'')+'</div>';
     if(c.checks&&"quote_in_source" in c.checks)h+='<div class="meta">'+[["quote_in_source","quote found verbatim"],["numbers_match","numbers match"],["on_topic","wording overlaps source"]].filter(([k],i,a)=>c.checks[k]||i===0||c.checks[a[i-1][0]]).map(([k,t])=>'<span class="chk">'+(c.checks[k]?"✓ ":"✕ ")+t+'</span>').join("")+'</div>';
     h+='</div>'}
@@ -122,7 +124,8 @@ function render(){const v=cur,st=v.state.status,r=v.result;$("#home").classList.
  $("#run").innerHTML=h+'</div></div>'}
 function trace(){const el=$("#trace");if(!cur||!cur.trace.length){el.innerHTML='<div class="card">'+(cur?"The trace appears when this attempt finishes or is stopped.":"Open a run first.")+'</div>';return}
  const groups={};cur.trace.forEach(s=>(groups[s.trace_id]=groups[s.trace_id]||[]).push(s));
- let h='<div class="card"><h2>traceAI trace</h2><div class="meta">'+esc(cur.job.question)+'<br>Spans recorded with Future AGI traceAI (fi-instrumentation-otel), project <b>'+esc(cur.trace[0].project)+'</b>, session '+esc(cur.job.id)+'. '+(cfg.cloud_tracing?"Also exported to Future AGI Observe.":"Stored locally; set FI_API_KEY and FI_SECRET_KEY to export to Future AGI Observe.")+'</div></div>';
+ let h='<div class="card"><h2>traceAI trace</h2><div class="meta">'+esc(cur.job.question)+'<br>Spans recorded with Future AGI traceAI (fi-instrumentation-otel), project <b>'+esc(cur.trace[0].project)+'</b>, session '+esc(cur.job.id)+'. '+(cfg.cloud_tracing?"Also exported to Future AGI Observe.":"Stored locally; set FI_API_KEY and FI_SECRET_KEY to export to Future AGI Observe.")+'</div><p style="margin:10px 0 0"><a class="btn ghost" style="text-decoration:none;display:inline-block" href="/api/runs/'+esc(cur.job.id)+'/trace">Download trace JSON</a></p></div>';
+ if(cur.evals){h+='<div class="card"><h3>Agent Learning Kit evals for this run (higher is better)</h3><div class="cmp">';for(const [m,val] of Object.entries(cur.evals))h+='<div>'+esc(m)+'</div><div class="t"><div style="width:'+val*100+'%;background:#1f5c4d"></div></div><div>'+val.toFixed(2)+'</div>';h+='</div><p class="meta" style="margin-bottom:0">Local NLI evals of the final answer against the reference excerpt for this benchmark question.</p></div>'}
  for(const [tid,ss] of Object.entries(groups)){ss.sort((a,b)=>(a.parent_id?1:0)-(b.parent_id?1:0)||a.start_ms-b.start_ms);const t0=Math.min(...ss.map(s=>s.start_ms)),t1=Math.max(...ss.map(s=>s.end_ms)),T=Math.max(t1-t0,1);const root=ss[0].attributes;
   h+='<div class="card"><h3>Attempt '+esc(root["citehold.attempt"])+' · '+esc(root["citehold.outcome"])+'</h3><div class="meta" style="margin-bottom:8px">trace '+tid+'</div>';
   ss.forEach((s,i)=>{const a=s.attributes,k=a["gen_ai.span.kind"]||a["fi.span.kind"]||"",d=s.end_ms-s.start_ms,id="sp"+tid+i;
@@ -132,13 +135,14 @@ function trace(){const el=$("#trace");if(!cur||!cur.trace.length){el.innerHTML='
 const pct=x=>(x*100).toFixed(x*100%1?1:0)+"%";
 async function bench(){const el=$("#bench");let b;try{b=await api("/api/benchmark")}catch(e){el.innerHTML='<div class="card">'+esc(e.message)+'</div>';return}
  const n=b.naive,c=b.citehold;
- const kpi=(t,k)=>'<div class="card kpi"><h3>'+t+'</h3><div class="v"><span style="color:#8b8f8c">'+pct(n[k])+'</span> → <span class="b">'+pct(c[k])+'</span></div><div class="meta">naive → Citehold</div></div>';
- let h='<div class="card"><h2>Naive agent vs Citehold on '+b.n+' questions</h2><div class="meta">'+esc(b.method)+'</div></div><div class="kpis">'+kpi("Hallucination rate","hallucination_rate")+kpi("Correct outcome","accuracy")+kpi("Abstention rate","abstention_rate")+'</div>';
+ const kpi=(t,k)=>'<div class="card kpi"><h3>'+t+'</h3><div class="v"><span style="color:#8b8f8c">'+pct(n[k])+'</span> → <span class="b">'+pct(c[k])+'</span></div><div class="meta">naive → CiteHold</div></div>';
+ let h='<div class="card"><h2>Naive agent vs CiteHold on '+b.n+' questions</h2><div class="meta">'+esc(b.method)+'</div></div><div class="kpis">'+kpi("Hallucination rate","hallucination_rate")+kpi("Correct outcome","accuracy")+kpi("Answers with unsupported claims","unsupported_rate")+kpi("Abstained when no evidence","no_evidence_abstention")+'</div>';
+ h+='<div class="card"><h3>All metrics</h3><table><tr><th>Metric</th><th>Naive</th><th>CiteHold</th></tr>'+b.table.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td><b>'+esc(r[2])+'</b></td></tr>').join("")+'</table>'+(b.findings?'<p class="meta" style="margin-bottom:0">'+esc(b.findings)+'</p>':'')+'</div>';
  h+='<div class="card"><h3>Future AGI Agent Learning Kit evals (mean score, higher is better)</h3><div class="cmp">';
- for(const m of Object.keys(c.evals)){h+='<div><b>'+esc(m)+'</b></div><div></div><div></div>';for(const [nm,o,col] of [["naive",n,"#a8a69c"],["Citehold",c,"#1f5c4d"]]){const v=o.evals[m];if(v==null)continue;h+='<div class="meta">'+nm+' (n='+o.evals_n[m]+')</div><div class="t"><div style="width:'+v*100+'%;background:'+col+'"></div></div><div>'+v.toFixed(2)+'</div>'}}
+ for(const m of Object.keys(c.evals)){h+='<div><b>'+esc(m)+'</b></div><div></div><div></div>';for(const [nm,o,col] of [["naive",n,"#a8a69c"],["CiteHold",c,"#1f5c4d"]]){const v=o.evals[m];if(v==null)continue;h+='<div class="meta">'+nm+' (n='+o.evals_n[m]+')</div><div class="t"><div style="width:'+v*100+'%;background:'+col+'"></div></div><div>'+v.toFixed(2)+'</div>'}}
  h+='</div><p class="meta">'+esc(b.eval_note)+'</p></div>';
  if(b.resume)h+='<div class="card"><h3>Resume test</h3><span class="pill '+(b.resume.passed?"supported":"blocked")+'">'+(b.resume.passed?"PASS":"FAIL")+'</span> '+esc(b.resume.detail)+'</div>';
- h+='<div class="card" style="overflow:auto"><h3>Per question</h3><table><tr><th>Question</th><th>Expected</th><th>Naive</th><th>Citehold</th></tr>'+b.rows.map(r=>'<tr><td>'+esc(r.question)+'</td><td>'+esc(r.expected)+'</td><td><span class="pill '+r.naive.outcome+'">'+r.naive.outcome+'</span> '+esc(r.naive.answer)+'</td><td><span class="pill '+r.citehold.outcome+'">'+r.citehold.outcome+'</span> '+esc(r.citehold.answer)+'</td></tr>').join("")+'</table></div>';
+ h+='<div class="card" style="overflow:auto"><h3>Per question</h3><table><tr><th>Question</th><th>Expected</th><th>Naive</th><th>CiteHold</th></tr>'+b.rows.map(r=>'<tr><td><span class="meta">'+esc(r.type.replace("_"," "))+'</span><br>'+esc(r.question)+'</td><td>'+esc(r.expected)+'</td><td><span class="pill '+r.naive.outcome+'">'+r.naive.outcome.replace("_"," ")+'</span> '+esc(r.naive.answer)+'</td><td><span class="pill '+r.citehold.outcome+'">'+r.citehold.outcome.replace("_"," ")+'</span> '+esc(r.citehold.answer)+'</td></tr>').join("")+'</table></div>';
  el.innerHTML=h}
 api("/api/config").then(c=>{cfg=c;$("#hdr").textContent="Omega durable crew · "+c.model;if(!c.has_key){$("#optd").open=true;$("#msg").innerHTML='<div class="note" style="margin:12px 0 0">Live runs on this demo need your own Gemini API key. You can also open a recorded sample run below.</div>'}route()});
 </script></body></html>

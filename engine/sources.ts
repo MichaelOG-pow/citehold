@@ -5,7 +5,7 @@ import { decode, htmlToText, norm, stripTags } from "./text.ts";
 
 export type Doc = { kind: string; title: string; url: string; text: string; date?: string; authors?: string };
 export const KINDS = ["wikipedia", "arxiv", "europepmc", "openalex", "crossref", "federalregister", "wikivoyage"] as const;
-const UA = "Citehold/0.1 (https://github.com/MichaelOG-pow/citehold; open-source research agent)";
+const UA = "CiteHold/0.1 (https://github.com/MichaelOG-pow/citehold; open-source research agent)";
 
 async function get(url: string, ms = 15000): Promise<Response> {
   let last: unknown;

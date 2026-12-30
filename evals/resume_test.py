@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from citehold.supervisor import Supervisor, load_env, read_jsonl  # noqa: E402
 
-QUESTION = "Why did the St. Francis Dam fail in 1928, and what changed in California afterwards?"
+QUESTION = "What caused the 1976 Teton Dam failure in Idaho, and how many people died?"
 
 
 def crash_and_resume(data, question, rid, at="verify"):
@@ -63,7 +63,7 @@ def crash_and_resume(data, question, rid, at="verify"):
 if __name__ == "__main__":
     load_env()
     data = sys.argv[1] if len(sys.argv) > 1 else tempfile.mkdtemp()
-    view, rep = crash_and_resume(data, QUESTION, "sample1")
+    view, rep = crash_and_resume(data, sys.argv[2] if len(sys.argv) > 2 else QUESTION, "sample1")
     rep["detail"] = (f"Worker SIGKILLed during '{rep['killed_during']}' on a live run; {len(rep['steps_restored'])} finished steps were restored by a new process. "
                      f"{sum(rep['checks'].values())}/{len(rep['checks'])} checks passed. "
                      f"The run took {rep['timing']['before_kill_s']}s up to the kill and {rep['timing']['resume_to_finish_s']}s from resume to finish; "

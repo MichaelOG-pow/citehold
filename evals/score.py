@@ -141,7 +141,7 @@ def main():
         line("Off-target answers (background only or too vague)", lambda s: show(s["off_target"], n)),
         *[line(f"{TYPES[t]}: correct", lambda s, t=t: show(s["by_type"][t]["abstained" if t == "invented" else "correct"], by_type[t])) for t in TYPES],
         line("Model calls", lambda s: str(s["model_calls"])),
-        line("Median pipeline time per question (includes 3s pacing per call)", lambda s: f"{s['median_seconds']}s"),
+        line("Median pipeline time per question (includes 2.5-3s pacing per call)", lambda s: f"{s['median_seconds']}s"),
     ]
     notes = RES / "findings.txt"
     if notes.exists():

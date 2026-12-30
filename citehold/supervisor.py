@@ -99,7 +99,7 @@ class Supervisor:
         write_json(d / "state.json", st)
         return st
 
-    def start(self, rid, api_key=None, env_extra=None, on_event=None):
+    def start(self, rid, api_key=None, env_extra=None, on_event=None, stop_at=None):
         with self.lock:
             st = self.state(rid)
             if st["status"] in ("done", "running") or rid in self.procs:
@@ -112,6 +112,16 @@ class Supervisor:
                     f.write("\n")
             offset = ev.stat().st_size if ev.exists() else 0
             env = {**os.environ, "CITEHOLD_PARENT": str(os.getpid()), **(env_extra or {})}
+            if stop_at:
+                env["CITEHOLD_HOLD_BEFORE"] = stop_at
+
+                def on_event(e, inner=on_event):
+                    if inner:
+                        inner(e)
+                    if e["type"] == "start" and e["step"] == stop_at:
+                        h = self.procs[rid]
+                        h["killed"] = True
+                        h["proc"].kill()
             if api_key:
                 env["GEMINI_API_KEY"] = api_key
             attempt = st["attempts"] + 1

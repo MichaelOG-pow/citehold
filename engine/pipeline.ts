@@ -5,12 +5,12 @@ import { join } from "node:path";
 import { FileOmegaDurableTaskJournalStore, runOmegaDurableTaskEpoch } from "@future-agi/omega-core";
 import type { Crew, Usage } from "./agents.ts";
 import { KINDS, type Doc } from "./sources.ts";
-import { closestSentence, isAbsenceClaim, locateQuote, missingNumbers, norm, numbers, overlap, selectPassages } from "./text.ts";
+import { closestSentence, isAbsenceClaim, locateQuote, missingNumbers, norm, numbers, overlap, selectPassages, sentenceWithNumber } from "./text.ts";
 
 export type Job = { id: string; question: string; urls?: string[]; mode?: "citehold" | "naive"; maxClaims?: number; maxSubquestions?: number };
 export type Source = { id: string; kind: string; title: string; url: string; date: string; authors: string; passages: string[]; subquestion: number };
 export type Claim = { id: string; text: string; source: string };
-export type Checked = Claim & { verdict: "supported" | "rewritten" | "blocked"; final: string; quote: string; reason: string; checks: Record<string, boolean> };
+export type Checked = Claim & { verdict: "supported" | "rewritten" | "blocked"; final: string; quote: string; reason: string; checks: Record<string, boolean>; context?: string[] };
 export type Tools = { search(kind: string, q: string, n?: number): Promise<Doc[]>; fetchPage(url: string): Promise<Doc>; webSearch(q: string): Promise<Doc[]> };
 
 const arr = (x: any): any[] => (Array.isArray(x) ? x : []);
@@ -188,6 +188,10 @@ export async function runPipeline(job: Job, dir: string, crew: Crew, tools: Tool
     : { claims: [] as Claim[], gaps: [q], resolved: false, followup: [q.replace(/[?]/g, "").split(/\s+/).filter((w) => w.length > 3).slice(0, 5).join(" ")] };
 
   // 3b. One follow-up round: a second hop, or a recovery search when the first pass fell short
+  if (!draft.resolved && !draft.followup.length && draft.gaps.length && draft.claims.length) {
+    const words = draft.gaps[0].replace(/[^\p{L}\p{N}\s-]/gu, " ").split(/\s+/).filter((w) => w.length > 3);
+    if (words.length) draft = { ...draft, followup: [words.slice(0, 7).join(" ")] };
+  }
   if (draft.followup.length && (!draft.resolved || (draft.gaps.length && draft.claims.length < 2))) {
     const before = sources.reduce((a, s) => a + s.passages.length, 0);
     const kinds = [...new Set(["wikipedia", ...plan.subquestions.flatMap((s: any) => s.sources)])].slice(0, 2);
@@ -203,11 +207,11 @@ export async function runPipeline(job: Job, dir: string, crew: Crew, tools: Tool
 
   // 4. Verify
   const byId = (id: string) => sources.find((s) => s.id === id);
-  const verify = (id: string, claims: Claim[], allowRewrite: boolean, fixed: Record<string, string> = {}) => step(id, "EVALUATOR", claims, async () => {
+  const verify = (id: string, claims: Claim[], allowRewrite: boolean, fixed: Record<string, string> = {}, extra: Record<string, string[]> = {}) => step(id, "EVALUATOR", claims, async () => {
     const cited = sources.filter((s) => claims.some((c) => c.source === s.id));
     const pool = allowRewrite ? sources : cited;
     const { data, usage } = await crew.ask("verifier", "Research question: " + q + (allowRewrite ? "" : '\nUse only "supported" or "unsupported".') +
-      "\nClaims:\n" + claims.map((c) => c.id + " [" + c.source + "]: " + c.text + (fixed[c.id] ? '\n   Evidence to judge against (return exactly this as quote): "' + fixed[c.id] + '"' : "")).join("\n") + "\n\n" + renderSources(pool));
+      "\nClaims:\n" + claims.map((c) => c.id + " [" + c.source + "]: " + c.text + (fixed[c.id] ? '\n   Evidence to judge against (return exactly this as quote): "' + fixed[c.id] + '"' : "") + (extra[c.id] ? '\n   Also from the same source, for context: "' + extra[c.id].join('" "') + '"' : "")).join("\n") + "\n\n" + renderSources(pool));
     const value = claims.map((c) => {
       const v = arr(data.verdicts).find((x) => x?.id === c.id) ?? {};
       return { id: c.id, verdict: str(v.verdict, 20).toLowerCase() || "unsupported", source: fixed[c.id] ? c.source : str(v.source, 10) || c.source, quote: fixed[c.id] ?? str(v.quote, 1500), rewrite: allowRewrite ? claimText(v.rewrite) : "", reason: str(v.reason, 240) || (v.id ? "" : "Verifier returned no verdict.") };
@@ -219,6 +223,7 @@ export async function runPipeline(job: Job, dir: string, crew: Crew, tools: Tool
   const checked: Checked[] = [];
   const repairs: Claim[] = [];
   const fixed: Record<string, string> = {};
+  const extra: Record<string, string[]> = {};
   for (const c of draft.claims) {
     const v = first.find((x) => x.id === c.id)!;
     const src = byId(v.source);
@@ -228,6 +233,11 @@ export async function runPipeline(job: Job, dir: string, crew: Crew, tools: Tool
         // The verifier approved but did not quote verbatim. Offer it a real sentence and ask again.
         const cand = closestSentence(c.text, src.passages.slice(1));
         if (cand) { fixed[c.id] = cand; repairs.push({ ...c, source: v.source }); }
+      } else if (src && g.checks.quote_in_source && !g.checks.numbers_match) {
+        // The numbers may be background from elsewhere in the same source. Show both sentences to a second check.
+        const more = missingNumbers(c.text, g.quote + " " + src.title).map((n) => sentenceWithNumber(n, src.passages.slice(1)));
+        const uniq = [...new Set(more)] as string[];
+        if (more.every(Boolean) && uniq.length <= 2) { fixed[c.id] = g.quote; extra[c.id] = uniq; repairs.push({ ...c, source: v.source }); }
       }
       checked.push({ ...c, source: v.source, verdict: g.ok ? "supported" : "blocked", final: g.ok ? c.text : "", quote: g.quote, reason: g.ok ? v.reason : g.reason, checks: g.checks });
     } else {
@@ -239,12 +249,20 @@ export async function runPipeline(job: Job, dir: string, crew: Crew, tools: Tool
 
   // 5. Repaired claims must pass an independent second check
   if (repairs.length) {
-    const second = await verify("reverify", repairs, false, fixed);
+    const second = await verify("reverify", repairs, false, fixed, extra);
     for (const r of repairs) {
       const v = second.find((x) => x.id === r.id)!;
       const target = checked.find((c) => c.id === r.id)!;
       const requote = !!fixed[r.id];
       if (v.verdict !== "supported") { target.reason += requote ? " A second check against the closest source sentence did not confirm it." : " Proposed rewrite also failed verification."; continue; }
+      if (extra[r.id]) {
+        const src = byId(r.source)!;
+        const g = gate(r.text, v.quote, src);
+        const rest = gate(r.text.replace(/\d[\d,]*(?:\.\d+)?/g, " "), v.quote, src);
+        if (rest.ok && !missingNumbers(r.text, [g.quote, src.title, ...extra[r.id]].join(" ")).length)
+          Object.assign(target, { verdict: "supported", final: r.text, quote: g.quote, context: extra[r.id], reason: v.reason, checks: rest.checks });
+        continue;
+      }
       const g = gateWithContext(r.text, v.quote, byId(r.source), q);
       target.checks = g.checks;
       if (g.ok) Object.assign(target, { verdict: requote ? "supported" : "rewritten", final: r.text, quote: g.quote, ...(requote ? { reason: v.reason } : {}) });

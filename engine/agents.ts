@@ -1,4 +1,4 @@
-// The Citehold crew: four Omega agents with separate roles.
+// The CiteHold crew: four Omega agents with separate roles.
 import { agent, createOmega, createProviderFromModel, createRetryingModelProvider } from "@future-agi/omega-core";
 import { parseJson } from "./text.ts";
 
@@ -25,7 +25,7 @@ export const ROLES: Record<string, { name: string; instructions: string }> = {
       "If the answer needs two hops (first identify an entity, then find a fact about it), write one claim per hop, each citing its own source. " +
       "Only write claims that help answer the question or correct its premise. If the sources only discuss a different or similarly named subject, return no claims. " +
       "If a different search could plausibly fill a gap, give up to 2 short keyword queries in followup, otherwise an empty list. When the sources name the entity needed for a second hop but lack the fact asked about it, put that entity's name in followup. " +
-      'Set "resolved" to true if your claims answer the question or correct its premise, and false if they do not. ' +
+      'Set "resolved" to true if your claims answer the question or correct its premise, and false if they do not or are less specific than what was asked (for example a state when a city was asked). ' +
       'Output: {"claims":[{"text":"...","source":"S1"}],"gaps":["..."],"followup":["..."],"resolved":true}' + GUARD,
   },
   verifier: {
@@ -35,6 +35,7 @@ export const ROLES: Record<string, { name: string; instructions: string }> = {
       'verdict "partial": the source supports a narrower or corrected version; give that version in "rewrite". ' +
       'verdict "unsupported": the source does not say this or contradicts it. ' +
       'For supported and partial, "quote" must be copied character for character from that source: one contiguous span of one or two sentences that contains the evidence, including any numbers. ' +
+      "Judge only the claim itself. The research question is given for reference and may contain a false premise; do not read that premise into the claim. " +
       "If the cited source is wrong but another provided source supports the claim, you may cite that other source id. " +
       'reason: at most 20 words. Output one entry per claim: {"verdicts":[{"id":"C1","verdict":"supported","source":"S1","quote":"...","rewrite":"","reason":"..."}]}' + GUARD,
   },
@@ -87,7 +88,8 @@ export function makeCrew(fake?: (role: string, input: string) => any): Crew {
       let lastErr: any;
       const gap = Number(process.env.CITEHOLD_MIN_INTERVAL_MS || 0);
       if (gap) await sleep(gap);
-      for (let round = 0; round < 4; round++) {
+      const timeout = Number(process.env.CITEHOLD_TIMEOUT_MS || 60000);
+      for (let round = 0; round < 6; round++) {
         const live = chain.filter((m) => cooldown.get(m) !== Infinity);
         if (!live.length) break;
         const ready = live.filter((m) => (cooldown.get(m) ?? 0) <= Date.now());
@@ -97,13 +99,14 @@ export function makeCrew(fake?: (role: string, input: string) => any): Crew {
           for (let attempt = 0; attempt < 2; attempt++) {
             let out: any;
             try {
-              out = await appFor(m).run(role, attempt ? input + "\n\nYour previous reply was not valid JSON. Reply with valid JSON only." : input, { signal: AbortSignal.timeout(90000) });
+              out = await appFor(m).run(role, attempt ? input + "\n\nYour previous reply was not valid JSON. Reply with valid JSON only." : input, { signal: AbortSignal.timeout(timeout) });
             } catch (e: any) {
               lastErr = e;
               const msg = errText(e);
+              if (process.env.CITEHOLD_DEBUG) console.error("retry " + role + " " + m + ": " + (msg.match(/quotaId"?:\s*"?([\w-]+)/)?.[1] ?? msg.slice(0, 160)));
               if (dailyLimit(msg)) cooldown.set(m, Infinity);
               else if (rateLimited(msg)) { cooldown.set(m, Date.now() + 30000); retryable = true; }
-              else if (/50[0234]|overloaded|UNAVAILABLE|timeout|aborted|fetch failed/i.test(msg)) { cooldown.set(m, Date.now() + 8000); retryable = true; }
+              else if (/50[0234]|overloaded|UNAVAILABLE|timeout|aborted|fetch failed/i.test(msg)) { cooldown.set(m, Date.now() + 3000); retryable = true; }
               break;
             }
             try {
