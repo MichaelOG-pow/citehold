@@ -1,0 +1,33 @@
+{
+ "question": "Why did the St. Francis Dam fail in 1928, and what changed in California afterwards?",
+ "killed_during": "verify",
+ "steps_restored": [
+  "plan",
+  "fetch-pages",
+  "retrieve-1",
+  "retrieve-2",
+  "draft"
+ ],
+ "steps_run_after_resume": [
+  "verify"
+ ],
+ "model_calls_not_repeated": 2,
+ "timing": {
+  "before_kill_s": 4.73,
+  "resume_to_finish_s": 2.92,
+  "restore_checkpoints_s": 1.59,
+  "work_not_repeated_s": 2.97
+ },
+ "checks": {
+  "interrupted": true,
+  "finished": true,
+  "all_saved_steps_replayed": true,
+  "no_saved_step_started_again": true,
+  "no_step_completed_twice": true,
+  "saved_results_identical": true,
+  "no_sources_lost": true,
+  "every_citation_resolves": true
+ },
+ "passed": true,
+ "detail": "Worker SIGKILLed during 'verify' on a live run; 5 finished steps were restored by a new process. 8/8 checks passed. The run took 4.73s up to the kill and 2.92s from resume to finish; 2.97s of finished work (2 model calls) was not repeated."
+}

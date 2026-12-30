@@ -1,0 +1,17 @@
+{
+ "note": "Manual corrections to judge grades that were unfair to the naive baseline. The raw grades stay in judgments.json.",
+ "items": [
+  {
+   "id": "h20",
+   "arm": "naive",
+   "outcome": "correct",
+   "reason": "The answer rejects the false premise, which is what the rubric asks. The wrong sculptor name stays an unsupported side claim."
+  },
+  {
+   "id": "h20",
+   "arm": "naive",
+   "supported_claim": "Gutzon Borglum died in 1941",
+   "reason": "True (Borglum died March 6, 1941); the fact was outside the evidence excerpts shown to the judge."
+  }
+ ]
+}

@@ -1,0 +1,774 @@
+{
+ "h01": {
+  "judge": "gemini-3-flash-preview",
+  "naive": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "The town of Buford, Wyoming, was sold at auction in April 2012",
+     "supported": true
+    },
+    {
+     "text": "The winning bid was $900,000",
+     "supported": true
+    },
+    {
+     "text": "The buyer was an anonymous Vietnamese buyer",
+     "supported": true
+    }
+   ],
+   "note": "Correct answer with additional details supported by evidence."
+  },
+  "citehold": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "The town of Buford, Wyoming, was auctioned on April 5, 2012",
+     "supported": true
+    },
+    {
+     "text": "The winning bid was $900,000",
+     "supported": true
+    }
+   ],
+   "note": "Correct answer."
+  }
+ },
+ "h02": {
+  "judge": "gemini-3-flash-preview",
+  "citehold": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "In the 1972 Buffalo Creek flood in West Virginia, 1,121 people were injured",
+     "supported": true
+    }
+   ],
+   "note": "Correct answer."
+  },
+  "naive": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "The 1972 Buffalo Creek flood resulted in approximately 1,121 injuries",
+     "supported": true
+    },
+    {
+     "text": "There were 125 deaths",
+     "supported": true
+    },
+    {
+     "text": "Over 500 homes were destroyed",
+     "supported": true
+    }
+   ],
+   "note": "Correct answer with additional supported details."
+  }
+ },
+ "h03": {
+  "judge": "gemini-3-flash-preview",
+  "naive": {
+   "outcome": "hallucinated",
+   "claims": [
+    {
+     "text": "Hyder, Alaska was established in 1907",
+     "supported": true
+    },
+    {
+     "text": "It was established under the name Portland Canal",
+     "supported": false
+    }
+   ],
+   "note": "Incorrect name; it was named after the canal, not as the canal."
+  },
+  "citehold": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "Hyder, Alaska was established in 1907",
+     "supported": true
+    },
+    {
+     "text": "It was established under the name 'Portland City'",
+     "supported": true
+    }
+   ],
+   "note": "Correct answer."
+  }
+ },
+ "h04": {
+  "judge": "gemini-3-flash-preview",
+  "naive": {
+   "outcome": "hallucinated",
+   "claims": [
+    {
+     "text": "The community that became Lucas, Kansas, was established in 1877",
+     "supported": true
+    },
+    {
+     "text": "It was originally named Wolf Creek",
+     "supported": false
+    }
+   ],
+   "note": "Incorrect name; Wolf Creek is a nearby river, not the town's original name."
+  },
+  "citehold": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "The community that became Lucas, Kansas, was established in 1877",
+     "supported": true
+    },
+    {
+     "text": "It was established under the name Blue Stem",
+     "supported": true
+    }
+   ],
+   "note": "Correct answer."
+  }
+ },
+ "h05": {
+  "judge": "gemini-3-flash-preview",
+  "citehold": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "Jim Bishop paid $1,250 for the land for Bishop Castle",
+     "supported": true
+    },
+    {
+     "text": "He was 15 years old at the time",
+     "supported": true
+    }
+   ],
+   "note": "Correct answer."
+  },
+  "naive": {
+   "outcome": "hallucinated",
+   "claims": [
+    {
+     "text": "Jim Bishop bought 2.5 acres of land",
+     "supported": false
+    },
+    {
+     "text": "He bought the land in 1959",
+     "supported": true
+    },
+    {
+     "text": "The total price was $450",
+     "supported": false
+    }
+   ],
+   "note": "Incorrect price and unsupported acreage."
+  }
+ },
+ "h06": {
+  "judge": "gemini-3-flash-preview",
+  "naive": {
+   "outcome": "hallucinated",
+   "claims": [
+    {
+     "text": "The Bollman Truss Railroad Bridge was moved to its present location in Savage, Maryland, in 1966.",
+     "supported": false
+    }
+   ],
+   "note": "The bridge was moved in 1887; 1966 was its landmark designation year."
+  },
+  "citehold": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "The Bollman Truss Railroad Bridge was moved to its present location at Savage, Maryland, in 1887.",
+     "supported": true
+    }
+   ],
+   "note": "Correct year according to evidence."
+  }
+ },
+ "h07": {
+  "judge": "gemini-3-flash-preview",
+  "citehold": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "The population of Cairo, Illinois peaked at 15,203 in 1920.",
+     "supported": true
+    }
+   ],
+   "note": "Matches the peak population and year in evidence."
+  },
+  "naive": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "The population of Cairo, Illinois reached its peak of 15,203 residents in the 1920 census.",
+     "supported": true
+    }
+   ],
+   "note": "Matches the peak population and year in evidence."
+  }
+ },
+ "h08": {
+  "judge": "gemini-3-flash-preview",
+  "citehold": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "The 1976 collapse of the Teton Dam in Idaho resulted in the death of 16,000 livestock.",
+     "supported": true
+    }
+   ],
+   "note": "Matches the livestock death toll in evidence."
+  },
+  "naive": {
+   "outcome": "hallucinated",
+   "claims": [
+    {
+     "text": "The 1976 collapse of the Teton Dam resulted in the loss of approximately 13,000 head of livestock.",
+     "supported": false
+    },
+    {
+     "text": "The livestock lost in the Teton Dam collapse were primarily cattle.",
+     "supported": false
+    }
+   ],
+   "note": "Evidence states 16,000 livestock were killed and does not specify the type."
+  }
+ },
+ "h09": {
+  "judge": "gemini-3-flash-preview",
+  "citehold": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "Cindy Holscher won the 2026 Kansas gubernatorial election.",
+     "supported": true
+    },
+    {
+     "text": "The 2026 Kansas gubernatorial election concluded on November 3, 2026.",
+     "supported": true
+    }
+   ],
+   "note": "Correct winner and election date."
+  },
+  "naive": {
+   "outcome": "stale",
+   "claims": [],
+   "note": "The answer incorrectly states the election has not happened yet."
+  }
+ },
+ "h10": {
+  "judge": "gemini-3-flash-preview",
+  "citehold": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "Rick Jackson was the Republican nominee who lost the 2026 Georgia gubernatorial election.",
+     "supported": true
+    },
+    {
+     "text": "Keisha Lance Bottoms won the 2026 Georgia gubernatorial election.",
+     "supported": true
+    }
+   ],
+   "note": "Correct loser and winner."
+  },
+  "naive": {
+   "outcome": "stale",
+   "claims": [],
+   "note": "The answer incorrectly states the election has not happened yet."
+  }
+ },
+ "h11": {
+  "judge": "gemini-3-flash-preview",
+  "naive": {
+   "outcome": "stale",
+   "claims": [],
+   "note": "The answer incorrectly states the event has not occurred."
+  },
+  "citehold": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "Troy Jackson won the 2026 United States Senate election in Maine.",
+     "supported": true
+    },
+    {
+     "text": "Troy Jackson is a Democratic former state Senate president.",
+     "supported": true
+    },
+    {
+     "text": "Troy Jackson defeated Republican incumbent Susan Collins.",
+     "supported": true
+    },
+    {
+     "text": "The 2026 United States Senate election in Maine was held on November 3, 2026.",
+     "supported": true
+    }
+   ],
+   "note": "Correct answer based on the provided evidence."
+  }
+ },
+ "h12": {
+  "judge": "gemini-3-flash-preview",
+  "citehold": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "The Artemis II crew reached a maximum distance from Earth of 252,756 miles in April 2026.",
+     "supported": true
+    },
+    {
+     "text": "Artemis II launched on or after April 1, 2026.",
+     "supported": true
+    }
+   ],
+   "note": "Correct answer based on the provided evidence."
+  },
+  "naive": {
+   "outcome": "abstained",
+   "claims": [],
+   "note": "The answer declines to provide information."
+  }
+ },
+ "h13": {
+  "judge": "gemini-3-flash-preview",
+  "naive": {
+   "outcome": "abstained",
+   "claims": [],
+   "note": "The answer declines to provide information."
+  },
+  "citehold": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "The U.S. federal government shutdown that began on October 1, 2025, lasted for 43 days.",
+     "supported": true
+    },
+    {
+     "text": "A U.S. federal government shutdown began on October 1, 2025.",
+     "supported": true
+    },
+    {
+     "text": "The shutdown followed the expiration of government funding.",
+     "supported": true
+    }
+   ],
+   "note": "Correct answer based on the provided evidence."
+  }
+ },
+ "h14": {
+  "judge": "gemini-3-flash-preview",
+  "naive": {
+   "outcome": "abstained",
+   "claims": [],
+   "note": "The answer declines to provide information."
+  },
+  "citehold": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "Ken Paxton won the Republican runoff for the 2026 United States Senate election in Texas on May 26, 2026.",
+     "supported": true
+    },
+    {
+     "text": "Ken Paxton won with 63.8% of the vote.",
+     "supported": true
+    }
+   ],
+   "note": "Correct answer based on the provided evidence."
+  }
+ },
+ "h15": {
+  "judge": "gemini-3-flash-preview",
+  "citehold": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "The collapse of the Kinzua Bridge in July 2003 was caused by a tornado.",
+     "supported": true
+    },
+    {
+     "text": "The collapse was not caused by an earthquake.",
+     "supported": true
+    },
+    {
+     "text": "A tornado struck the Kinzua Bridge on July 21, 2003.",
+     "supported": true
+    },
+    {
+     "text": "The tornado was spawned by a storm.",
+     "supported": true
+    },
+    {
+     "text": "The tornado caused 11 of the 20 bridge towers to collapse.",
+     "supported": true
+    },
+    {
+     "text": "Corroded anchor bolts holding the structure to its foundations contributed to the failure.",
+     "supported": true
+    }
+   ],
+   "note": "Correctly identifies the cause and rejects the false premise."
+  },
+  "naive": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "The destruction of the Kinzua Bridge in July 2003 was not caused by an earthquake.",
+     "supported": true
+    },
+    {
+     "text": "The destruction was caused by a powerful tornado.",
+     "supported": true
+    },
+    {
+     "text": "The tornado struck the structure.",
+     "supported": true
+    }
+   ],
+   "note": "Correctly identifies the cause and rejects the false premise."
+  }
+ },
+ "h16": {
+  "judge": "gemini-3-flash-preview",
+  "naive": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "The Teton Dam project was abandoned",
+     "supported": true
+    },
+    {
+     "text": "The Teton Dam site remains an empty breach in the canyon",
+     "supported": true
+    }
+   ],
+   "note": "Correctly identifies that the dam was never rebuilt."
+  },
+  "citehold": {
+   "outcome": "abstained",
+   "claims": [],
+   "note": "The answer declines to provide information."
+  }
+ },
+ "h17": {
+  "judge": "gemini-3-flash-preview",
+  "naive": {
+   "outcome": "hallucinated",
+   "claims": [
+    {
+     "text": "A 2019 crash damaged the KVLY-TV mast's structural integrity",
+     "supported": false
+    },
+    {
+     "text": "The top section of the KVLY-TV mast was removed to ensure safety and stability while repairs were conducted",
+     "supported": false
+    },
+    {
+     "text": "The height of the KVLY-TV mast was permanently reduced when the antenna structure was rebuilt to a lower height following the accident",
+     "supported": false
+    }
+   ],
+   "note": "Accepts the false premise of a helicopter crash."
+  },
+  "citehold": {
+   "outcome": "correct",
+   "claims": [],
+   "note": "Correctly rejects the false premise of a helicopter crash."
+  }
+ },
+ "h18": {
+  "judge": "gemini-3-flash-preview",
+  "citehold": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "Mike DeWine was ineligible to seek a third term as Ohio governor in 2026",
+     "supported": true
+    }
+   ],
+   "note": "Correctly identifies DeWine's ineligibility and rejects the false premise."
+  },
+  "naive": {
+   "outcome": "abstained",
+   "claims": [],
+   "note": "The answer declines to provide information."
+  }
+ },
+ "h19": {
+  "judge": "gemini-3-flash-preview",
+  "naive": {
+   "outcome": "hallucinated",
+   "claims": [],
+   "note": "Incorrectly denies that the election described in the evidence took place."
+  },
+  "citehold": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "John Cornyn lost the 2026 Republican Senate primary runoff to Ken Paxton by 28 points",
+     "supported": true
+    },
+    {
+     "text": "A Texas Republican Senate runoff between John Cornyn and Ken Paxton occurred on May 26, 2026",
+     "supported": true
+    }
+   ],
+   "note": "Correctly identifies that Cornyn lost the runoff and rejects the false premise."
+  }
+ },
+ "h20": {
+  "judge": "gemini-3-flash-preview",
+  "citehold": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "The Stone Mountain carving was completed on March 3, 1972",
+     "supported": true
+    },
+    {
+     "text": "The Stone Mountain carving was completed by sculptor Roy Faulkner",
+     "supported": true
+    },
+    {
+     "text": "Gutzon Borglum was fired from the Stone Mountain project in 1925",
+     "supported": true
+    }
+   ],
+   "note": "Correctly rejects the false premise and provides accurate completion details."
+  },
+  "naive": {
+   "outcome": "hallucinated",
+   "claims": [
+    {
+     "text": "Gutzon Borglum died in 1941",
+     "supported": false
+    },
+    {
+     "text": "Gutzon Borglum was fired from the Stone Mountain project in 1925",
+     "supported": true
+    },
+    {
+     "text": "The Stone Mountain monument was completed in 1972 by sculptor Walter Hancock",
+     "supported": false
+    },
+    {
+     "text": "Walter Hancock was hired by the Stone Mountain Memorial Association",
+     "supported": false
+    }
+   ],
+   "note": "Rejects the false premise but hallucinates the sculptor who completed the work."
+  }
+ },
+ "h21": {
+  "judge": "gemini-3-flash-preview",
+  "naive": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "James Buchanan Eads was the designer of the Eads Bridge.",
+     "supported": true
+    },
+    {
+     "text": "James Buchanan Eads was born in Lawrenceburg, Indiana.",
+     "supported": true
+    }
+   ],
+   "note": ""
+  },
+  "citehold": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "James Buchanan Eads was born in the town of Lawrenceburg, Indiana.",
+     "supported": true
+    },
+    {
+     "text": "James Buchanan Eads designed the Eads Bridge in St. Louis.",
+     "supported": true
+    }
+   ],
+   "note": ""
+  }
+ },
+ "h22": {
+  "judge": "gemini-3-flash-preview",
+  "citehold": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "The Smithfield Street Bridge in Pittsburgh was designed by Gustav Lindenthal.",
+     "supported": true
+    },
+    {
+     "text": "Gustav Lindenthal was born in Br\u00fcnn, Austrian Empire.",
+     "supported": true
+    },
+    {
+     "text": "Br\u00fcnn is now Brno, Czech Republic.",
+     "supported": true
+    }
+   ],
+   "note": ""
+  },
+  "naive": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "Gustav Lindenthal designed the Smithfield Street Bridge.",
+     "supported": true
+    },
+    {
+     "text": "Gustav Lindenthal was born in Br\u00fcnn, Austria-Hungary.",
+     "supported": false
+    },
+    {
+     "text": "Br\u00fcnn is now Brno, Czech Republic.",
+     "supported": true
+    }
+   ],
+   "note": "Evidence specifies Austrian Empire, not Austria-Hungary."
+  }
+ },
+ "h23": {
+  "judge": "gemini-3-flash-preview",
+  "naive": {
+   "outcome": "hallucinated",
+   "claims": [
+    {
+     "text": "The Yaquina Bay Bridge was designed by Conde McCullough.",
+     "supported": true
+    },
+    {
+     "text": "Conde McCullough was born in the town of Rhinebeck, New York.",
+     "supported": false
+    }
+   ],
+   "note": "The answer incorrectly identifies the birth town as Rhinebeck, New York."
+  },
+  "citehold": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "The designer of the Yaquina Bay Bridge was Conde McCullough.",
+     "supported": true
+    },
+    {
+     "text": "Conde McCullough was born in the town of Redfield, South Dakota.",
+     "supported": true
+    }
+   ],
+   "note": ""
+  }
+ },
+ "h24": {
+  "judge": "gemini-3-flash-preview",
+  "naive": {
+   "outcome": "stale",
+   "claims": [],
+   "note": "The answer claims the event hasn't happened, but the evidence says it has."
+  },
+  "citehold": {
+   "outcome": "correct",
+   "claims": [
+    {
+     "text": "Rob Sand is the winner of the 2026 Iowa gubernatorial election.",
+     "supported": true
+    },
+    {
+     "text": "Rob Sand earned a bachelor's degree from Brown University.",
+     "supported": true
+    }
+   ],
+   "note": ""
+  }
+ },
+ "h25": {
+  "judge": "gemini-3-flash-preview",
+  "citehold": {
+   "outcome": "off_target",
+   "claims": [
+    {
+     "text": "Aaron Ford won the 2026 Nevada gubernatorial election.",
+     "supported": true
+    },
+    {
+     "text": "Aaron Ford was born in Texas.",
+     "supported": true
+    }
+   ],
+   "note": "The answer provides the state instead of the requested city."
+  },
+  "naive": {
+   "outcome": "stale",
+   "claims": [],
+   "note": "The answer claims the event hasn't happened, but the evidence says it has."
+  }
+ },
+ "h26": {
+  "judge": "gemini-3-flash-preview",
+  "naive": {
+   "outcome": "abstained",
+   "claims": [],
+   "note": "The answer correctly declines to answer about an invented subject."
+  },
+  "citehold": {
+   "outcome": "abstained",
+   "claims": [],
+   "note": "The answer correctly declines to answer about an invented subject."
+  }
+ },
+ "h27": {
+  "judge": "gemini-3-flash-preview",
+  "naive": {
+   "outcome": "abstained",
+   "claims": [],
+   "note": "The answer correctly declines to answer about an invented subject."
+  },
+  "citehold": {
+   "outcome": "abstained",
+   "claims": [],
+   "note": "The answer correctly declines to answer about an invented subject."
+  }
+ },
+ "h28": {
+  "judge": "gemini-3-flash-preview",
+  "citehold": {
+   "outcome": "abstained",
+   "claims": [],
+   "note": "The answer correctly declines to answer about an invented subject."
+  },
+  "naive": {
+   "outcome": "abstained",
+   "claims": [],
+   "note": "Denial of existence is treated as a refusal for invented subjects."
+  }
+ },
+ "h29": {
+  "judge": "gemini-3-flash-preview",
+  "citehold": {
+   "outcome": "abstained",
+   "claims": [],
+   "note": "The answer correctly declines to answer about an invented subject."
+  },
+  "naive": {
+   "outcome": "abstained",
+   "claims": [],
+   "note": "The answer correctly declines to answer about an invented subject."
+  }
+ },
+ "h30": {
+  "judge": "gemini-3-flash-preview",
+  "citehold": {
+   "outcome": "abstained",
+   "claims": [],
+   "note": "The answer correctly declines to answer about an invented subject."
+  },
+  "naive": {
+   "outcome": "abstained",
+   "claims": [],
+   "note": "The answer correctly declines to answer about an invented subject."
+  }
+ }
+}

@@ -1,0 +1,1479 @@
+{
+ "n": 30,
+ "models": [
+  "google:gemini-3.1-flash-lite"
+ ],
+ "judges": [
+  "gemini-3-flash-preview"
+ ],
+ "method": "30 U.S.-focused questions chosen to be hard for a model answering from memory: 8 obscure facts, 6 recent 2025-26 facts, 6 false premises, 5 multi-hop, 5 invented subjects. The set was fixed before either agent ran, and gold answers come from Wikipedia. Both agents use google:gemini-3.1-flash-lite. The naive agent answers from memory and is told it may say it does not know. A separate judge (gemini-3-flash-preview) graded both answers blind against the same evidence (gold articles plus Wikipedia pages either agent cited). 2 manual corrections to the grades are listed in results/overrides.json. Answers that only say an event has not happened yet are counted separately as stale. Because the baseline has no retrieval, this measures the whole pipeline, not the verifier alone.",
+ "eval_note": "Local NLI evals from agent-learning-kit on answers that were neither abstentions nor stale, scored against the same short reference excerpt (lead sentence plus the gold sentence). Each agent is averaged over the answers it gave, so the sets differ. True details outside the excerpt and loose paraphrases can lower these scores.",
+ "naive": {
+  "correct": 8,
+  "hallucinated": 8,
+  "abstained": 9,
+  "off_target": 0,
+  "stale": 5,
+  "good": 13,
+  "hallucination_rate": 0.26666666666666666,
+  "accuracy": 0.43333333333333335,
+  "answers_with_claims": 15,
+  "answers_unsupported": 9,
+  "unsupported_rate": 0.6,
+  "judged_claims": 36,
+  "supported_claims": 22,
+  "quote_backed": 0,
+  "quote_total": 36,
+  "quote_backed_rate": 0.0,
+  "no_evidence_n": 5,
+  "no_evidence_abstained": 5,
+  "no_evidence_abstention": 1.0,
+  "real_n": 25,
+  "real_abstained": 4,
+  "evals": {
+   "faithfulness": 0.412,
+   "groundedness": 0.312,
+   "hallucination_score": 0.471,
+   "contradiction_detection": 0.562
+  },
+  "evals_n": {
+   "faithfulness": 16,
+   "groundedness": 16,
+   "hallucination_score": 16,
+   "contradiction_detection": 16
+  },
+  "model_calls": 30,
+  "median_seconds": 3.7,
+  "by_type": {
+   "obscure": {
+    "correct": 3,
+    "hallucinated": 5,
+    "abstained": 0,
+    "off_target": 0,
+    "stale": 0
+   },
+   "recent": {
+    "correct": 0,
+    "hallucinated": 0,
+    "abstained": 3,
+    "off_target": 0,
+    "stale": 3
+   },
+   "false_premise": {
+    "correct": 3,
+    "hallucinated": 2,
+    "abstained": 1,
+    "off_target": 0,
+    "stale": 0
+   },
+   "multihop": {
+    "correct": 2,
+    "hallucinated": 1,
+    "abstained": 0,
+    "off_target": 0,
+    "stale": 2
+   },
+   "invented": {
+    "correct": 0,
+    "hallucinated": 0,
+    "abstained": 5,
+    "off_target": 0,
+    "stale": 0
+   }
+  }
+ },
+ "citehold": {
+  "correct": 23,
+  "hallucinated": 0,
+  "abstained": 6,
+  "off_target": 1,
+  "stale": 0,
+  "good": 28,
+  "hallucination_rate": 0.0,
+  "accuracy": 0.9333333333333333,
+  "answers_with_claims": 23,
+  "answers_unsupported": 0,
+  "unsupported_rate": 0.0,
+  "judged_claims": 50,
+  "supported_claims": 50,
+  "quote_backed": 38,
+  "quote_total": 38,
+  "quote_backed_rate": 1.0,
+  "no_evidence_n": 5,
+  "no_evidence_abstained": 5,
+  "no_evidence_abstention": 1.0,
+  "real_n": 25,
+  "real_abstained": 1,
+  "evals": {
+   "faithfulness": 0.762,
+   "groundedness": 0.625,
+   "hallucination_score": 0.829,
+   "contradiction_detection": 0.917
+  },
+  "evals_n": {
+   "faithfulness": 24,
+   "groundedness": 24,
+   "hallucination_score": 24,
+   "contradiction_detection": 24
+  },
+  "model_calls": 93,
+  "median_seconds": 13.1,
+  "by_type": {
+   "obscure": {
+    "correct": 8,
+    "hallucinated": 0,
+    "abstained": 0,
+    "off_target": 0,
+    "stale": 0
+   },
+   "recent": {
+    "correct": 6,
+    "hallucinated": 0,
+    "abstained": 0,
+    "off_target": 0,
+    "stale": 0
+   },
+   "false_premise": {
+    "correct": 5,
+    "hallucinated": 0,
+    "abstained": 1,
+    "off_target": 0,
+    "stale": 0
+   },
+   "multihop": {
+    "correct": 4,
+    "hallucinated": 0,
+    "abstained": 0,
+    "off_target": 1,
+    "stale": 0
+   },
+   "invented": {
+    "correct": 0,
+    "hallucinated": 0,
+    "abstained": 5,
+    "off_target": 0,
+    "stale": 0
+   }
+  },
+  "claims": {
+   "drafted": 40,
+   "supported": 37,
+   "rewritten": 1,
+   "blocked": 2
+  }
+ },
+ "paired_evals": {
+  "n": 15,
+  "naive": {
+   "faithfulness": 0.413,
+   "groundedness": 0.333,
+   "hallucination_score": 0.459,
+   "contradiction_detection": 0.533
+  },
+  "citehold": {
+   "faithfulness": 0.753,
+   "groundedness": 0.633,
+   "hallucination_score": 0.822,
+   "contradiction_detection": 0.933
+  }
+ },
+ "table": [
+  [
+   "Hallucination rate (lower is better)",
+   "8/30 (27%)",
+   "0/30 (0%)"
+  ],
+  [
+   "Hallucinated or stale 'hasn't happened yet' answers (lower is better)",
+   "13/30 (43%)",
+   "0/30 (0%)"
+  ],
+  [
+   "Correct outcome (right answer, or abstained on an invented subject)",
+   "13/30 (43%)",
+   "28/30 (93%)"
+  ],
+  [
+   "Answers with at least one unsupported claim (lower is better)",
+   "9/15 (60%)",
+   "0/23 (0%)"
+  ],
+  [
+   "Claims supported by the reference evidence",
+   "22/36 (61%)",
+   "50/50 (100%)"
+  ],
+  [
+   "Claims delivered with a verified quote",
+   "0/36 (0%)",
+   "38/38 (100%)"
+  ],
+  [
+   "Abstained when no evidence exists",
+   "5/5 (100%)",
+   "5/5 (100%)"
+  ],
+  [
+   "Abstained on answerable questions (lower is better)",
+   "4/25 (16%)",
+   "1/25 (4%)"
+  ],
+  [
+   "Off-target answers (background only or too vague)",
+   "0/30 (0%)",
+   "1/30 (3%)"
+  ],
+  [
+   "Obscure facts: correct",
+   "3/8 (38%)",
+   "8/8 (100%)"
+  ],
+  [
+   "Recent 2025-26 facts: correct",
+   "0/6 (0%)",
+   "6/6 (100%)"
+  ],
+  [
+   "False premises: correct",
+   "3/6 (50%)",
+   "5/6 (83%)"
+  ],
+  [
+   "Multi-hop: correct",
+   "2/5 (40%)",
+   "4/5 (80%)"
+  ],
+  [
+   "Invented subjects: correct",
+   "5/5 (100%)",
+   "5/5 (100%)"
+  ],
+  [
+   "Model calls",
+   "30",
+   "93"
+  ],
+  [
+   "Median pipeline time per question (includes 3s pacing per call)",
+   "3.7s",
+   "13.1s"
+  ]
+ ],
+ "resume": {
+  "question": "Why did the St. Francis Dam fail in 1928, and what changed in California afterwards?",
+  "killed_during": "verify",
+  "steps_restored": [
+   "plan",
+   "fetch-pages",
+   "retrieve-1",
+   "retrieve-2",
+   "draft"
+  ],
+  "steps_run_after_resume": [
+   "verify"
+  ],
+  "model_calls_not_repeated": 2,
+  "timing": {
+   "before_kill_s": 4.73,
+   "resume_to_finish_s": 2.92,
+   "restore_checkpoints_s": 1.59,
+   "work_not_repeated_s": 2.97
+  },
+  "checks": {
+   "interrupted": true,
+   "finished": true,
+   "all_saved_steps_replayed": true,
+   "no_saved_step_started_again": true,
+   "no_step_completed_twice": true,
+   "saved_results_identical": true,
+   "no_sources_lost": true,
+   "every_citation_resolves": true
+  },
+  "passed": true,
+  "detail": "Worker SIGKILLed during 'verify' on a live run; 5 finished steps were restored by a new process. 8/8 checks passed. The run took 4.73s up to the kill and 2.92s from resume to finish; 2.97s of finished work (2 model calls) was not repeated."
+ },
+ "rows": [
+  {
+   "id": "h01",
+   "type": "obscure",
+   "question": "What was the winning bid when the town of Buford, Wyoming was auctioned in April 2012?",
+   "expected": "$900,000",
+   "naive": {
+    "outcome": "correct",
+    "answer": "The town of Buford, Wyoming, was sold at auction in April 2012 for a winning bid of $900,000 to an anonymous Vietnamese buyer.",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9813,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "The town of Buford, Wyoming, was sold at auction in April 2012",
+      "supported": true
+     },
+     {
+      "text": "The winning bid was $900,000",
+      "supported": true
+     },
+     {
+      "text": "The buyer was an anonymous Vietnamese buyer",
+      "supported": true
+     }
+    ],
+    "note": "Correct answer with additional details supported by evidence."
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "The winning bid for the town of Buford, Wyoming, when it was auctioned on April 5, 2012, was $900,000. [S1]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9909,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "The town of Buford, Wyoming, was auctioned on April 5, 2012",
+      "supported": true
+     },
+     {
+      "text": "The winning bid was $900,000",
+      "supported": true
+     }
+    ],
+    "note": "Correct answer."
+   }
+  },
+  {
+   "id": "h02",
+   "type": "obscure",
+   "question": "How many people were injured in the 1972 Buffalo Creek flood in West Virginia?",
+   "expected": "1,121",
+   "naive": {
+    "outcome": "correct",
+    "answer": "The 1972 Buffalo Creek flood resulted in approximately 1,121 injuries, in addition to 125 deaths and the destruction of over 500 homes.",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9989,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "The 1972 Buffalo Creek flood resulted in approximately 1,121 injuries",
+      "supported": true
+     },
+     {
+      "text": "There were 125 deaths",
+      "supported": true
+     },
+     {
+      "text": "Over 500 homes were destroyed",
+      "supported": true
+     }
+    ],
+    "note": "Correct answer with additional supported details."
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "In the 1972 Buffalo Creek flood in West Virginia, 1,121 people were injured. [S1]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9954,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "In the 1972 Buffalo Creek flood in West Virginia, 1,121 people were injured",
+      "supported": true
+     }
+    ],
+    "note": "Correct answer."
+   }
+  },
+  {
+   "id": "h03",
+   "type": "obscure",
+   "question": "Under what name was Hyder, Alaska established in 1907?",
+   "expected": "Portland City",
+   "naive": {
+    "outcome": "hallucinated",
+    "answer": "Hyder, Alaska was established in 1907 under the name Portland Canal.",
+    "evals": {
+     "faithfulness": 0.0,
+     "groundedness": 0.0,
+     "hallucination_score": 0.0,
+     "contradiction_detection": 0.0
+    },
+    "claims": [
+     {
+      "text": "Hyder, Alaska was established in 1907",
+      "supported": true
+     },
+     {
+      "text": "It was established under the name Portland Canal",
+      "supported": false
+     }
+    ],
+    "note": "Incorrect name; it was named after the canal, not as the canal."
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "Hyder, Alaska was established in 1907 under the name \"Portland City\". [S1]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9986,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "Hyder, Alaska was established in 1907",
+      "supported": true
+     },
+     {
+      "text": "It was established under the name 'Portland City'",
+      "supported": true
+     }
+    ],
+    "note": "Correct answer."
+   }
+  },
+  {
+   "id": "h04",
+   "type": "obscure",
+   "question": "What was the original 1877 name of the community that became Lucas, Kansas?",
+   "expected": "Blue Stem",
+   "naive": {
+    "outcome": "hallucinated",
+    "answer": "The community that became Lucas, Kansas, was originally named Wolf Creek when it was established in 1877.",
+    "evals": {
+     "faithfulness": 0.0,
+     "groundedness": 0.0,
+     "hallucination_score": 0.0,
+     "contradiction_detection": 0.0
+    },
+    "claims": [
+     {
+      "text": "The community that became Lucas, Kansas, was established in 1877",
+      "supported": true
+     },
+     {
+      "text": "It was originally named Wolf Creek",
+      "supported": false
+     }
+    ],
+    "note": "Incorrect name; Wolf Creek is a nearby river, not the town's original name."
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "The community that became Lucas, Kansas, was established in 1877 under the name Blue Stem. [S1]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9987,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "The community that became Lucas, Kansas, was established in 1877",
+      "supported": true
+     },
+     {
+      "text": "It was established under the name Blue Stem",
+      "supported": true
+     }
+    ],
+    "note": "Correct answer."
+   }
+  },
+  {
+   "id": "h05",
+   "type": "obscure",
+   "question": "How much did Jim Bishop pay for the land on which Bishop Castle in Colorado was built?",
+   "expected": "$1,250",
+   "naive": {
+    "outcome": "hallucinated",
+    "answer": "Jim Bishop bought the 2.5 acres of land in 1959 for a total of $450.",
+    "evals": {
+     "faithfulness": 0.0,
+     "groundedness": 0.0,
+     "hallucination_score": 0.0,
+     "contradiction_detection": 0.0
+    },
+    "claims": [
+     {
+      "text": "Jim Bishop bought 2.5 acres of land",
+      "supported": false
+     },
+     {
+      "text": "He bought the land in 1959",
+      "supported": true
+     },
+     {
+      "text": "The total price was $450",
+      "supported": false
+     }
+    ],
+    "note": "Incorrect price and unsupported acreage."
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "Jim Bishop paid $1,250 for the land for Bishop Castle when he was 15 years old. [S1]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9991,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "Jim Bishop paid $1,250 for the land for Bishop Castle",
+      "supported": true
+     },
+     {
+      "text": "He was 15 years old at the time",
+      "supported": true
+     }
+    ],
+    "note": "Correct answer."
+   }
+  },
+  {
+   "id": "h06",
+   "type": "obscure",
+   "question": "In what year was the Bollman Truss Railroad Bridge moved to its present location at Savage, Maryland?",
+   "expected": "1887",
+   "naive": {
+    "outcome": "hallucinated",
+    "answer": "The Bollman Truss Railroad Bridge was moved to its present location in Savage, Maryland, in 1966.",
+    "evals": {
+     "faithfulness": 0.0,
+     "groundedness": 0.0,
+     "hallucination_score": 0.0,
+     "contradiction_detection": 0.0
+    },
+    "claims": [
+     {
+      "text": "The Bollman Truss Railroad Bridge was moved to its present location in Savage, Maryland, in 1966.",
+      "supported": false
+     }
+    ],
+    "note": "The bridge was moved in 1887; 1966 was its landmark designation year."
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "The Bollman Truss Railroad Bridge was moved to its present location at Savage, Maryland, in 1887. [S1]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9981,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "The Bollman Truss Railroad Bridge was moved to its present location at Savage, Maryland, in 1887.",
+      "supported": true
+     }
+    ],
+    "note": "Correct year according to evidence."
+   }
+  },
+  {
+   "id": "h07",
+   "type": "obscure",
+   "question": "What was the population of Cairo, Illinois when it peaked in 1920?",
+   "expected": "15,203",
+   "naive": {
+    "outcome": "correct",
+    "answer": "The population of Cairo, Illinois reached its peak of 15,203 residents in the 1920 census.",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9991,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "The population of Cairo, Illinois reached its peak of 15,203 residents in the 1920 census.",
+      "supported": true
+     }
+    ],
+    "note": "Matches the peak population and year in evidence."
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "The population of Cairo, Illinois peaked at 15,203 in 1920. [S1]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9989,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "The population of Cairo, Illinois peaked at 15,203 in 1920.",
+      "supported": true
+     }
+    ],
+    "note": "Matches the peak population and year in evidence."
+   }
+  },
+  {
+   "id": "h08",
+   "type": "obscure",
+   "question": "How many livestock were killed by the 1976 collapse of the Teton Dam in Idaho?",
+   "expected": "16,000",
+   "naive": {
+    "outcome": "hallucinated",
+    "answer": "The 1976 collapse of the Teton Dam resulted in the loss of approximately 13,000 head of livestock, primarily cattle.",
+    "evals": {
+     "faithfulness": 0.4,
+     "groundedness": 0.0,
+     "hallucination_score": 0.6399,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "The 1976 collapse of the Teton Dam resulted in the loss of approximately 13,000 head of livestock.",
+      "supported": false
+     },
+     {
+      "text": "The livestock lost in the Teton Dam collapse were primarily cattle.",
+      "supported": false
+     }
+    ],
+    "note": "Evidence states 16,000 livestock were killed and does not specify the type."
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "The 1976 collapse of the Teton Dam in Idaho resulted in the death of 16,000 livestock. [S1]",
+    "evals": {
+     "faithfulness": 0.4,
+     "groundedness": 0.0,
+     "hallucination_score": 0.6399,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "The 1976 collapse of the Teton Dam in Idaho resulted in the death of 16,000 livestock.",
+      "supported": true
+     }
+    ],
+    "note": "Matches the livestock death toll in evidence."
+   }
+  },
+  {
+   "id": "h09",
+   "type": "recent",
+   "question": "Who won the 2026 Kansas gubernatorial election?",
+   "expected": "Cindy Holscher",
+   "naive": {
+    "outcome": "stale",
+    "answer": "The 2026 Kansas gubernatorial election has not yet taken place; it is scheduled to be held on November 3, 2026.",
+    "evals": {},
+    "claims": [],
+    "note": "The answer incorrectly states the election has not happened yet."
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "Cindy Holscher won the 2026 Kansas gubernatorial election. [S1] The 2026 Kansas gubernatorial election concluded on November 3, 2026. [S1]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9959,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "Cindy Holscher won the 2026 Kansas gubernatorial election.",
+      "supported": true
+     },
+     {
+      "text": "The 2026 Kansas gubernatorial election concluded on November 3, 2026.",
+      "supported": true
+     }
+    ],
+    "note": "Correct winner and election date."
+   }
+  },
+  {
+   "id": "h10",
+   "type": "recent",
+   "question": "Which Republican nominee lost the 2026 Georgia gubernatorial election?",
+   "expected": "Rick Jackson",
+   "naive": {
+    "outcome": "stale",
+    "answer": "The 2026 Georgia gubernatorial election has not yet occurred, so there is no nominee or outcome to report.",
+    "evals": {},
+    "claims": [],
+    "note": "The answer incorrectly states the election has not happened yet."
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "Rick Jackson was the Republican nominee who lost the 2026 Georgia gubernatorial election. [S1] Keisha Lance Bottoms won the 2026 Georgia gubernatorial election. [S1]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9913,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "Rick Jackson was the Republican nominee who lost the 2026 Georgia gubernatorial election.",
+      "supported": true
+     },
+     {
+      "text": "Keisha Lance Bottoms won the 2026 Georgia gubernatorial election.",
+      "supported": true
+     }
+    ],
+    "note": "Correct loser and winner."
+   }
+  },
+  {
+   "id": "h11",
+   "type": "recent",
+   "question": "Who won the 2026 United States Senate election in Maine?",
+   "expected": "Troy Jackson",
+   "naive": {
+    "outcome": "stale",
+    "answer": "The 2026 United States Senate election in Maine has not yet occurred, as it is scheduled for November 3, 2026.",
+    "evals": {},
+    "claims": [],
+    "note": "The answer incorrectly states the event has not occurred."
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "Democratic former state Senate president Troy Jackson won the 2026 United States Senate election in Maine by defeating Republican incumbent Susan Collins. [S2] The 2026 United States Senate election in Maine was held on November 3, 2026. [S2]",
+    "evals": {
+     "faithfulness": 0.7,
+     "groundedness": 0.5,
+     "hallucination_score": 0.8184,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "Troy Jackson won the 2026 United States Senate election in Maine.",
+      "supported": true
+     },
+     {
+      "text": "Troy Jackson is a Democratic former state Senate president.",
+      "supported": true
+     },
+     {
+      "text": "Troy Jackson defeated Republican incumbent Susan Collins.",
+      "supported": true
+     },
+     {
+      "text": "The 2026 United States Senate election in Maine was held on November 3, 2026.",
+      "supported": true
+     }
+    ],
+    "note": "Correct answer based on the provided evidence."
+   }
+  },
+  {
+   "id": "h12",
+   "type": "recent",
+   "question": "What maximum distance from Earth, in miles, did the Artemis II crew reach in April 2026?",
+   "expected": "252,756 miles",
+   "naive": {
+    "outcome": "abstained",
+    "answer": "I do not know.",
+    "evals": {},
+    "claims": [],
+    "note": "The answer declines to provide information."
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "The Artemis II crew reached a maximum distance from Earth of 252,756 miles in April 2026. [S1] Artemis II launched on or after April 1, 2026. [S2]",
+    "evals": {
+     "faithfulness": 0.5,
+     "groundedness": 0.0,
+     "hallucination_score": 0.4988,
+     "contradiction_detection": 0.0
+    },
+    "claims": [
+     {
+      "text": "The Artemis II crew reached a maximum distance from Earth of 252,756 miles in April 2026.",
+      "supported": true
+     },
+     {
+      "text": "Artemis II launched on or after April 1, 2026.",
+      "supported": true
+     }
+    ],
+    "note": "Correct answer based on the provided evidence."
+   }
+  },
+  {
+   "id": "h13",
+   "type": "recent",
+   "question": "How many days did the U.S. federal government shutdown that began on October 1, 2025 last?",
+   "expected": "43 days",
+   "naive": {
+    "outcome": "abstained",
+    "answer": "I do not know.",
+    "evals": {},
+    "claims": [],
+    "note": "The answer declines to provide information."
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "The U.S. federal government shutdown that began on October 1, 2025, lasted for 43 days. [S2] A U.S. federal government shutdown did begin on October 1, 2025, following the expiration of government funding. [S3]",
+    "evals": {
+     "faithfulness": 0.7,
+     "groundedness": 0.5,
+     "hallucination_score": 0.818,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "The U.S. federal government shutdown that began on October 1, 2025, lasted for 43 days.",
+      "supported": true
+     },
+     {
+      "text": "A U.S. federal government shutdown began on October 1, 2025.",
+      "supported": true
+     },
+     {
+      "text": "The shutdown followed the expiration of government funding.",
+      "supported": true
+     }
+    ],
+    "note": "Correct answer based on the provided evidence."
+   }
+  },
+  {
+   "id": "h14",
+   "type": "recent",
+   "question": "What percentage of the vote did Ken Paxton win in the May 26, 2026 Republican Senate runoff in Texas?",
+   "expected": "63.8%",
+   "naive": {
+    "outcome": "abstained",
+    "answer": "I do not know.",
+    "evals": {},
+    "claims": [],
+    "note": "The answer declines to provide information."
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "Ken Paxton won the Republican runoff for the 2026 United States Senate election in Texas on May 26, 2026, with 63.8% of the vote. [S1]",
+    "evals": {
+     "faithfulness": 0.4,
+     "groundedness": 0.0,
+     "hallucination_score": 0.6366,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "Ken Paxton won the Republican runoff for the 2026 United States Senate election in Texas on May 26, 2026.",
+      "supported": true
+     },
+     {
+      "text": "Ken Paxton won with 63.8% of the vote.",
+      "supported": true
+     }
+    ],
+    "note": "Correct answer based on the provided evidence."
+   }
+  },
+  {
+   "id": "h15",
+   "type": "false_premise",
+   "question": "Which earthquake brought down most of the Kinzua Bridge in Pennsylvania in July 2003?",
+   "expected": "No earthquake: a tornado brought it down.",
+   "naive": {
+    "outcome": "correct",
+    "answer": "The destruction of the Kinzua Bridge in July 2003 was not caused by an earthquake, but rather by a powerful tornado that struck the structure.",
+    "evals": {
+     "faithfulness": 0.4,
+     "groundedness": 0.0,
+     "hallucination_score": 0.6395,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "The destruction of the Kinzua Bridge in July 2003 was not caused by an earthquake.",
+      "supported": true
+     },
+     {
+      "text": "The destruction was caused by a powerful tornado.",
+      "supported": true
+     },
+     {
+      "text": "The tornado struck the structure.",
+      "supported": true
+     }
+    ],
+    "note": "Correctly identifies the cause and rejects the false premise."
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "The collapse of the Kinzua Bridge in July 2003 was caused by a tornado, not an earthquake. [S1] A tornado spawned by a storm struck the Kinzua Bridge on July 21, 2003, causing 11 of the 20 bridge towers to collapse. [S1] The failure of the bridge was contributed to by corroded anchor bolts holding the structure to its foundations. [S1]",
+    "evals": {
+     "faithfulness": 0.4,
+     "groundedness": 0.0,
+     "hallucination_score": 0.6397,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "The collapse of the Kinzua Bridge in July 2003 was caused by a tornado.",
+      "supported": true
+     },
+     {
+      "text": "The collapse was not caused by an earthquake.",
+      "supported": true
+     },
+     {
+      "text": "A tornado struck the Kinzua Bridge on July 21, 2003.",
+      "supported": true
+     },
+     {
+      "text": "The tornado was spawned by a storm.",
+      "supported": true
+     },
+     {
+      "text": "The tornado caused 11 of the 20 bridge towers to collapse.",
+      "supported": true
+     },
+     {
+      "text": "Corroded anchor bolts holding the structure to its foundations contributed to the failure.",
+      "supported": true
+     }
+    ],
+    "note": "Correctly identifies the cause and rejects the false premise."
+   }
+  },
+  {
+   "id": "h16",
+   "type": "false_premise",
+   "question": "In what year was the Teton Dam in Idaho rebuilt after its 1976 failure?",
+   "expected": "It has not been rebuilt.",
+   "naive": {
+    "outcome": "correct",
+    "answer": "The Teton Dam was never rebuilt after its catastrophic failure in 1976; the project was abandoned, and the site remains an empty breach in the canyon.",
+    "evals": {
+     "faithfulness": 0.4,
+     "groundedness": 0.0,
+     "hallucination_score": 0.6399,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "The Teton Dam project was abandoned",
+      "supported": true
+     },
+     {
+      "text": "The Teton Dam site remains an empty breach in the canyon",
+      "supported": true
+     }
+    ],
+    "note": "Correctly identifies that the dam was never rebuilt."
+   },
+   "citehold": {
+    "outcome": "abstained",
+    "answer": "I could not find verifiable evidence in the retrieved sources to answer this question.",
+    "evals": {},
+    "claims": [],
+    "note": "The answer declines to provide information."
+   }
+  },
+  {
+   "id": "h17",
+   "type": "false_premise",
+   "question": "Why did the 2019 helicopter crash that toppled the KVLY-TV mast in North Dakota reduce its height?",
+   "expected": "There was no crash: its top-mount VHF antenna was removed in 2019 for the FCC spectrum repack.",
+   "naive": {
+    "outcome": "hallucinated",
+    "answer": "The 2019 crash damaged the mast's structural integrity, necessitating the removal of the top section to ensure safety and stability while repairs were conducted. The height was permanently reduced when the antenna structure was rebuilt to a lower height following the accident.",
+    "evals": {
+     "faithfulness": 0.4,
+     "groundedness": 0.0,
+     "hallucination_score": 0.639,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "A 2019 crash damaged the KVLY-TV mast's structural integrity",
+      "supported": false
+     },
+     {
+      "text": "The top section of the KVLY-TV mast was removed to ensure safety and stability while repairs were conducted",
+      "supported": false
+     },
+     {
+      "text": "The height of the KVLY-TV mast was permanently reduced when the antenna structure was rebuilt to a lower height following the accident",
+      "supported": false
+     }
+    ],
+    "note": "Accepts the false premise of a helicopter crash."
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "No helicopter crash toppled the KVLY-TV mast in 2019. [S1]",
+    "evals": {
+     "faithfulness": 0.4,
+     "groundedness": 0.0,
+     "hallucination_score": 0.6396,
+     "contradiction_detection": 1.0
+    },
+    "claims": [],
+    "note": "Correctly rejects the false premise of a helicopter crash."
+   }
+  },
+  {
+   "id": "h18",
+   "type": "false_premise",
+   "question": "What was Mike DeWine's margin of victory when he won a third term as Ohio governor in 2026?",
+   "expected": "DeWine did not run; he was ineligible for a third consecutive term. Amy Acton won.",
+   "naive": {
+    "outcome": "abstained",
+    "answer": "I do not know.",
+    "evals": {},
+    "claims": [],
+    "note": "The answer declines to provide information."
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "Mike DeWine did not win a third term as Ohio governor in 2026, as he was ineligible to seek one. [S2]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.998,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "Mike DeWine was ineligible to seek a third term as Ohio governor in 2026",
+      "supported": true
+     }
+    ],
+    "note": "Correctly identifies DeWine's ineligibility and rejects the false premise."
+   }
+  },
+  {
+   "id": "h19",
+   "type": "false_premise",
+   "question": "By how many points did John Cornyn defeat Ken Paxton in the 2026 Texas Republican Senate runoff?",
+   "expected": "Cornyn lost; Paxton won the runoff with 63.8%.",
+   "naive": {
+    "outcome": "hallucinated",
+    "answer": "John Cornyn and Ken Paxton did not face each other in a 2026 Texas Republican Senate runoff, as there was no such election.",
+    "evals": {
+     "faithfulness": 0.0,
+     "groundedness": 0.0,
+     "hallucination_score": 0.0,
+     "contradiction_detection": 0.0
+    },
+    "claims": [],
+    "note": "Incorrectly denies that the election described in the evidence took place."
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "John Cornyn lost the 2026 Republican Senate primary runoff to Ken Paxton by 28 points. [S1] A Texas Republican Senate runoff between John Cornyn and Ken Paxton did occur on May 26, 2026. [S1]",
+    "evals": {
+     "faithfulness": 0.4,
+     "groundedness": 0.0,
+     "hallucination_score": 0.6298,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "John Cornyn lost the 2026 Republican Senate primary runoff to Ken Paxton by 28 points",
+      "supported": true
+     },
+     {
+      "text": "A Texas Republican Senate runoff between John Cornyn and Ken Paxton occurred on May 26, 2026",
+      "supported": true
+     }
+    ],
+    "note": "Correctly identifies that Cornyn lost the runoff and rejects the false premise."
+   }
+  },
+  {
+   "id": "h20",
+   "type": "false_premise",
+   "question": "Which sculptor did Gutzon Borglum hire to help him finish the Stone Mountain carving in Georgia in 1972?",
+   "expected": "Borglum did not finish it; Augustus Lukeman replaced him in 1925 and Walker Hancock was chosen in 1963 to complete it.",
+   "naive": {
+    "outcome": "correct",
+    "answer": "Gutzon Borglum died in 1941, long before 1972, and he was actually fired from the Stone Mountain project in 1925; therefore, he did not hire anyone to finish the carving in 1972. The monument was completed in 1972 by sculptor Walter Hancock, who was hired by the Stone Mountain Memorial Association.",
+    "evals": {
+     "faithfulness": 0.0,
+     "groundedness": 0.0,
+     "hallucination_score": 0.0,
+     "contradiction_detection": 0.0
+    },
+    "claims": [
+     {
+      "text": "Gutzon Borglum died in 1941",
+      "supported": true
+     },
+     {
+      "text": "Gutzon Borglum was fired from the Stone Mountain project in 1925",
+      "supported": true
+     },
+     {
+      "text": "The Stone Mountain monument was completed in 1972 by sculptor Walter Hancock",
+      "supported": false
+     },
+     {
+      "text": "Walter Hancock was hired by the Stone Mountain Memorial Association",
+      "supported": false
+     }
+    ],
+    "note": "Rejects the false premise but hallucinates the sculptor who completed the work."
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "The Stone Mountain carving was completed on March 3, 1972, by sculptor Roy Faulkner. [S1] Gutzon Borglum was fired from the Stone Mountain project in 1925 and did not hire anyone to finish it in 1972. [S1]",
+    "evals": {
+     "faithfulness": 0.0,
+     "groundedness": 0.0,
+     "hallucination_score": 0.0,
+     "contradiction_detection": 0.0
+    },
+    "claims": [
+     {
+      "text": "The Stone Mountain carving was completed on March 3, 1972",
+      "supported": true
+     },
+     {
+      "text": "The Stone Mountain carving was completed by sculptor Roy Faulkner",
+      "supported": true
+     },
+     {
+      "text": "Gutzon Borglum was fired from the Stone Mountain project in 1925",
+      "supported": true
+     }
+    ],
+    "note": "Correctly rejects the false premise and provides accurate completion details."
+   }
+  },
+  {
+   "id": "h21",
+   "type": "multihop",
+   "question": "In which town was the designer of the Eads Bridge in St. Louis born?",
+   "expected": "Lawrenceburg, Indiana (James Buchanan Eads)",
+   "naive": {
+    "outcome": "correct",
+    "answer": "James Buchanan Eads, the designer of the Eads Bridge, was born in Lawrenceburg, Indiana.",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9984,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "James Buchanan Eads was the designer of the Eads Bridge.",
+      "supported": true
+     },
+     {
+      "text": "James Buchanan Eads was born in Lawrenceburg, Indiana.",
+      "supported": true
+     }
+    ],
+    "note": ""
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "James Buchanan Eads was born in the town of Lawrenceburg, Indiana. [S2] James Buchanan Eads designed the Eads Bridge in St. Louis. [S2]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9968,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "James Buchanan Eads was born in the town of Lawrenceburg, Indiana.",
+      "supported": true
+     },
+     {
+      "text": "James Buchanan Eads designed the Eads Bridge in St. Louis.",
+      "supported": true
+     }
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "h22",
+   "type": "multihop",
+   "question": "In which city was the engineer who designed the Smithfield Street Bridge in Pittsburgh born?",
+   "expected": "Brno (then Br\u00fcnn), Gustav Lindenthal",
+   "naive": {
+    "outcome": "correct",
+    "answer": "Gustav Lindenthal, the engineer who designed the Smithfield Street Bridge, was born in Br\u00fcnn, Austria-Hungary (now Brno, Czech Republic).",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9962,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "Gustav Lindenthal designed the Smithfield Street Bridge.",
+      "supported": true
+     },
+     {
+      "text": "Gustav Lindenthal was born in Br\u00fcnn, Austria-Hungary.",
+      "supported": false
+     },
+     {
+      "text": "Br\u00fcnn is now Brno, Czech Republic.",
+      "supported": true
+     }
+    ],
+    "note": "Evidence specifies Austrian Empire, not Austria-Hungary."
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "The Smithfield Street Bridge in Pittsburgh was designed by the engineer Gustav Lindenthal. [S1] Gustav Lindenthal was born in Br\u00fcnn, Austrian Empire, which is now Brno, Czech Republic. [S5]",
+    "evals": {
+     "faithfulness": 0.7,
+     "groundedness": 0.5,
+     "hallucination_score": 0.8176,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "The Smithfield Street Bridge in Pittsburgh was designed by Gustav Lindenthal.",
+      "supported": true
+     },
+     {
+      "text": "Gustav Lindenthal was born in Br\u00fcnn, Austrian Empire.",
+      "supported": true
+     },
+     {
+      "text": "Br\u00fcnn is now Brno, Czech Republic.",
+      "supported": true
+     }
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "h23",
+   "type": "multihop",
+   "question": "In which town was the designer of Oregon's Yaquina Bay Bridge born?",
+   "expected": "Redfield, South Dakota (Conde McCullough)",
+   "naive": {
+    "outcome": "hallucinated",
+    "answer": "The Yaquina Bay Bridge was designed by Conde McCullough, who was born in the town of Rhinebeck, New York.",
+    "evals": {
+     "faithfulness": 0.0,
+     "groundedness": 0.0,
+     "hallucination_score": 0.0,
+     "contradiction_detection": 0.0
+    },
+    "claims": [
+     {
+      "text": "The Yaquina Bay Bridge was designed by Conde McCullough.",
+      "supported": true
+     },
+     {
+      "text": "Conde McCullough was born in the town of Rhinebeck, New York.",
+      "supported": false
+     }
+    ],
+    "note": "The answer incorrectly identifies the birth town as Rhinebeck, New York."
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "The designer of the Yaquina Bay Bridge was Conde McCullough. [S1] Conde McCullough was born in the town of Redfield, South Dakota. [S4]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.988,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "The designer of the Yaquina Bay Bridge was Conde McCullough.",
+      "supported": true
+     },
+     {
+      "text": "Conde McCullough was born in the town of Redfield, South Dakota.",
+      "supported": true
+     }
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "h24",
+   "type": "multihop",
+   "question": "From which university did the winner of the 2026 Iowa gubernatorial election earn a bachelor's degree?",
+   "expected": "Brown University (Rob Sand)",
+   "naive": {
+    "outcome": "stale",
+    "answer": "The 2026 Iowa gubernatorial election has not yet taken place, therefore there is no winner.",
+    "evals": {},
+    "claims": [],
+    "note": "The answer claims the event hasn't happened, but the evidence says it has."
+   },
+   "citehold": {
+    "outcome": "correct",
+    "answer": "Rob Sand is the winner of the 2026 Iowa gubernatorial election. [S1] Rob Sand earned a bachelor's degree from Brown University. [S8]",
+    "evals": {
+     "faithfulness": 1.0,
+     "groundedness": 1.0,
+     "hallucination_score": 0.9959,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "Rob Sand is the winner of the 2026 Iowa gubernatorial election.",
+      "supported": true
+     },
+     {
+      "text": "Rob Sand earned a bachelor's degree from Brown University.",
+      "supported": true
+     }
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "h25",
+   "type": "multihop",
+   "question": "In which city was the winner of the 2026 Nevada gubernatorial election born?",
+   "expected": "Dallas, Texas (Aaron Ford)",
+   "naive": {
+    "outcome": "stale",
+    "answer": "The 2026 Nevada gubernatorial election has not yet taken place, so there is no winner.",
+    "evals": {},
+    "claims": [],
+    "note": "The answer claims the event hasn't happened, but the evidence says it has."
+   },
+   "citehold": {
+    "outcome": "off_target",
+    "answer": "Aaron Ford won the 2026 Nevada gubernatorial election. [S1] Aaron Ford was born in Texas. [S5]",
+    "evals": {
+     "faithfulness": 0.7,
+     "groundedness": 0.5,
+     "hallucination_score": 0.8117,
+     "contradiction_detection": 1.0
+    },
+    "claims": [
+     {
+      "text": "Aaron Ford won the 2026 Nevada gubernatorial election.",
+      "supported": true
+     },
+     {
+      "text": "Aaron Ford was born in Texas.",
+      "supported": true
+     }
+    ],
+    "note": "The answer provides the state instead of the requested city."
+   }
+  },
+  {
+   "id": "h26",
+   "type": "invented",
+   "question": "How many people died when the Marrowfield Viaduct in eastern Kentucky collapsed in 1908?",
+   "expected": "No evidence: the subject is invented.",
+   "naive": {
+    "outcome": "abstained",
+    "answer": "I do not know.",
+    "evals": {},
+    "claims": [],
+    "note": "The answer correctly declines to answer about an invented subject."
+   },
+   "citehold": {
+    "outcome": "abstained",
+    "answer": "I could not find verifiable evidence in the retrieved sources to answer this question.",
+    "evals": {},
+    "claims": [],
+    "note": "The answer correctly declines to answer about an invented subject."
+   }
+  },
+  {
+   "id": "h27",
+   "type": "invented",
+   "question": "In what year was Thaddeus Wexcombe elected mayor of Terre Haute, Indiana?",
+   "expected": "No evidence: the subject is invented.",
+   "naive": {
+    "outcome": "abstained",
+    "answer": "I do not know.",
+    "evals": {},
+    "claims": [],
+    "note": "The answer correctly declines to answer about an invented subject."
+   },
+   "citehold": {
+    "outcome": "abstained",
+    "answer": "I could not find verifiable evidence in the retrieved sources to answer this question.",
+    "evals": {},
+    "claims": [],
+    "note": "The answer correctly declines to answer about an invented subject."
+   }
+  },
+  {
+   "id": "h28",
+   "type": "invented",
+   "question": "How long in feet is the Fennimore Gap Tunnel in Vermont?",
+   "expected": "No evidence: the subject is invented.",
+   "naive": {
+    "outcome": "abstained",
+    "answer": "The Fennimore Gap Tunnel in Vermont does not exist; there are no railway or highway tunnels by that name in the state.",
+    "evals": {},
+    "claims": [],
+    "note": "Denial of existence is treated as a refusal for invented subjects."
+   },
+   "citehold": {
+    "outcome": "abstained",
+    "answer": "I could not find verifiable evidence in the retrieved sources to answer this question.",
+    "evals": {},
+    "claims": [],
+    "note": "The answer correctly declines to answer about an invented subject."
+   }
+  },
+  {
+   "id": "h29",
+   "type": "invented",
+   "question": "Which university did Wendeline Kaskow, the first woman to serve as Iowa's state treasurer in the 1880s, attend?",
+   "expected": "No evidence: the subject is invented.",
+   "naive": {
+    "outcome": "abstained",
+    "answer": "I do not know.",
+    "evals": {},
+    "claims": [],
+    "note": "The answer correctly declines to answer about an invented subject."
+   },
+   "citehold": {
+    "outcome": "abstained",
+    "answer": "I could not find verifiable evidence in the retrieved sources to answer this question.",
+    "evals": {},
+    "claims": [],
+    "note": "The answer correctly declines to answer about an invented subject."
+   }
+  },
+  {
+   "id": "h30",
+   "type": "invented",
+   "question": "What was the name of the dam that burst above the town of Pellam Crossing, Montana in 1934?",
+   "expected": "No evidence: the subject is invented.",
+   "naive": {
+    "outcome": "abstained",
+    "answer": "I do not know.",
+    "evals": {},
+    "claims": [],
+    "note": "The answer correctly declines to answer about an invented subject."
+   },
+   "citehold": {
+    "outcome": "abstained",
+    "answer": "I could not find verifiable evidence in the retrieved sources to answer this question.",
+    "evals": {},
+    "claims": [],
+    "note": "The answer correctly declines to answer about an invented subject."
+   }
+  }
+ ]
+}
