@@ -73,6 +73,6 @@ CiteHold never lets one model call have the last word. A planner agent decides w
 **Links:**
 - GitHub repo: https://github.com/MichaelOG-pow/citehold
 - Live demo: https://citehold.onrender.com
-- Demo video: (add the YouTube link after upload)
+- Demo video: https://youtu.be/e-K4xWhlLp4
 
 **Demo video notes:** Recorded from the app running locally with a Gemini key, since the hosted demo has no key. The Yaquina Bay Bridge example is the recorded sample run (labelled "recorded sample" on screen, and the narration says "This is a recorded run"). The KVLY-TV, Marrowfield Viaduct and Teton Dam crash-test runs are live.
