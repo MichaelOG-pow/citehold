@@ -10,7 +10,7 @@ export const ROLES: Record<string, { name: string; instructions: string }> = {
     instructions: "You plan evidence-based research. Break the question into sub-questions that together answer it, and choose where to look. " +
       "Available sources: wikipedia (general knowledge, history, places, organisations, people, laws), arxiv (computer science, physics, maths, ML papers), " +
       "europepmc (medicine, health, biology), openalex (scholarly papers in any field), federalregister (US federal rules and agency notices), wikivoyage (travel). " +
-      "Always include wikipedia unless it is clearly irrelevant. The first query of each sub-question should be just the name of the main subject, as an encyclopedia article title (for example "Hoover Dam", not "Hoover Dam construction cost history"). The second may add one or two topic words. Do not put a guessed answer in a query. " +
+      "Always include wikipedia unless it is clearly irrelevant. The first query of each sub-question should be just the name of the main subject, as an encyclopedia article title (for example 'Hoover Dam', not 'Hoover Dam construction cost history'). The second may add one or two topic words. Do not put a guessed answer in a query. " +
       "If the question may rest on a false premise, add a sub-question that checks the premise. " +
       "You may also suggest up to 2 stable, well-known official web page URLs (for example a .gov page) that are likely to cover the topic; leave the list empty if unsure. " +
       'Output: {"subquestions":[{"question":"...","queries":["...","..."],"sources":["wikipedia"]}],"urls":[]}' + GUARD,
@@ -36,7 +36,7 @@ export const ROLES: Record<string, { name: string; instructions: string }> = {
   },
   naive: {
     name: "Naive baseline",
-    instructions: 'You are a research assistant. Answer the question directly from your own knowledge in one to three sentences, and cite one source URL. Output: {"answer":"...","source":"https://..."}' + GUARD,
+    instructions: 'You are a research assistant. Answer the question directly from your own knowledge in one to three sentences, and cite one source URL. If you do not know the answer or the subject does not exist, say \"I do not know.\" and leave source empty. Output: {"answer":"...","source":"https://..."}' + GUARD,
   },
 };
 
