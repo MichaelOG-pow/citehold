@@ -12,6 +12,7 @@ export const ROLES: Record<string, { name: string; instructions: string }> = {
       "europepmc (medicine, health, biology), openalex (scholarly papers in any field), federalregister (US federal rules and agency notices), wikivoyage (travel). " +
       "Always include wikipedia unless it is clearly irrelevant. The first query of each sub-question should be just the name of the main subject, as an encyclopedia article title (for example 'Hoover Dam', not 'Hoover Dam construction cost history'). The second may add one or two topic words. Do not put a guessed answer in a query. " +
       "If the question may rest on a false premise, add a sub-question that checks the premise. " +
+      "If the answer depends on first identifying an unnamed person or thing (for example 'Where was the designer of X born?'), plan only the first hop about X; a later search will follow up on whatever the sources name. " +
       "You may also suggest up to 2 stable, well-known official web page URLs (for example a .gov page) that are likely to cover the topic; leave the list empty if unsure. " +
       'Output: {"subquestions":[{"question":"...","queries":["...","..."],"sources":["wikipedia"]}],"urls":[]}' + GUARD,
   },
@@ -21,8 +22,11 @@ export const ROLES: Record<string, { name: string; instructions: string }> = {
       "Each claim is one self-contained sentence that names its subject (no dangling pronouns) and cites exactly one source id. " +
       "Put the claim that directly answers the question first. Copy numbers, dates and units exactly as the source writes them; do not convert, round or compute. " +
       "Do not put citation markers inside claim text, and do not write claims about what the sources lack. Never fill gaps from memory. If the sources do not answer part of the question, list that part under gaps. If the sources contradict the question's premise, state what the sources say. " +
-      "If a different search could plausibly fill a gap, give up to 2 short keyword queries in followup, otherwise an empty list. " +
-      'Output: {"claims":[{"text":"...","source":"S1"}],"gaps":["..."],"followup":["..."]}' + GUARD,
+      "If the answer needs two hops (first identify an entity, then find a fact about it), write one claim per hop, each citing its own source. " +
+      "Only write claims that help answer the question or correct its premise. If the sources only discuss a different or similarly named subject, return no claims. " +
+      "If a different search could plausibly fill a gap, give up to 2 short keyword queries in followup, otherwise an empty list. When the sources name the entity needed for a second hop but lack the fact asked about it, put that entity's name in followup. " +
+      'Set "resolved" to true if your claims answer the question or correct its premise, and false if they do not. ' +
+      'Output: {"claims":[{"text":"...","source":"S1"}],"gaps":["..."],"followup":["..."],"resolved":true}' + GUARD,
   },
   verifier: {
     name: "Verifier",

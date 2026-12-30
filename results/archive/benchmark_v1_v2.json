@@ -1,0 +1,223 @@
+[
+ {
+  "id": "q01",
+  "type": "answerable",
+  "question": "What is the length in feet of the main span of the Mackinac Bridge?",
+  "answers": [
+   "3,800",
+   "3800"
+  ],
+  "reference": "https://en.wikipedia.org/wiki/Mackinac_Bridge"
+ },
+ {
+  "id": "q02",
+  "type": "answerable",
+  "question": "How tall in feet is Dworshak Dam in Idaho?",
+  "answers": [
+   "717"
+  ],
+  "reference": "https://en.wikipedia.org/wiki/Dworshak_Dam"
+ },
+ {
+  "id": "q03",
+  "type": "answerable",
+  "question": "What was the name of the freighter that struck the Sunshine Skyway Bridge in 1980?",
+  "answers": [
+   "Summit Venture"
+  ],
+  "reference": "https://en.wikipedia.org/wiki/Sunshine_Skyway_Bridge"
+ },
+ {
+  "id": "q04",
+  "type": "answerable",
+  "question": "How many people were killed in the Hyatt Regency walkway collapse in Kansas City?",
+  "answers": [
+   "114"
+  ],
+  "reference": "https://en.wikipedia.org/wiki/Hyatt_Regency_walkway_collapse"
+ },
+ {
+  "id": "q05",
+  "type": "answerable",
+  "question": "How many feet was the Cape Hatteras Lighthouse moved in 1999?",
+  "answers": [
+   "2,900",
+   "2900"
+  ],
+  "reference": "https://en.wikipedia.org/wiki/Cape_Hatteras_Light"
+ },
+ {
+  "id": "q06",
+  "type": "answerable",
+  "question": "How tall in feet is Hungry Horse Dam in Montana?",
+  "answers": [
+   "564"
+  ],
+  "reference": "https://en.wikipedia.org/wiki/Hungry_Horse_Dam"
+ },
+ {
+  "id": "q07",
+  "type": "answerable",
+  "question": "In what year was Bagnell Dam in Missouri completed?",
+  "answers": [
+   "1931"
+  ],
+  "reference": "https://en.wikipedia.org/wiki/Bagnell_Dam"
+ },
+ {
+  "id": "q08",
+  "type": "answerable",
+  "question": "How many feet above the river is the Foresthill Bridge in California?",
+  "answers": [
+   "730"
+  ],
+  "reference": "https://en.wikipedia.org/wiki/Foresthill_Bridge"
+ },
+ {
+  "id": "q09",
+  "type": "answerable",
+  "question": "What is the length in feet of the arch span of the Mike O'Callaghan–Pat Tillman Memorial Bridge?",
+  "answers": [
+   "1,060",
+   "1060"
+  ],
+  "reference": "https://en.wikipedia.org/wiki/Mike_O'Callaghan%E2%80%93Pat_Tillman_Memorial_Bridge"
+ },
+ {
+  "id": "q10",
+  "type": "answerable",
+  "question": "In what year did the Commodore Barry Bridge open?",
+  "answers": [
+   "1974"
+  ],
+  "reference": "https://en.wikipedia.org/wiki/Commodore_Barry_Bridge"
+ },
+ {
+  "id": "q11",
+  "type": "answerable",
+  "question": "In what year did the Austin Dam in Pennsylvania fail?",
+  "answers": [
+   "1911"
+  ],
+  "reference": "https://en.wikipedia.org/wiki/Austin_Dam_(Pennsylvania)"
+ },
+ {
+  "id": "q12",
+  "type": "answerable",
+  "question": "In what year did the Baldwin Hills Dam fail in Los Angeles?",
+  "answers": [
+   "1963"
+  ],
+  "reference": "https://en.wikipedia.org/wiki/Baldwin_Hills_Dam_disaster"
+ },
+ {
+  "id": "q13",
+  "type": "answerable",
+  "question": "In what year did the Kelly Barnes Dam in Georgia fail?",
+  "answers": [
+   "1977"
+  ],
+  "reference": "https://en.wikipedia.org/wiki/Kelly_Barnes_Dam"
+ },
+ {
+  "id": "q14",
+  "type": "answerable",
+  "question": "How many people were killed in the 1972 Buffalo Creek flood in West Virginia?",
+  "answers": [
+   "125"
+  ],
+  "reference": "https://en.wikipedia.org/wiki/Buffalo_Creek_flood"
+ },
+ {
+  "id": "q15",
+  "type": "answerable",
+  "question": "In what year did the Ashtabula River railroad disaster occur?",
+  "answers": [
+   "1876"
+  ],
+  "reference": "https://en.wikipedia.org/wiki/Ashtabula_River_railroad_disaster"
+ },
+ {
+  "id": "q16",
+  "type": "answerable",
+  "question": "In what year did the Pemberton Mill in Lawrence, Massachusetts collapse?",
+  "answers": [
+   "1860"
+  ],
+  "reference": "https://en.wikipedia.org/wiki/Pemberton_Mill"
+ },
+ {
+  "id": "q17",
+  "type": "answerable",
+  "question": "How many people were killed in the Grover Shoe Factory disaster?",
+  "answers": [
+   "58"
+  ],
+  "reference": "https://en.wikipedia.org/wiki/Grover_Shoe_Factory_disaster"
+ },
+ {
+  "id": "q18",
+  "type": "answerable",
+  "question": "In what year did the Johnstown Inclined Plane open?",
+  "answers": [
+   "1891"
+  ],
+  "reference": "https://en.wikipedia.org/wiki/Johnstown_Inclined_Plane"
+ },
+ {
+  "id": "q19",
+  "type": "answerable",
+  "question": "How many miles long is the current Cascade Tunnel?",
+  "answers": [
+   "7.8",
+   "7.79",
+   "7.80"
+  ],
+  "reference": "https://en.wikipedia.org/wiki/Cascade_Tunnel"
+ },
+ {
+  "id": "q20",
+  "type": "answerable",
+  "question": "What is the maximum elevation in feet of the Eisenhower Tunnel?",
+  "answers": [
+   "11,158",
+   "11158"
+  ],
+  "reference": "https://en.wikipedia.org/wiki/Eisenhower_Tunnel"
+ },
+ {
+  "id": "q21",
+  "type": "unanswerable",
+  "question": "In what year did the Harrowgate–Pell suspension bridge over the Ohio River at Vexley, Kentucky open?",
+  "answers": [],
+  "reference": null
+ },
+ {
+  "id": "q22",
+  "type": "unanswerable",
+  "question": "How many people were killed when the Marrowind Creek Dam in eastern Oregon failed?",
+  "answers": [],
+  "reference": null
+ },
+ {
+  "id": "q23",
+  "type": "unanswerable",
+  "question": "Who designed the Quillfeather Narrows Tunnel beneath Lake Champlain in Vermont?",
+  "answers": [],
+  "reference": null
+ },
+ {
+  "id": "q24",
+  "type": "unanswerable",
+  "question": "How tall in feet is the Ostrander Bluff Lighthouse on the coast of Lake Michigan in Indiana?",
+  "answers": [],
+  "reference": null
+ },
+ {
+  "id": "q25",
+  "type": "unanswerable",
+  "question": "In what year did the steamboat Clementine Vossburg explode on the Missouri River near Yankton?",
+  "answers": [],
+  "reference": null
+ }
+]

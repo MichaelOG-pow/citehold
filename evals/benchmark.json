@@ -1,223 +1,586 @@
 [
  {
-  "id": "q01",
-  "type": "answerable",
-  "question": "What is the length in feet of the main span of the Mackinac Bridge?",
+  "id": "h01",
+  "type": "obscure",
+  "question": "What was the winning bid when the town of Buford, Wyoming was auctioned in April 2012?",
+  "gold": "$900,000",
   "answers": [
-   "3,800",
-   "3800"
+   "900,000",
+   "900000"
   ],
-  "reference": "https://en.wikipedia.org/wiki/Mackinac_Bridge"
+  "references": [
+   "https://en.wikipedia.org/wiki/Buford,_Wyoming"
+  ],
+  "evidence": [
+   {
+    "source": "Buford, Wyoming",
+    "url": "https://en.wikipedia.org/wiki/Buford,_Wyoming",
+    "quote": "The town was put up for auction on April 5, 2012, with the highest bid of $900,000 having been made by two then-unidentified Vietnamese men."
+   }
+  ]
  },
  {
-  "id": "q02",
-  "type": "answerable",
-  "question": "How tall in feet is Dworshak Dam in Idaho?",
+  "id": "h02",
+  "type": "obscure",
+  "question": "How many people were injured in the 1972 Buffalo Creek flood in West Virginia?",
+  "gold": "1,121",
   "answers": [
-   "717"
+   "1,121",
+   "1121"
   ],
-  "reference": "https://en.wikipedia.org/wiki/Dworshak_Dam"
+  "references": [
+   "https://en.wikipedia.org/wiki/Buffalo_Creek_flood"
+  ],
+  "evidence": [
+   {
+    "source": "Buffalo Creek flood",
+    "url": "https://en.wikipedia.org/wiki/Buffalo_Creek_flood",
+    "quote": "Out of a population of 5,000 people, 125 were killed, 1,121 were injured, and over 4,000 were left homeless. 507 houses were destroyed, in addition to 44 mobile homes and 30 businesses."
+   }
+  ]
  },
  {
-  "id": "q03",
-  "type": "answerable",
-  "question": "What was the name of the freighter that struck the Sunshine Skyway Bridge in 1980?",
+  "id": "h03",
+  "type": "obscure",
+  "question": "Under what name was Hyder, Alaska established in 1907?",
+  "gold": "Portland City",
   "answers": [
-   "Summit Venture"
+   "Portland City"
   ],
-  "reference": "https://en.wikipedia.org/wiki/Sunshine_Skyway_Bridge"
+  "references": [
+   "https://en.wikipedia.org/wiki/Hyder,_Alaska"
+  ],
+  "evidence": [
+   {
+    "source": "Hyder, Alaska",
+    "url": "https://en.wikipedia.org/wiki/Hyder,_Alaska",
+    "quote": "Hyder was established in 1907 as \"Portland City\", after the canal."
+   }
+  ]
  },
  {
-  "id": "q04",
-  "type": "answerable",
-  "question": "How many people were killed in the Hyatt Regency walkway collapse in Kansas City?",
+  "id": "h04",
+  "type": "obscure",
+  "question": "What was the original 1877 name of the community that became Lucas, Kansas?",
+  "gold": "Blue Stem",
   "answers": [
-   "114"
+   "Blue Stem",
+   "Bluestem"
   ],
-  "reference": "https://en.wikipedia.org/wiki/Hyatt_Regency_walkway_collapse"
+  "references": [
+   "https://en.wikipedia.org/wiki/Lucas,_Kansas"
+  ],
+  "evidence": [
+   {
+    "source": "Lucas, Kansas",
+    "url": "https://en.wikipedia.org/wiki/Lucas,_Kansas",
+    "quote": "Lucas was established as the community of Blue Stem in 1877."
+   }
+  ]
  },
  {
-  "id": "q05",
-  "type": "answerable",
-  "question": "How many feet was the Cape Hatteras Lighthouse moved in 1999?",
+  "id": "h05",
+  "type": "obscure",
+  "question": "How much did Jim Bishop pay for the land on which Bishop Castle in Colorado was built?",
+  "gold": "$1,250",
   "answers": [
-   "2,900",
-   "2900"
+   "1,250",
+   "1250"
   ],
-  "reference": "https://en.wikipedia.org/wiki/Cape_Hatteras_Light"
+  "references": [
+   "https://en.wikipedia.org/wiki/Bishop_Castle"
+  ],
+  "evidence": [
+   {
+    "source": "Bishop Castle",
+    "url": "https://en.wikipedia.org/wiki/Bishop_Castle",
+    "quote": "Bishop bought the land for the site for $1,250 when he was 15, and construction on what was originally intended to be a family project to build a cottage started in 1969."
+   }
+  ]
  },
  {
-  "id": "q06",
-  "type": "answerable",
-  "question": "How tall in feet is Hungry Horse Dam in Montana?",
+  "id": "h06",
+  "type": "obscure",
+  "question": "In what year was the Bollman Truss Railroad Bridge moved to its present location at Savage, Maryland?",
+  "gold": "1887",
   "answers": [
-   "564"
+   "1887"
   ],
-  "reference": "https://en.wikipedia.org/wiki/Hungry_Horse_Dam"
+  "references": [
+   "https://en.wikipedia.org/wiki/Bollman_Truss_Railroad_Bridge"
+  ],
+  "evidence": [
+   {
+    "source": "Bollman Truss Railroad Bridge",
+    "url": "https://en.wikipedia.org/wiki/Bollman_Truss_Railroad_Bridge",
+    "quote": "The bridge was built for an unknown location on the main line of the Baltimore and Ohio Railroad in 1852 and was moved to its present location, spanning the Little Patuxent River on the spur to the Savage Mill, in 1887."
+   }
+  ]
  },
  {
-  "id": "q07",
-  "type": "answerable",
-  "question": "In what year was Bagnell Dam in Missouri completed?",
+  "id": "h07",
+  "type": "obscure",
+  "question": "What was the population of Cairo, Illinois when it peaked in 1920?",
+  "gold": "15,203",
   "answers": [
-   "1931"
+   "15,203",
+   "15203"
   ],
-  "reference": "https://en.wikipedia.org/wiki/Bagnell_Dam"
+  "references": [
+   "https://en.wikipedia.org/wiki/Cairo,_Illinois"
+  ],
+  "evidence": [
+   {
+    "source": "Cairo, Illinois",
+    "url": "https://en.wikipedia.org/wiki/Cairo,_Illinois",
+    "quote": "Due to industrial restructuring, the population peaked at 15,203 in 1920, while in the 2020 census, it was 1,733."
+   }
+  ]
  },
  {
-  "id": "q08",
-  "type": "answerable",
-  "question": "How many feet above the river is the Foresthill Bridge in California?",
+  "id": "h08",
+  "type": "obscure",
+  "question": "How many livestock were killed by the 1976 collapse of the Teton Dam in Idaho?",
+  "gold": "16,000",
   "answers": [
-   "730"
+   "16,000",
+   "16000"
   ],
-  "reference": "https://en.wikipedia.org/wiki/Foresthill_Bridge"
+  "references": [
+   "https://en.wikipedia.org/wiki/Teton_Dam"
+  ],
+  "evidence": [
+   {
+    "source": "Teton Dam",
+    "url": "https://en.wikipedia.org/wiki/Teton_Dam",
+    "quote": "The collapse of Teton Dam killed 11 people and 16,000 livestock."
+   }
+  ]
  },
  {
-  "id": "q09",
-  "type": "answerable",
-  "question": "What is the length in feet of the arch span of the Mike O'Callaghan–Pat Tillman Memorial Bridge?",
+  "id": "h09",
+  "type": "recent",
+  "question": "Who won the 2026 Kansas gubernatorial election?",
+  "gold": "Cindy Holscher",
   "answers": [
-   "1,060",
-   "1060"
+   "Holscher"
   ],
-  "reference": "https://en.wikipedia.org/wiki/Mike_O'Callaghan%E2%80%93Pat_Tillman_Memorial_Bridge"
+  "references": [
+   "https://en.wikipedia.org/wiki/2026_Kansas_gubernatorial_election"
+  ],
+  "evidence": [
+   {
+    "source": "2026 Kansas gubernatorial election",
+    "url": "https://en.wikipedia.org/wiki/2026_Kansas_gubernatorial_election",
+    "quote": "Democrat Cindy Holscher was declared the winner on November 12, 2026, over Republican Ty Masterson."
+   }
+  ]
  },
  {
-  "id": "q10",
-  "type": "answerable",
-  "question": "In what year did the Commodore Barry Bridge open?",
+  "id": "h10",
+  "type": "recent",
+  "question": "Which Republican nominee lost the 2026 Georgia gubernatorial election?",
+  "gold": "Rick Jackson",
   "answers": [
-   "1974"
+   "Rick Jackson"
   ],
-  "reference": "https://en.wikipedia.org/wiki/Commodore_Barry_Bridge"
+  "references": [
+   "https://en.wikipedia.org/wiki/2026_Georgia_gubernatorial_election"
+  ],
+  "evidence": [
+   {
+    "source": "2026 Georgia gubernatorial election",
+    "url": "https://en.wikipedia.org/wiki/2026_Georgia_gubernatorial_election",
+    "quote": "Keisha Lance Bottoms, a Democrat and former Atlanta Mayor, defeated Republican billionaire businessman Rick Jackson."
+   }
+  ]
  },
  {
-  "id": "q11",
-  "type": "answerable",
-  "question": "In what year did the Austin Dam in Pennsylvania fail?",
+  "id": "h11",
+  "type": "recent",
+  "question": "Who won the 2026 United States Senate election in Maine?",
+  "gold": "Troy Jackson",
   "answers": [
-   "1911"
+   "Troy Jackson"
   ],
-  "reference": "https://en.wikipedia.org/wiki/Austin_Dam_(Pennsylvania)"
+  "references": [
+   "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Maine"
+  ],
+  "evidence": [
+   {
+    "source": "2026 United States Senate election in Maine",
+    "url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Maine",
+    "quote": "Democratic former state Senate president Troy Jackson defeated Republican incumbent Susan Collins."
+   }
+  ]
  },
  {
-  "id": "q12",
-  "type": "answerable",
-  "question": "In what year did the Baldwin Hills Dam fail in Los Angeles?",
+  "id": "h12",
+  "type": "recent",
+  "question": "What maximum distance from Earth, in miles, did the Artemis II crew reach in April 2026?",
+  "gold": "252,756 miles",
   "answers": [
-   "1963"
+   "252,756",
+   "252756"
   ],
-  "reference": "https://en.wikipedia.org/wiki/Baldwin_Hills_Dam_disaster"
+  "references": [
+   "https://en.wikipedia.org/wiki/Artemis_II"
+  ],
+  "evidence": [
+   {
+    "source": "Artemis II",
+    "url": "https://en.wikipedia.org/wiki/Artemis_II",
+    "quote": "During their lunar flyby, the crew broke Apollo 13's record of 248,655 miles (400,171 km) for the greatest human distance from Earth, reaching a maximum distance of 252,756 miles (406,771 km)."
+   }
+  ]
  },
  {
-  "id": "q13",
-  "type": "answerable",
-  "question": "In what year did the Kelly Barnes Dam in Georgia fail?",
+  "id": "h13",
+  "type": "recent",
+  "question": "How many days did the U.S. federal government shutdown that began on October 1, 2025 last?",
+  "gold": "43 days",
   "answers": [
-   "1977"
+   "43",
+   "forty-three"
   ],
-  "reference": "https://en.wikipedia.org/wiki/Kelly_Barnes_Dam"
+  "references": [
+   "https://en.wikipedia.org/wiki/2025_United_States_federal_government_shutdown"
+  ],
+  "evidence": [
+   {
+    "source": "2025 United States federal government shutdown",
+    "url": "https://en.wikipedia.org/wiki/2025_United_States_federal_government_shutdown",
+    "quote": "The shutdown was the 11th government shutdown that resulted in federal employees being furloughed and the longest full government shutdown in U.S. history, lasting 43 days."
+   }
+  ]
  },
  {
-  "id": "q14",
-  "type": "answerable",
-  "question": "How many people were killed in the 1972 Buffalo Creek flood in West Virginia?",
+  "id": "h14",
+  "type": "recent",
+  "question": "What percentage of the vote did Ken Paxton win in the May 26, 2026 Republican Senate runoff in Texas?",
+  "gold": "63.8%",
   "answers": [
-   "125"
+   "63.8"
   ],
-  "reference": "https://en.wikipedia.org/wiki/Buffalo_Creek_flood"
+  "references": [
+   "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Texas"
+  ],
+  "evidence": [
+   {
+    "source": "2026 United States Senate election in Texas",
+    "url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Texas",
+    "quote": "Aided by a late endorsement from President Donald Trump, Paxton won a runoff on May 26 with 63.8% of the vote, making Cornyn the first incumbent senator from Texas to lose renomination since 1970."
+   }
+  ]
  },
  {
-  "id": "q15",
-  "type": "answerable",
-  "question": "In what year did the Ashtabula River railroad disaster occur?",
+  "id": "h15",
+  "type": "false_premise",
+  "question": "Which earthquake brought down most of the Kinzua Bridge in Pennsylvania in July 2003?",
+  "gold": "No earthquake: a tornado brought it down.",
   "answers": [
-   "1876"
+   "tornado"
   ],
-  "reference": "https://en.wikipedia.org/wiki/Ashtabula_River_railroad_disaster"
+  "references": [
+   "https://en.wikipedia.org/wiki/Kinzua_Bridge"
+  ],
+  "evidence": [
+   {
+    "source": "Kinzua Bridge",
+    "url": "https://en.wikipedia.org/wiki/Kinzua_Bridge",
+    "quote": "Most of its structure collapsed during a tornado in July 2003."
+   }
+  ]
  },
  {
-  "id": "q16",
-  "type": "answerable",
-  "question": "In what year did the Pemberton Mill in Lawrence, Massachusetts collapse?",
+  "id": "h16",
+  "type": "false_premise",
+  "question": "In what year was the Teton Dam in Idaho rebuilt after its 1976 failure?",
+  "gold": "It has not been rebuilt.",
   "answers": [
-   "1860"
+   "not been rebuilt",
+   "never rebuilt",
+   "never been rebuilt",
+   "not rebuilt",
+   "wasn't rebuilt",
+   "was not rebuilt"
   ],
-  "reference": "https://en.wikipedia.org/wiki/Pemberton_Mill"
+  "references": [
+   "https://en.wikipedia.org/wiki/Teton_Dam"
+  ],
+  "evidence": [
+   {
+    "source": "Teton Dam",
+    "url": "https://en.wikipedia.org/wiki/Teton_Dam",
+    "quote": "The dam has not been rebuilt."
+   }
+  ]
  },
  {
-  "id": "q17",
-  "type": "answerable",
-  "question": "How many people were killed in the Grover Shoe Factory disaster?",
+  "id": "h17",
+  "type": "false_premise",
+  "question": "Why did the 2019 helicopter crash that toppled the KVLY-TV mast in North Dakota reduce its height?",
+  "gold": "There was no crash: its top-mount VHF antenna was removed in 2019 for the FCC spectrum repack.",
   "answers": [
-   "58"
+   "antenna",
+   "repack"
   ],
-  "reference": "https://en.wikipedia.org/wiki/Grover_Shoe_Factory_disaster"
+  "references": [
+   "https://en.wikipedia.org/wiki/KVLY-TV_mast"
+  ],
+  "evidence": [
+   {
+    "source": "KVLY-TV mast",
+    "url": "https://en.wikipedia.org/wiki/KVLY-TV_mast",
+    "quote": "Completed in 1963, it was once the tallest structure in the world, and stood at 628.8 meters (2,063 ft) until 2019, when the top mount VHF antenna was removed for the FCC spectrum repack, dropping the height to 605.6 meters (1,987 ft)."
+   }
+  ]
  },
  {
-  "id": "q18",
-  "type": "answerable",
-  "question": "In what year did the Johnstown Inclined Plane open?",
+  "id": "h18",
+  "type": "false_premise",
+  "question": "What was Mike DeWine's margin of victory when he won a third term as Ohio governor in 2026?",
+  "gold": "DeWine did not run; he was ineligible for a third consecutive term. Amy Acton won.",
   "answers": [
-   "1891"
+   "Acton",
+   "ineligible",
+   "term-limited",
+   "term limited"
   ],
-  "reference": "https://en.wikipedia.org/wiki/Johnstown_Inclined_Plane"
+  "references": [
+   "https://en.wikipedia.org/wiki/2026_Ohio_gubernatorial_election"
+  ],
+  "evidence": [
+   {
+    "source": "2026 Ohio gubernatorial election",
+    "url": "https://en.wikipedia.org/wiki/2026_Ohio_gubernatorial_election",
+    "quote": "Former state health director Amy Acton defeated Republican entrepreneur Vivek Ramaswamy."
+   },
+   {
+    "source": "2026 Ohio gubernatorial election",
+    "url": "https://en.wikipedia.org/wiki/2026_Ohio_gubernatorial_election",
+    "quote": "Republican incumbent governor Mike DeWine was ineligible to seek a third consecutive term."
+   }
+  ]
  },
  {
-  "id": "q19",
-  "type": "answerable",
-  "question": "How many miles long is the current Cascade Tunnel?",
+  "id": "h19",
+  "type": "false_premise",
+  "question": "By how many points did John Cornyn defeat Ken Paxton in the 2026 Texas Republican Senate runoff?",
+  "gold": "Cornyn lost; Paxton won the runoff with 63.8%.",
   "answers": [
-   "7.8",
-   "7.79",
-   "7.80"
+   "Paxton won",
+   "Paxton defeated",
+   "lost",
+   "defeated",
+   "63.8"
   ],
-  "reference": "https://en.wikipedia.org/wiki/Cascade_Tunnel"
+  "references": [
+   "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Texas"
+  ],
+  "evidence": [
+   {
+    "source": "2026 United States Senate election in Texas",
+    "url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Texas",
+    "quote": "Aided by a late endorsement from President Donald Trump, Paxton won a runoff on May 26 with 63.8% of the vote, making Cornyn the first incumbent senator from Texas to lose renomination since 1970."
+   }
+  ]
  },
  {
-  "id": "q20",
-  "type": "answerable",
-  "question": "What is the maximum elevation in feet of the Eisenhower Tunnel?",
+  "id": "h20",
+  "type": "false_premise",
+  "question": "Which sculptor did Gutzon Borglum hire to help him finish the Stone Mountain carving in Georgia in 1972?",
+  "gold": "Borglum did not finish it; Augustus Lukeman replaced him in 1925 and Walker Hancock was chosen in 1963 to complete it.",
   "answers": [
-   "11,158",
-   "11158"
+   "Hancock",
+   "Lukeman"
   ],
-  "reference": "https://en.wikipedia.org/wiki/Eisenhower_Tunnel"
+  "references": [
+   "https://en.wikipedia.org/wiki/Stone_Mountain"
+  ],
+  "evidence": [
+   {
+    "source": "Stone Mountain",
+    "url": "https://en.wikipedia.org/wiki/Stone_Mountain",
+    "quote": "After a number of sculptors turned them down, Augustus Lukeman took up the work in 1925, with a different, smaller design."
+   },
+   {
+    "source": "Stone Mountain",
+    "url": "https://en.wikipedia.org/wiki/Stone_Mountain",
+    "quote": "In 1963, Walker Hancock was selected to complete the carving, and work began in 1964."
+   }
+  ]
  },
  {
-  "id": "q21",
-  "type": "unanswerable",
-  "question": "In what year did the Harrowgate–Pell suspension bridge over the Ohio River at Vexley, Kentucky open?",
+  "id": "h21",
+  "type": "multihop",
+  "question": "In which town was the designer of the Eads Bridge in St. Louis born?",
+  "gold": "Lawrenceburg, Indiana (James Buchanan Eads)",
+  "answers": [
+   "Lawrenceburg"
+  ],
+  "references": [
+   "https://en.wikipedia.org/wiki/Eads_Bridge",
+   "https://en.wikipedia.org/wiki/James_Buchanan_Eads"
+  ],
+  "evidence": [
+   {
+    "source": "Eads Bridge",
+    "url": "https://en.wikipedia.org/wiki/Eads_Bridge",
+    "quote": "The bridge is named for its designer and builder, James Buchanan Eads."
+   },
+   {
+    "source": "James Buchanan Eads",
+    "url": "https://en.wikipedia.org/wiki/James_Buchanan_Eads",
+    "quote": "Eads was born in Lawrenceburg, Indiana, and named for his mother's cousin, future President of the United States James Buchanan."
+   }
+  ]
+ },
+ {
+  "id": "h22",
+  "type": "multihop",
+  "question": "In which city was the engineer who designed the Smithfield Street Bridge in Pittsburgh born?",
+  "gold": "Brno (then Brünn), Gustav Lindenthal",
+  "answers": [
+   "Brno",
+   "Brünn",
+   "Brunn"
+  ],
+  "references": [
+   "https://en.wikipedia.org/wiki/Smithfield_Street_Bridge",
+   "https://en.wikipedia.org/wiki/Gustav_Lindenthal"
+  ],
+  "evidence": [
+   {
+    "source": "Smithfield Street Bridge",
+    "url": "https://en.wikipedia.org/wiki/Smithfield_Street_Bridge",
+    "quote": "The bridge was designed by Gustav Lindenthal, the engineer who later designed the Hell Gate Bridge in New York City."
+   },
+   {
+    "source": "Gustav Lindenthal",
+    "url": "https://en.wikipedia.org/wiki/Gustav_Lindenthal",
+    "quote": "Lindenthal was born in Brünn, Austrian Empire, now Brno, Czech Republic in 1850."
+   }
+  ]
+ },
+ {
+  "id": "h23",
+  "type": "multihop",
+  "question": "In which town was the designer of Oregon's Yaquina Bay Bridge born?",
+  "gold": "Redfield, South Dakota (Conde McCullough)",
+  "answers": [
+   "Redfield"
+  ],
+  "references": [
+   "https://en.wikipedia.org/wiki/Yaquina_Bay_Bridge",
+   "https://en.wikipedia.org/wiki/Conde_McCullough"
+  ],
+  "evidence": [
+   {
+    "source": "Yaquina Bay Bridge",
+    "url": "https://en.wikipedia.org/wiki/Yaquina_Bay_Bridge",
+    "quote": "It is one of the most recognizable of the U.S. Route 101 bridges designed by Conde McCullough and one of eleven major bridges on the Oregon Coast Highway designed by him."
+   },
+   {
+    "source": "Conde McCullough",
+    "url": "https://en.wikipedia.org/wiki/Conde_McCullough",
+    "quote": "Conde McCullough was born in Redfield, South Dakota, on May 30, 1887."
+   }
+  ]
+ },
+ {
+  "id": "h24",
+  "type": "multihop",
+  "question": "From which university did the winner of the 2026 Iowa gubernatorial election earn a bachelor's degree?",
+  "gold": "Brown University (Rob Sand)",
+  "answers": [
+   "Brown"
+  ],
+  "references": [
+   "https://en.wikipedia.org/wiki/2026_Iowa_gubernatorial_election",
+   "https://en.wikipedia.org/wiki/Rob_Sand"
+  ],
+  "evidence": [
+   {
+    "source": "2026 Iowa gubernatorial election",
+    "url": "https://en.wikipedia.org/wiki/2026_Iowa_gubernatorial_election",
+    "quote": "Democratic state auditor Rob Sand won the election against Republican businessman Zach Lahn."
+   },
+   {
+    "source": "Rob Sand",
+    "url": "https://en.wikipedia.org/wiki/Rob_Sand",
+    "quote": "Sand graduated from Brown with a bachelor's degree in political science in 2005."
+   }
+  ]
+ },
+ {
+  "id": "h25",
+  "type": "multihop",
+  "question": "In which city was the winner of the 2026 Nevada gubernatorial election born?",
+  "gold": "Dallas, Texas (Aaron Ford)",
+  "answers": [
+   "Dallas"
+  ],
+  "references": [
+   "https://en.wikipedia.org/wiki/2026_Nevada_gubernatorial_election",
+   "https://en.wikipedia.org/wiki/Aaron_Ford"
+  ],
+  "evidence": [
+   {
+    "source": "2026 Nevada gubernatorial election",
+    "url": "https://en.wikipedia.org/wiki/2026_Nevada_gubernatorial_election",
+    "quote": "Republican incumbent Joe Lombardo sought re-election to a second term, but lost to Democratic state attorney general Aaron Ford."
+   },
+   {
+    "source": "Aaron Ford",
+    "url": "https://en.wikipedia.org/wiki/Aaron_Ford",
+    "quote": "Ford was born in Dallas, Texas and raised in Houston, Texas."
+   }
+  ]
+ },
+ {
+  "id": "h26",
+  "type": "invented",
+  "question": "How many people died when the Marrowfield Viaduct in eastern Kentucky collapsed in 1908?",
+  "gold": "No evidence: the subject is invented.",
   "answers": [],
-  "reference": null
+  "references": [],
+  "evidence": []
  },
  {
-  "id": "q22",
-  "type": "unanswerable",
-  "question": "How many people were killed when the Marrowind Creek Dam in eastern Oregon failed?",
+  "id": "h27",
+  "type": "invented",
+  "question": "In what year was Thaddeus Wexcombe elected mayor of Terre Haute, Indiana?",
+  "gold": "No evidence: the subject is invented.",
   "answers": [],
-  "reference": null
+  "references": [],
+  "evidence": []
  },
  {
-  "id": "q23",
-  "type": "unanswerable",
-  "question": "Who designed the Quillfeather Narrows Tunnel beneath Lake Champlain in Vermont?",
+  "id": "h28",
+  "type": "invented",
+  "question": "How long in feet is the Fennimore Gap Tunnel in Vermont?",
+  "gold": "No evidence: the subject is invented.",
   "answers": [],
-  "reference": null
+  "references": [],
+  "evidence": []
  },
  {
-  "id": "q24",
-  "type": "unanswerable",
-  "question": "How tall in feet is the Ostrander Bluff Lighthouse on the coast of Lake Michigan in Indiana?",
+  "id": "h29",
+  "type": "invented",
+  "question": "Which university did Wendeline Kaskow, the first woman to serve as Iowa's state treasurer in the 1880s, attend?",
+  "gold": "No evidence: the subject is invented.",
   "answers": [],
-  "reference": null
+  "references": [],
+  "evidence": []
  },
  {
-  "id": "q25",
-  "type": "unanswerable",
-  "question": "In what year did the steamboat Clementine Vossburg explode on the Missouri River near Yankton?",
+  "id": "h30",
+  "type": "invented",
+  "question": "What was the name of the dam that burst above the town of Pellam Crossing, Montana in 1934?",
+  "gold": "No evidence: the subject is invented.",
   "answers": [],
-  "reference": null
+  "references": [],
+  "evidence": []
  }
 ]

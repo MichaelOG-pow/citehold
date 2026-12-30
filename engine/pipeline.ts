@@ -181,13 +181,14 @@ export async function runPipeline(job: Job, dir: string, crew: Crew, tools: Tool
     claims: arr(d.claims).map((c) => ({ text: claimText(c.text), source: str(c.source, 10) })).filter((c) => c.text && !isAbsenceClaim(c.text)).slice(0, maxClaims).map((c, i) => ({ id: "C" + (i + 1), ...c })) as Claim[],
     gaps: [...arr(d.gaps).map((g) => str(g, 300)), ...(arr(d.gaps).length ? [] : arr(d.claims).map((c) => claimText(c.text)).filter(isAbsenceClaim))].filter(Boolean).slice(0, 5),
     followup: arr(d.followup).map((g) => str(g, 120)).filter(Boolean).slice(0, 2),
+    resolved: d.resolved !== false,
   });
   let draft = sources.length
     ? await step("draft", "AGENT", q, async () => { const { data, usage } = await crew.ask("researcher", draftPrompt("")); return { value: toDraft(data), usage }; })
-    : { claims: [] as Claim[], gaps: [q], followup: [q.replace(/[?]/g, "").split(/\s+/).filter((w) => w.length > 3).slice(0, 5).join(" ")] };
+    : { claims: [] as Claim[], gaps: [q], resolved: false, followup: [q.replace(/[?]/g, "").split(/\s+/).filter((w) => w.length > 3).slice(0, 5).join(" ")] };
 
-  // 3b. One recovery round when the first pass found nothing usable
-  if (draft.followup.length && draft.gaps.length && draft.claims.length < 2) {
+  // 3b. One follow-up round: a second hop, or a recovery search when the first pass fell short
+  if (draft.followup.length && (!draft.resolved || (draft.gaps.length && draft.claims.length < 2))) {
     const before = sources.reduce((a, s) => a + s.passages.length, 0);
     const kinds = [...new Set(["wikipedia", ...plan.subquestions.flatMap((s: any) => s.sources)])].slice(0, 2);
     const fq = draft.followup;
@@ -195,7 +196,8 @@ export async function runPipeline(job: Job, dir: string, crew: Crew, tools: Tool
       value: await gather(kinds.flatMap((kind) => fq.map((query) => ({ label: kind + " '" + query + "'", p: () => tools.search(kind, query, 2) }))), 0, q + " " + fq.join(" "), 8, 4),
     })));
     if (sources.reduce((a, s) => a + s.passages.length, 0) > before) {
-      draft = await step("redraft", "AGENT", q, async () => { const { data, usage } = await crew.ask("researcher", draftPrompt("This is the final pass; set followup to [].")); return { value: toDraft(data), usage }; });
+      const again = await step("redraft", "AGENT", q, async () => { const { data, usage } = await crew.ask("researcher", draftPrompt("This is the final pass; set followup to [].")); return { value: toDraft(data), usage }; });
+      if (again.claims.length || !draft.claims.length) draft = again;
     }
   }
 
@@ -252,9 +254,11 @@ export async function runPipeline(job: Job, dir: string, crew: Crew, tools: Tool
 
   // 6. Assemble strictly from approved claims
   const kept = checked.filter((c) => c.verdict !== "blocked");
-  const answer = kept.length ? kept.map((c) => c.final + " [" + c.source + "]").join(" ") : "I could not find verifiable evidence in the retrieved sources to answer this question.";
+  const body = kept.map((c) => c.final + " [" + c.source + "]").join(" ");
+  const status = !kept.length ? "abstained" : draft.resolved === false ? "partial" : "answered";
+  const answer = status === "answered" ? body : status === "partial" ? "I could not fully answer this from the retrieved sources. What I could verify: " + body : "I could not find verifiable evidence in the retrieved sources to answer this question.";
   return finish({
-    id: job.id, question: q, mode: "citehold", status: kept.length ? "answered" : "abstained", answer,
+    id: job.id, question: q, mode: "citehold", status, answer,
     plan, sources, claims: checked, gaps: draft.gaps, warnings,
     stats: { drafted: checked.length, supported: checked.filter((c) => c.verdict === "supported").length, rewritten: checked.filter((c) => c.verdict === "rewritten").length, blocked: checked.filter((c) => c.verdict === "blocked").length },
   });

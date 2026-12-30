@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { spawn, spawnSync } from "node:child_process";
 import { locateQuote, missingNumbers, parseJson, selectPassages } from "../engine/text.ts";
 import { isPrivateIp, fetchPage } from "../engine/sources.ts";
+import { DOC as DOC2 } from "./fakes.ts";
 
 const worker = new URL("../engine/worker.ts", import.meta.url).pathname;
 const env = { ...process.env, CITEHOLD_FAKE: "1" };
@@ -92,4 +93,30 @@ test("absence statements are recognised", async () => {
   assert.ok(isAbsenceClaim("The provided sources do not contain information about X."));
   assert.ok(isAbsenceClaim("There is no mention of an X lighthouse."));
   assert.ok(!isAbsenceClaim("The bridge has no toll and opened in 1950."));
+});
+
+test("an unresolved draft triggers a second-hop search and is marked partial if still open", async () => {
+  const { runPipeline } = await import("../engine/pipeline.ts");
+  const { makeCrew } = await import("../engine/agents.ts");
+  const { fakeModel, fakeTools } = await import("./fakes.ts");
+  const second = { kind: "wikipedia", title: "Dana Whitfield", url: "https://example.org/dana", text: "Dana Whitfield was an engineer born in Dayton, Ohio, who designed many suspension bridges." };
+  const tools = { ...fakeTools, search: async (_k: string, q: string) => (q === "Dana Whitfield" ? [second] : [DOC2]) };
+  const crew = (final: boolean) => makeCrew((role, input) => {
+    if (role === "researcher") {
+      const claims = [{ text: "The Example Bridge opened to traffic in 1937.", source: "S1" }, { text: "The Example Bridge was designed by Dana Whitfield.", source: "S1" }];
+      if (!input.includes("final pass")) return { claims, gaps: ["birthplace"], followup: ["Dana Whitfield"], resolved: false };
+      return final ? { claims: [...claims, { text: "Dana Whitfield was born in Dayton, Ohio.", source: "S2" }], gaps: [], followup: [], resolved: true } : { claims, gaps: ["birthplace"], followup: [], resolved: false };
+    }
+    if (role === "verifier") return { verdicts: [
+      { id: "C1", verdict: "supported", source: "S1", quote: "opened to traffic in 1937" },
+      { id: "C2", verdict: "supported", source: "S1", quote: "designed by the engineer Dana Whitfield" },
+      { id: "C3", verdict: "supported", source: "S2", quote: "born in Dayton, Ohio" }] };
+    return fakeModel(role, input);
+  });
+  const j = { id: "t3", question: "Where was the designer of the Example Bridge born?" };
+  const ok = await runPipeline(j, job(), crew(true), tools);
+  assert.equal(ok.status, "answered");
+  assert.match(ok.answer, /Dayton/);
+  const open = await runPipeline(j, job(), crew(false), tools);
+  assert.equal(open.status, "partial");
 });

@@ -15,7 +15,7 @@ from citehold.tracing import flush  # noqa: E402
 def main():
     load_env()
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default=str(ROOT / "data" / "bench"))
+    ap.add_argument("--data", default=str(ROOT / "data" / "bench-hard"))
     ap.add_argument("--out", default=str(ROOT / "results" / "runs.json"))
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--only", default="")
@@ -27,7 +27,7 @@ def main():
         if a.only and q["id"] not in a.only.split(","):
             continue
         jobs.append(sup.create(q["question"], mode="naive", rid=q["id"] + "-naive"))
-        jobs.append(sup.create(q["question"], rid=q["id"] + "-citehold", maxClaims=3, maxSubquestions=2))
+        jobs.append(sup.create(q["question"], rid=q["id"] + "-citehold", maxClaims=4, maxSubquestions=2))
 
     def go(rid):
         for i in range(3):
@@ -51,6 +51,7 @@ def main():
                 continue
             row[m] = v["result"]
             row[m + "_usage"] = [s["meta"]["usage"] for s in v["steps"] if s.get("meta", {}).get("usage")]
+            row[m + "_seconds"] = round(sum(s.get("meta", {}).get("ms", 0) for s in v["steps"]) / 1000, 1)
         out.append(row)
     Path(a.out).write_text(json.dumps(out, indent=1))
 
